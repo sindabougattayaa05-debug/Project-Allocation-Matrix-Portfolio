@@ -29,7 +29,7 @@ const User = bd.define("User", {//model user
         allowNull: true
     },
     skills: {
-        type: DataTypes.JSON,//bech 5azno
+        type: DataTypes.JSON,//bech sauvegarder
         allowNull: false,
         defaultValue: []
     }

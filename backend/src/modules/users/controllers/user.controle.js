@@ -26,13 +26,17 @@ const userController = {
         try {
             const id = req.params.id;
 
-            const user = await User.findByPk(id);
+            const user = await User.findByPk(id, {
+                attributes: { exclude: ["password"] }
+            });
 
             if (!user) {
                 return res.status(404).json({ message: "User not found" });
             }
-
-            res.status(200).json(user);
+            const data = user.toJSON();//transforme duseq model to javaS obj
+             if (typeof data.skills === "string") {
+                data.skills = JSON.parse(data.skills);}
+            res.status(200).json(data);
 
         } catch (err) {
             res.status(500).json({ message: err.message });
