@@ -1,35 +1,45 @@
+
 .portfolio-container {
-    max-width: 600px;
-    margin: 40px auto;
-    padding: 25px;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px;
     background-color: white;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
     text-align: center;
 }
 
 .portfolio-container h2 {
-    color: #27ae60;
+    color: #198754;
+    font-size: 25px;
+    margin-bottom: 25px;
 }
 
 .portfolio-container h3 {
     color: #2c3e50;
+    margin-bottom: 12px;
 }
 
 .portfolio-container p {
-    color: #666;
+    color: #777;
+    line-height: 1.7;
+    margin-bottom: 25px;
 }
 
 .skills-list {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
+    margin-top: 15px;
 }
 
 .skill {
-    background-color: #e8f8f0;
-    color: #27ae60;
-    padding: 8px 15px;
+    background-color: #e8f5ed;
+    color: #198754;
+    padding: 9px 18px;
     border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid #c9e7d4;
 }

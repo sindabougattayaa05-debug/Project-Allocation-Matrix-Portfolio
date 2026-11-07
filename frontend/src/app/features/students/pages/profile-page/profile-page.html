@@ -1,10 +1,11 @@
-
+<button (click)="logout()">Logout</button>
 <app-profile
   [profileData]="profileData"
   (profileChanged)="onProfileChanged($event)">
 </app-profile>
 
 <app-skills
+  [skillsData]="skillsData"
   (skillsChanged)="onSkillsChanged($event)">
 </app-skills>
 

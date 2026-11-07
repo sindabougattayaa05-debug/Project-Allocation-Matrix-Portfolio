@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Output ,Input} from '@angular/core';
 
 @Component({
   imports: [],
@@ -9,6 +9,9 @@ import { Component, EventEmitter, Output } from '@angular/core';
 export class Skills {
 
   @Output() skillsChanged = new EventEmitter<string[]>();
+  @Input() set skillsData(value: string[]) {
+  this.skills = value || [];
+}
 
   skills: string[] = [];
 
@@ -18,7 +21,7 @@ export class Skills {
 
     if (skill !== "" && !this.skills.includes(skill)) {
       this.skills.push(skill);
-      this.skillsChanged.emit(this.skills);
+      this.skillsChanged.emit([...this.skills]);// [...]nv version
     }
 
     input.value = "";
@@ -26,7 +29,7 @@ export class Skills {
 
   removeSkill(index: number) {
     this.skills.splice(index, 1);
-    this.skillsChanged.emit(this.skills);
+    this.skillsChanged.emit([...this.skills]);
   }
 
 }

@@ -4,6 +4,7 @@ import { Profile } from '../../components/profile/profile';
 import { Skills } from '../../components/skills/skills';
 import { Portfolio } from '../../components/portfolio/portfolio';
 import { UserService } from '../../services/user';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [Profile, Skills, Portfolio],
@@ -16,8 +17,11 @@ export class ProfilePage implements OnInit {
   profileData: any = {};
   skillsData: string[] = [];
 
-  constructor(private userService: UserService,
-      private cdr: ChangeDetectorRef) {}
+  constructor(
+    private userService: UserService,
+    private cdr: ChangeDetectorRef,
+    private router: Router
+  ) {}
 
   ngOnInit() {
     const savedUser = localStorage.getItem('user');
@@ -68,8 +72,26 @@ export class ProfilePage implements OnInit {
       });
     }
   }
-
   onSkillsChanged(data: string[]) {
-    this.skillsData = data;
+    this.skillsData = [...data];
+    
+    const savedUser = localStorage.getItem('user');
+    if (savedUser) {
+      const user = JSON.parse(savedUser);
+      this.userService.updateUser(user.id, { skills: data }).subscribe({
+        next: (response: any) => {
+          console.log('Skills saved successfully!');
+        },
+      error: (err) => {
+        console.log('Error saving skills:', err);
+        alert('Error saving skills!');
+      }
+     });
+    }
+  }
+  
+  logout() {
+    localStorage.removeItem('user');
+    this.router.navigate(['/login']);
   }
 }
