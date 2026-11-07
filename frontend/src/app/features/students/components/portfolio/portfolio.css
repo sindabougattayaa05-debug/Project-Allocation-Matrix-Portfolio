@@ -1,0 +1,35 @@
+.portfolio-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.portfolio-container h2 {
+    color: #27ae60;
+}
+
+.portfolio-container h3 {
+    color: #2c3e50;
+}
+
+.portfolio-container p {
+    color: #666;
+}
+
+.skills-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill {
+    background-color: #e8f8f0;
+    color: #27ae60;
+    padding: 8px 15px;
+    border-radius: 20px;
+}

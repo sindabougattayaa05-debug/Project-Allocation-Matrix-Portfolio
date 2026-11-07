@@ -1,0 +1,24 @@
+<div class="skills-container">
+
+  <h2>My Skills</h2>
+  <p>Add skills that describe your abilities</p>
+
+  <div>
+    <input type="text" #skillInput placeholder="Enter a skill">
+
+    <button type="button" (click)="addSkill(skillInput)">
+      Add
+    </button>
+  </div>
+
+  @for (skill of skills; track $index) {
+    <div class="skill-item">
+      <span>{{ skill }}</span>
+
+      <button type="button" (click)="removeSkill($index)">
+        Remove
+      </button>
+    </div>
+  }
+
+</div>

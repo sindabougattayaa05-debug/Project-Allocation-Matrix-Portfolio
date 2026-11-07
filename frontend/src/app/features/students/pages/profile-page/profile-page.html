@@ -1,0 +1,14 @@
+
+<app-profile
+  [profileData]="profileData"
+  (profileChanged)="onProfileChanged($event)">
+</app-profile>
+
+<app-skills
+  (skillsChanged)="onSkillsChanged($event)">
+</app-skills>
+
+<app-portfolio
+  [profileData]="profileData"
+  [skillsData]="skillsData">
+</app-portfolio>
