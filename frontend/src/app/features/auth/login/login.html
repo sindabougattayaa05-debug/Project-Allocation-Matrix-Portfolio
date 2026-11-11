@@ -1,31 +1,74 @@
-<div class="login-container">
-  <h2>Welcome To Student Micro-Job Marketplace </h2>
-  <p>Login to your account</p>
 
-  <form (submit)="login($event, username.value, password.value)">
+<div class="login-page">
 
-    <label>Username</label>
-    <input
-      type="text"
-      #username
-      placeholder="Enter your username"
-      required
-    >
+  <!-- PARTIE GAUCHE : PRESENTATION JOBIFY -->
+  <div class="login-brand">
 
-    <label>Password</label>
-    <input
-      type="password"
-      #password
-      placeholder="Enter your password"
-      required
-    >
+    <div class="brand-content">
 
-    <button type="submit">Login</button>
+      <img src="/jobify-logo.png" alt="Jobify Logo">
 
-  </form>
+      <h1>La plateforme des étudiants, par les étudiants.</h1>
 
-  <p>
-    Don't have an account?
-    <a routerLink="/register">Create account</a>
-  </p>
+      <p>
+        Découvrez JOBIFY, une marketplace dédiée aux étudiants
+        pour publier des micro-jobs, proposer leurs services
+        et développer leurs compétences.
+      </p>
+
+      <div class="brand-features">
+        <div>✦ Publiez et trouvez des micro-jobs</div>
+        <div>✦ Proposez vos services et vos talents</div>
+        <div>✦ Collaborez avec d'autres étudiants</div>
+        <div>✦ Développez votre expérience professionnelle</div>
+      </div>
+
+      <div class="brand-footer">
+        YOUR SKILLS. YOUR OPPORTUNITIES. YOUR FUTURE.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PARTIE DROITE : LOGIN -->
+  <div class="login-section">
+
+    <div class="login-container">
+
+      <span class="welcome">WELCOME BACK</span>
+
+      <h2>Connexion</h2>
+      <p class="subtitle">Connectez-vous à votre espace JOBIFY.</p>
+
+      <form (submit)="login($event, username.value, password.value)">
+
+        <label>Username</label>
+        <input
+          type="text"
+          #username
+          placeholder="Enter your username"
+          required
+        >
+
+        <label>Password</label>
+        <input
+          type="password"
+          #password
+          placeholder="Enter your password"
+          required
+        >
+
+        <button type="submit">Se connecter →</button>
+
+      </form>
+
+      <p class="register-text">
+        Vous n'avez pas encore de compte ?
+        <a routerLink="/register">S'inscrire</a>
+      </p>
+
+    </div>
+
+  </div>
+
 </div>

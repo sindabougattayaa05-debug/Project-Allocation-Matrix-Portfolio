@@ -1,6 +1,7 @@
 const User = require("../models/user.model");
 const bcrypt = require("bcrypt");
 const validateSkills = require("../utils/skill.validation");
+const { v4: uuidv4 } = require('uuid')
 const userController = {
     showall: async (req, res) => {
         try {
@@ -56,13 +57,14 @@ const userController = {
             });
 
             if (userexist) {
-                return res.status(409).json({ message: "Username already exists" });
+                return res.status(409).json({ 
+                    message: "Username already exists" });
             }
-            
-
+            const id = uuidv4();
             const hashpassword = await bcrypt.hash(password, 10);
 
             const user = await User.create({
+                id,
                 firstname,
                 lastname,
                 username,
@@ -70,7 +72,6 @@ const userController = {
                 bio,
                 skills:skills
             });
-
             res.status(201).json({
                 message: "User created successfully",
                 user: {
@@ -84,9 +85,108 @@ const userController = {
             });
 
         } catch (err) {
+            console.error("CREATE ERROR:", err);
             res.status(500).json({ message: err.message });
         }
     },
+    login: async (req, res) => {
+        try {
+            const { username, password } = req.body;
+        if (!username || !password) {
+            return res.status(400).json({
+                message: "Username et password obligatoires"
+            });
+        }
+        const user = await User.findOne({
+            where: { username: username }
+        });
+        if (!user) {
+            return res.status(404).json({
+                message: "Username incorrect"
+            });
+        }
+        const passwordCorrect = await bcrypt.compare(
+            password,
+            user.password
+        );// Comparer le password avec le password stocké deja
+        if (!passwordCorrect) {
+            return res.status(401).json({
+                message: "Password incorrect"
+            });
+        }
+        const data = user.toJSON();
+        if (typeof data.skills === "string") {
+            data.skills = JSON.parse(data.skills);
+        }
+        res.status(200).json({
+            message: "Login successful",
+            user: {
+                id: user.id,
+                firstname: user.firstname,
+                lastname: user.lastname,
+                username: user.username,
+                bio: user.bio,
+                skills: data.skills
+            }//retourne l'info du user
+        });}
+        catch (err) {
+            res.status(500).json({
+                message: err.message
+             });
+        }
+    },
+
+register: async (req, res) => {
+    try {
+        const { firstname, lastname, username, password } = req.body;
+
+        if (!firstname || !lastname || !username || !password) {
+            return res.status(400).json({
+                message: "All fields are required"
+            });
+        }
+        const userexist = await User.findOne({
+            where: { username: username }
+        });
+
+        if (userexist) {
+            return res.status(409).json({
+                message: "Username already exists"
+            });
+        }
+
+        const id = uuidv4();
+        const hashpassword = await bcrypt.hash(password, 10);
+
+        const user = await User.create({
+            id,
+            firstname,
+            lastname,
+            username,
+            password: hashpassword,
+            bio: "",
+            skills: []
+        });
+
+        res.status(201).json({
+            message: "User registered successfully",
+            user: {
+                id: user.id,
+                firstname: user.firstname,
+                lastname: user.lastname,
+                username: user.username,
+                bio: user.bio,
+                skills: user.skills
+            }
+        });
+
+    } catch (err) {
+        res.status(500).json({
+            message: err.message
+        });
+    }
+},
+
     update: async (req, res) => {
         try {
             const id = req.params.id;

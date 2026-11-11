@@ -33,7 +33,7 @@ export class Register {
       skills: []
     };
 
-    this.userService.createUser(userData).subscribe({
+    this.userService.registerUser(userData).subscribe({
       next: (response: any) => {
         alert('Account created successfully!');
         this.router.navigate(['/login']);

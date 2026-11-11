@@ -1,45 +1,51 @@
 
+:host {
+  display: block;
+}
+
 .portfolio-container {
-    max-width: 650px;
-    margin: 30px auto;
-    padding: 30px;
-    background-color: white;
-    border-radius: 14px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
-    text-align: center;
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 32px;
+  background: #fffdf9;
+  border: 1px solid #e8dfd3;
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(41, 35, 31, 0.06);
+  text-align: center;
 }
 
 .portfolio-container h2 {
-    color: #198754;
-    font-size: 25px;
-    margin-bottom: 25px;
+  color: #a95e3c;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: 400;
+  margin-bottom: 25px;
 }
 
 .portfolio-container h3 {
-    color: #2c3e50;
-    margin-bottom: 12px;
+  color: #39312b;
+  font-size: 17px;
+  margin-bottom: 12px;
 }
 
 .portfolio-container p {
-    color: #777;
-    line-height: 1.7;
-    margin-bottom: 25px;
+  color: #81796f;
+  line-height: 1.8;
+  font-size: 14px;
+  margin-bottom: 28px;
+  width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+  box-sizing: border-box;
 }
 
-.skills-list {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 15px;
-}
-
-.skill {
-    background-color: #e8f5ed;
-    color: #198754;
-    padding: 9px 18px;
-    border-radius: 20px;
-    font-size: 14px;
-    font-weight: 600;
-    border: 1px solid #c9e7d4;
+.portfolio-container .skill {
+  background: #f5eee6;
+  color: #8f5539;
+  border: 1px solid #ead8c9;
+  padding: 9px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
 }
