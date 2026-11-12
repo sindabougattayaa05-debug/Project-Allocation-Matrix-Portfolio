@@ -9,4 +9,14 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('frontend');
+  profileData: any = {};
+  
+  onProfileChanged(data: any) {//donnees du profile du emit()
+    this.profileData = data;
+  }
+  skillsData: string[] = [];
+  onSkillsChanged(data: string[]) {
+    this.skillsData = data;
+  }
 }
+ 
