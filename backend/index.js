@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 const express = require("express");
 const cors = require("cors");
 const app = express();
@@ -5,6 +6,7 @@ const app = express();
 const { bd } = require("./src/config/bd");
 const User = require("./src/modules/users/models/user.model");
 const Job = require("./src/modules/jobs/job.model");
+const Review = require("./src/modules/reviews/models/review.model");
 app.use(cors({
     origin: "*",
 }));
@@ -20,6 +22,8 @@ app.use("/api/jobs", jobRouter);
 async function createTable() {
     await User.sync()
     await Job.sync()
+    await Review.sync()
+    
 }
 async function serv() {
     try {
@@ -34,6 +38,8 @@ async function serv() {
         console.log(err.message);
     }
 }
+app.use('/api/reviews', reviewRoutes);
+
 app.get("/", (req, res) => {//test
     res.send("Server is running !");
 });
@@ -41,3 +47,6 @@ serv();
 app.listen(3000, () => {
     console.log("Server running on port 3000");
 });
+
+
+
