@@ -1,17 +1,26 @@
 const express = require("express");
 const cors = require("cors");
 const app = express();
+//db
 const { bd } = require("./src/config/bd");
 const User = require("./src/modules/users/models/user.model");
-
-app.use(cors());
+const Job = require("./src/modules/jobs/job.model");
+app.use(cors({
+    origin: "*",
+}));
+require('./src/modules/associations');
 app.use(express.json());// midlware  pour lire les donnes de json
-
+require('./src/modules/associations');
 const userRouter = require("./src/modules/users/routers/user.router");
 app.use("/users", userRouter);//rebt ta router bel api
+const jobRouter = require("./src/modules/jobs/job.routes");
+app.use("/api/jobs", jobRouter);
+// Test
 
-async function createTable(){
-await User.sync()}
+async function createTable() {
+    await User.sync()
+    await Job.sync()
+}
 async function serv() {
     try {
         await bd.authenticate();
@@ -19,8 +28,8 @@ async function serv() {
 
         createTable();
         console.log("User table created successfully!");
-        
-     
+
+
     } catch (err) {
         console.log(err.message);
     }
@@ -28,7 +37,7 @@ async function serv() {
 app.get("/", (req, res) => {//test
     res.send("Server is running !");
 });
-   app.listen(3000, () => {
-            console.log("Server running on port 3000");
-    });
 serv();
+app.listen(3000, () => {
+    console.log("Server running on port 3000");
+});

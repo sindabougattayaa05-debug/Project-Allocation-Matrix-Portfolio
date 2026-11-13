@@ -3,7 +3,7 @@ const { bd } = require("../../../config/bd");
 
 const User = bd.define("User", {//model user
     id: {
-        type: DataTypes.STRING,
+        type: DataTypes.STRING(255),
         primaryKey: true
     },
     firstname: {
