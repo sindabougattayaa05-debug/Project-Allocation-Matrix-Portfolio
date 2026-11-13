@@ -12,4 +12,7 @@ Job.belongsTo(User, {
     as: "creator"
 });
 
+
+//testing associations
+
 module.exports = { User, Job };
