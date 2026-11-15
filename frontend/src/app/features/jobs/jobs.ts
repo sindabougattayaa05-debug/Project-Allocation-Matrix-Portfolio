@@ -37,6 +37,7 @@ export class Jobs implements OnInit {
     this.loading = true;
     this.jobService.getJobs().subscribe({
       next: (response) => {
+        console.log(response);
         this.jobs = response.data;
         this.loading = false;
       },
@@ -102,4 +103,25 @@ export class Jobs implements OnInit {
       }
     });
   }
+  formatSkills(skills: string[] | string): string {
+  if (Array.isArray(skills)) {
+    return skills.join(', ');
+  }
+
+  if (typeof skills === 'string') {
+    try {
+      const parsed = JSON.parse(skills);
+
+      if (Array.isArray(parsed)) {
+        return parsed.join(', ');
+      }
+    } catch {
+      return skills;
+    }
+
+    return skills;
+  }
+
+  return '';
+}
 }

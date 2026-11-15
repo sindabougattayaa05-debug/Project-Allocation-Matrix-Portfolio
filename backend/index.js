@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 const express = require("express");
 const cors = require("cors");
 const app = express();
@@ -10,13 +10,19 @@ const Review = require("./src/modules/reviews/models/review.model");
 app.use(cors({
     origin: "*",
 }));
-require('./src/modules/associations');
+
 app.use(express.json());// midlware  pour lire les donnes de json
+
 require('./src/modules/associations');
+//user router
 const userRouter = require("./src/modules/users/routers/user.router");
 app.use("/users", userRouter);//rebt ta router bel api
+//job router
 const jobRouter = require("./src/modules/jobs/job.routes");
 app.use("/api/jobs", jobRouter);
+const reviewRoutes = require("./src/modules/reviews/routers/review.routes");
+app.use("/api/reviews", reviewRoutes);
+//review router
 // Test
 
 async function createTable() {
@@ -38,7 +44,6 @@ async function serv() {
         console.log(err.message);
     }
 }
-app.use('/api/reviews', reviewRoutes);
 
 app.get("/", (req, res) => {//test
     res.send("Server is running !");

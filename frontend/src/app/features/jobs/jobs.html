@@ -85,8 +85,7 @@
 
       <p><strong>Description:</strong> {{ job.description }}</p>
       <p><strong>Category:</strong> {{ job.category }}</p>
-      <p><strong>Skills:</strong> {{ job.skills.join(', ') }}</p>
-      <p><strong>Budget:</strong> {{ job.budget }} DT</p>
+<p><strong>Skills:</strong> {{ formatSkills(job.skills) }}</p>      <p><strong>Budget:</strong> {{ job.budget }} DT</p>
       <p><strong>Deadline:</strong> {{ job.deadline | date:'medium' }}</p>
       <p><strong>Status:</strong> {{ job.status }}</p>
 

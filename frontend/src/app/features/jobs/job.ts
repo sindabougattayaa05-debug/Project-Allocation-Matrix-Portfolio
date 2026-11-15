@@ -8,7 +8,7 @@ export interface Job {
   title: string;
   description: string;
   category: string;
-  skills: string[];
+  skills: string[] | string;
   budget: number;
   deadline: string;
   status?: string;
@@ -27,7 +27,7 @@ export class JobService {
 
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:5000/api/jobs';
+  private apiUrl = 'http://localhost:3000/api/jobs';
 
   // Get all jobs
   getJobs(): Observable<JobsResponse> {
@@ -53,4 +53,5 @@ export class JobService {
   deleteJob(id: number): Observable<any> {
     return this.http.delete(`${this.apiUrl}/${id}`);
   }
+  
 }

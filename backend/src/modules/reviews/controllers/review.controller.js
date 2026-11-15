@@ -4,11 +4,25 @@ const reviewController = {
 
     create: async (req, res) => {
         try {
-            const { reviewerId, reviewedUserId, reviewType, rating, comment } = req.body;
+            
+            const { reviewerId, reviewedUserId, jobId, reviewType, rating, comment } = req.body;
+            
+
+            if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+            return res.status(400).json({
+                error: "Rating must be an integer between 1 and 5"
+            });}
+            const validReviewTypes = ["CLIENT", "FREELANCER"];
+             if (!validReviewTypes.includes(reviewType)) {
+                return res.status(400).json({
+                    error: "Review type must be CLIENT or FREELANCER"
+                });
+            }
 
             const review = await Review.create({
                 reviewerId,
                 reviewedUserId,
+                jobId,
                 reviewType,
                 rating,
                 comment
@@ -27,6 +41,7 @@ const reviewController = {
 
     showall: async (req, res) => {
         try {
+            console.log("NEW REVIEW CONTROLLER IS RUNNING");
             const reviews = await Review.findAll();
 
             res.json(reviews);
