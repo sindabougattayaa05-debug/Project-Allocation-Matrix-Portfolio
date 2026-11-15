@@ -1,0 +1,117 @@
+
+:host {
+  display: block;
+}
+
+.skills-container {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 32px;
+  background: #fffdf9;
+  border: 1px solid #e8dfd3;
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(41, 35, 31, 0.06);
+}
+
+.skills-container h2 {
+  color: #29231f;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.skills-container p {
+  color: #81796f;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.skills-container > div:first-of-type {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.skills-container input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid #ded5ca;
+  border-radius: 7px;
+  background: #fffdf9;
+  color: #29231f;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.skills-container input::placeholder {
+  color: #aaa198;
+}
+
+.skills-container input:focus {
+  border-color: #c87952;
+  box-shadow: 0 0 0 3px rgba(200, 121, 82, 0.13);
+}
+
+.skills-container button {
+  padding: 11px 19px;
+  background: #c87952;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.skills-container button:hover {
+  background: #a95e3c;
+  transform: translateY(-1px);
+}
+
+.skills-container .skill-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  margin-bottom: 10px;
+  background: #f5eee6;
+  border: 1px solid #ead8c9;
+  border-radius: 8px;
+}
+
+.skill-item span {
+  color: #8f5539;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.skill-item button {
+  flex-shrink: 0;
+  padding: 8px 13px;
+  background: #44352d;
+  font-size: 12px;
+}
+
+.skill-item button:hover {
+  background: #29231f;
+}
+
+@media (max-width: 480px) {
+  .skills-container {
+    padding: 23px 18px;
+  }
+
+  .skills-container > div:first-of-type {
+    flex-direction: column;
+  }
+
+  .skills-container > div:first-of-type button {
+    width: 100%;
+  }
+}

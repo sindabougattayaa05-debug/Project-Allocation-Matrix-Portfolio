@@ -1,0 +1,33 @@
+<div class="profile-container">
+
+    <h2>My Profile</h2>
+    <p>Complete your personal information</p>
+    
+    <form (submit)="saveProfile($event, firstname.value, lastname.value, username.value, bio.value)">
+
+        <label>First Name</label>
+        <input type="text"
+        #firstname [value]="profileData.firstname || ''"
+        placeholder="Enter your first name"
+        pattern="[A-Za-zÀ-ÿ '-]+"
+        title="Please enter letters only" required>
+
+        <label>Last Name</label>
+        <input type="text" #lastname  [value]="profileData.lastname || ''"
+        placeholder="Enter your last name"
+        pattern="[A-Za-zÀ-ÿ '-]+"
+        title="Please enter letters only" required>
+
+        <label>Username</label>
+        <input type="text" #username [value]="profileData.username || ''"
+        placeholder="Enter your username" required>
+
+        <label>Bio</label>
+        <textarea #bio [value]="profileData.bio || ''"
+        placeholder="Tell us about yourself"></textarea>
+
+        <button type="submit">Save Profile</button>
+
+    </form>
+
+</div>

@@ -1,0 +1,99 @@
+
+<div class="register-page">
+
+  <!-- PARTIE GAUCHE : PRESENTATION JOBIFY -->
+  <div class="register-brand">
+    <div class="brand-content">
+
+      <img src="/jobify-logo.png" alt="Jobify Logo">
+
+      <h1>La plateforme des étudiants, par les étudiants.</h1>
+
+      <p>
+        Découvrez JOBIFY, une marketplace dédiée aux étudiants
+        pour publier des micro-jobs, proposer leurs services
+        et développer leurs compétences.
+      </p>
+
+      <div class="brand-features">
+        <div>✦ Publiez et trouvez des micro-jobs</div>
+        <div>✦ Proposez vos services et vos talents</div>
+        <div>✦ Collaborez avec d'autres étudiants</div>
+        <div>✦ Développez votre expérience professionnelle</div>
+      </div>
+
+      <div class="brand-footer">
+        YOUR SKILLS. YOUR OPPORTUNITIES. YOUR FUTURE.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PARTIE DROITE : REGISTER -->
+  <div class="register-section">
+
+    <div class="register-container">
+
+      <span class="welcome">JOIN JOBIFY</span>
+
+      <h2>Create Account</h2>
+
+      <p class="subtitle">
+        Créez votre compte et rejoignez notre communauté étudiante.
+      </p>
+
+      <form (submit)="register(
+        $event,
+        firstname.value,
+        lastname.value,
+        username.value,
+        password.value
+      )">
+
+        <label>First Name</label>
+        <input
+          type="text"
+          #firstname
+          placeholder="Enter your first name"
+          required
+        >
+
+        <label>Last Name</label>
+        <input
+          type="text"
+          #lastname
+          placeholder="Enter your last name"
+          required
+        >
+
+        <label>Username</label>
+        <input
+          type="text"
+          #username
+          placeholder="Choose a username"
+          required
+        >
+
+        <label>Password</label>
+        <input
+          type="password"
+          #password
+          placeholder="Choose a password"
+          required
+          minlength="6"
+        >
+
+        <button type="submit">Create Account →</button>
+
+      </form>
+
+      <p class="login-text">
+        Already have an account?
+        <a routerLink="/login">Login</a>
+      </p>
+
+    </div>
+
+  </div>
+
+</div>

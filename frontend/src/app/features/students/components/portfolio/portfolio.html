@@ -1,0 +1,17 @@
+<div class="portfolio-container">
+
+  <h2>Freelancer Portfolio</h2>
+
+  <h3>{{ profileData.firstname }} {{ profileData.lastname }}</h3>
+
+  <p>{{ profileData.bio }}</p>
+
+  <h3>My Skills</h3>
+
+  <div class="skills-list">
+    @for (skill of skillsData; track $index) {
+      <span class="skill">{{ skill }}</span>
+    }
+  </div>
+
+</div>
