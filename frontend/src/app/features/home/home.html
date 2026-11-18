@@ -1,10 +1,39 @@
 
 <div class="landing-page">
 
+  <!-- ACCESS DENIED POPUP -->
+  <div
+    class="access-overlay"
+    *ngIf="showAccessDenied"
+    (click)="closeAccessDenied()">
+
+    <div
+      class="access-popup"
+      (click)="$event.stopPropagation()">
+
+      <div class="access-icon">🔒</div>
+
+      <h2>Access Restricted</h2>
+
+      <p>{{ accessDeniedMessage }}</p>
+
+      <button
+        class="access-close-btn"
+        (click)="closeAccessDenied()">
+        Understood
+      </button>
+
+    </div>
+  </div>
+
+
   <!-- NAVBAR -->
+  <!-- Navbar globale موجودة في app.html -->
+
 
   <!-- HERO -->
   <section class="hero" id="home">
+
     <div class="hero-content">
 
       <div class="badge">
@@ -23,18 +52,29 @@
       </p>
 
       <div class="hero-buttons">
-        <a routerLink="/find-job" class="primary-btn">
+
+        <a
+          href="/find-job"
+          class="primary-btn"
+          (click)="navigateToFeature($event, 'freelancer', '/find-job')">
           Find a Job →
         </a>
 
-        <a routerLink="/post-job" class="secondary-btn">
+        <a
+          href="/post-job"
+          class="secondary-btn"
+          (click)="navigateToFeature($event, 'client', '/post-job')">
           Post a Job
         </a>
+
       </div>
+
     </div>
+
 
     <!-- HERO IMAGE -->
     <div class="hero-image">
+
       <div class="floating-card card-one">
         🎨 Graphic Design
         <small>New opportunity</small>
@@ -50,13 +90,20 @@
         ⭐ 5.0 Rating
         <small>Trusted students</small>
       </div>
+
     </div>
+
   </section>
+
 
   <!-- CATEGORIES -->
   <section class="categories" id="categories">
+
     <div class="section-header">
-      <span class="section-label">EXPLORE OPPORTUNITIES</span>
+
+      <span class="section-label">
+        EXPLORE OPPORTUNITIES
+      </span>
 
       <h2>
         Find Your Perfect <span>Gig</span>
@@ -65,50 +112,100 @@
       <p>
         Discover opportunities and share your skills with other students.
       </p>
+
     </div>
+
 
     <div class="category-grid">
 
       <!-- POST A JOB -->
-      <a class="category-card" routerLink="/post-job">
+      <a
+        href="/post-job"
+        class="category-card"
+        (click)="navigateToFeature($event, 'client', '/post-job')">
+
         <div class="category-icon">💼</div>
+
         <h3>Post a Job</h3>
-        <p>Publish a job and find talented students for your project.</p>
+
+        <p>
+          Publish a job and find talented students for your project.
+        </p>
+
         <span class="arrow">→</span>
+
       </a>
+
 
       <!-- FIND A JOB -->
-      <a class="category-card" routerLink="/find-job">
+      <a
+        href="/find-job"
+        class="category-card"
+        (click)="navigateToFeature($event, 'freelancer', '/find-job')">
+
         <div class="category-icon">🔍</div>
+
         <h3>Find a Job</h3>
-        <p>Explore available jobs and find opportunities that match your skills.</p>
+
+        <p>
+          Explore available jobs and find opportunities that match your skills.
+        </p>
+
         <span class="arrow">→</span>
+
       </a>
+
 
       <!-- CLIENT REVIEWS -->
-      <a class="category-card" routerLink="/reviews">
+      <a
+        href="/reviews"
+        class="category-card"
+        (click)="navigateToReview($event, '/reviews')">
+
         <div class="category-icon">⭐</div>
+
         <h3>Reviews clients</h3>
-        <p>Read reviews and discover feedback from other students.</p>
+
+        <p>
+          Read reviews and discover feedback from other students.
+        </p>
+
         <span class="arrow">→</span>
+
       </a>
 
+
       <!-- FREELANCER REVIEWS -->
-      <a class="category-card" routerLink="/freelancer-reviews">
+      <a
+        href="/freelancer-reviews"
+        class="category-card"
+        (click)="navigateToReview($event, '/freelancer-reviews')">
+
         <div class="category-icon">💻</div>
+
         <h3>Reviews étudiants</h3>
-        <p>Read reviews and discover feedback from other clients.</p>
+
+        <p>
+          Read reviews and discover feedback from other clients.
+        </p>
+
         <span class="arrow">→</span>
+
       </a>
 
     </div>
+
   </section>
+
 
   <!-- FEATURES -->
   <section class="features">
+
     <div class="feature-content">
 
-      <span class="section-label">WHY JOBIFY?</span>
+      <span class="section-label">
+        WHY JOBIFY?
+      </span>
 
       <h2>
         More Than Just
@@ -121,41 +218,59 @@
         other talented students.
       </p>
 
+
       <div class="feature-list">
 
         <div class="feature-item">
+
           <span>✓</span>
+
           <div>
             <h3>Build Real Experience</h3>
             <p>Work on real projects and improve your skills.</p>
           </div>
+
         </div>
 
+
         <div class="feature-item">
+
           <span>✓</span>
+
           <div>
             <h3>Flexible Opportunities</h3>
             <p>Choose jobs that fit your schedule.</p>
           </div>
+
         </div>
 
+
         <div class="feature-item">
+
           <span>✓</span>
+
           <div>
             <h3>Trusted Community</h3>
             <p>Connect with students and build your network.</p>
           </div>
+
         </div>
 
       </div>
+
     </div>
+
   </section>
+
 
   <!-- CTA -->
   <section class="cta">
+
     <div class="cta-content">
 
-      <span class="section-label">READY TO START?</span>
+      <span class="section-label">
+        READY TO START?
+      </span>
 
       <h2>
         Your Next Opportunity
@@ -167,45 +282,86 @@
         your skills into opportunities.
       </p>
 
+
       <div class="cta-buttons">
-        <a routerLink="/register" class="primary-btn">
+
+        <a
+          routerLink="/register"
+          class="primary-btn">
           Get Started →
         </a>
 
-        <a routerLink="/find-job" class="secondary-btn">
+        <a
+          href="/find-job"
+          class="secondary-btn"
+          (click)="navigateToFeature($event, 'freelancer', '/find-job')">
           Explore Jobs
         </a>
+
       </div>
 
     </div>
+
   </section>
+
 
   <!-- FOOTER -->
   <footer class="footer">
+
     <div class="footer-content">
 
       <div class="footer-brand">
-        <a routerLink="/" fragment="home" class="logo">
+
+        <a
+          routerLink="/"
+          fragment="home"
+          class="logo">
+
           <span class="logo-icon">J</span>
           Jobi<span>fy</span>
+
         </a>
 
-        <p>Connecting students with opportunities.</p>
+        <p>
+          Connecting students with opportunities.
+        </p>
+
       </div>
 
+
       <div class="footer-links">
-        <a routerLink="/" (click)="goHome()">Home</a>
-        <a routerLink="/reviews">Reviews clients</a>
-        <a routerLink="/freelancer-reviews">Reviews étudiants</a>
+
+        <a
+          routerLink="/"
+          (click)="goHome()">
+          Home
+        </a>
+
+        <a
+          href="/reviews"
+          (click)="navigateToReview($event, '/reviews')">
+          Reviews clients
+        </a>
+
+        <a
+          href="/freelancer-reviews"
+          (click)="navigateToReview($event, '/freelancer-reviews')">
+          Reviews étudiants
+        </a>
+
       </div>
 
     </div>
 
+
     <div class="footer-bottom">
+
       <p>
         © 2026 Student Micro-Job Marketplace. All rights reserved.
       </p>
+
     </div>
+
   </footer>
 
 </div>

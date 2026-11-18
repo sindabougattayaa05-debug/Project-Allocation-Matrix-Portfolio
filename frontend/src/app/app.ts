@@ -19,6 +19,7 @@ export class App implements OnInit, OnDestroy {
   skillsData: string[] = [];
 
   currentUser: any = null;
+  showUserMenu = false;
 
   private routerSubscription?: Subscription;
 
@@ -43,11 +44,42 @@ export class App implements OnInit, OnDestroy {
       this.currentUser = null;
       localStorage.removeItem('user');
     }
+
+    this.showUserMenu = false;
+  }
+
+  navigateToReview(event: Event, route: string): void {
+    event.preventDefault();
+
+    this.loadUser();
+
+    if (!this.currentUser) {
+      alert('Please log in first to access Reviews!');
+      this.router.navigate(['/login']);
+      return;
+    }
+
+    this.router.navigate([route]);
+  }
+
+  toggleUserMenu(): void {
+    this.showUserMenu = !this.showUserMenu;
+  }
+
+  goToMyProfile(): void {
+    this.showUserMenu = false;
+
+    if (this.currentUser?.role === 'client') {
+      this.router.navigate(['/client-dashboard']);
+    } else {
+      this.router.navigate(['/profile']);
+    }
   }
 
   logout(): void {
     localStorage.removeItem('user');
     this.currentUser = null;
+    this.showUserMenu = false;
 
     this.router.navigate(['/']);
 

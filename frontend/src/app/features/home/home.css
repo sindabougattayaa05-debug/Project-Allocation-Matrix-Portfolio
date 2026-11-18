@@ -13,12 +13,6 @@
   font-family: Arial, Helvetica, sans-serif;
 }
 
-
-/* ==============================
-   NAVBAR
-============================== */
-
-
 /* ==============================
    HERO
 ============================== */
@@ -975,4 +969,85 @@
     right: 0;
   }
 
+}
+
+/* ACCESS DENIED POPUP */
+
+.access-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(45, 27, 47, 0.55);
+  backdrop-filter: blur(5px);
+}
+
+.access-popup {
+  width: 100%;
+  max-width: 420px;
+  padding: 35px 28px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #f5d5e8;
+  border-radius: 22px;
+  box-shadow: 0 15px 45px rgba(184, 50, 128, 0.20);
+  animation: popupAppear 0.25s ease;
+}
+
+.access-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff0f7;
+  border-radius: 50%;
+  font-size: 30px;
+}
+
+.access-popup h2 {
+  color: #54294e;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.access-popup p {
+  color: #806d82;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.access-close-btn {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #ff4fa3, #9b5cff);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 6px 18px rgba(255, 79, 163, 0.22);
+}
+
+.access-close-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(255, 79, 163, 0.32);
+}
+
+@keyframes popupAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }

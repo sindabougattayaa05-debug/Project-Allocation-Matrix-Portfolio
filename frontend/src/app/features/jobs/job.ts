@@ -12,6 +12,7 @@ export interface Job {
   budget: number;
   deadline: string;
   status?: string;
+  postedBy?: string;
 }
 
 export interface JobsResponse {
@@ -33,7 +34,12 @@ export class JobService {
   getJobs(): Observable<JobsResponse> {
     return this.http.get<JobsResponse>(this.apiUrl);
   }
-
+    // Get jobs posted by one client
+  getMyJobs(userId: string): Observable<JobsResponse> {
+    return this.http.get<JobsResponse>(
+      `${this.apiUrl}/my/${userId}`
+    );
+  }
   // Create job
   createJob(job: Job): Observable<any> {
     return this.http.post(this.apiUrl, job);
@@ -53,5 +59,5 @@ export class JobService {
   deleteJob(id: number): Observable<any> {
     return this.http.delete(`${this.apiUrl}/${id}`);
   }
-  
+ 
 }

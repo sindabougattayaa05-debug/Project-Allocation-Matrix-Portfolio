@@ -55,7 +55,12 @@ export class Login {
         alert('Login successful!');
 
         // Redirection selon le rôle
+        // Redirection selon le rôle
+        if (user.role === 'client') {
+        this.router.navigate(['/client-dashboard']);
+      } else {
         this.router.navigate(['/profile']);
+      }
 
 
       },

@@ -8,30 +8,70 @@
 
   <div class="nav-links">
     <a routerLink="/" fragment="home">Home</a>
-    <a routerLink="/reviews">Reviews clients</a>
-    <a routerLink="/freelancer-reviews">Reviews étudiants</a>
+    <a href="/reviews"
+   (click)="navigateToReview($event, '/reviews')">
+  Reviews clients</a>
+
+  <a href="/freelancer-reviews"
+   (click)="navigateToReview($event, '/freelancer-reviews')">
+  Reviews étudiants
+</a>
   </div>
 
-  <div class="nav-actions">
+<div class="nav-actions">
 
-    <ng-container *ngIf="currentUser; else guest">
+  @if (currentUser) {
 
-      <span class="welcome-user">
-        Welcome, {{ currentUser.firstname }}
-      </span>
+    <div class="user-menu">
 
-      <button class="signup-btn" (click)="logout()">
-        Logout
+      <button class="user-menu-trigger" (click)="toggleUserMenu()">
+        <span class="user-avatar">
+          {{ currentUser.firstname?.charAt(0) }}
+        </span>
+
+        <span class="welcome-user">
+          {{ currentUser.firstname }}
+        </span>
+
+        <span class="dropdown-arrow">
+          {{ showUserMenu ? '▲' : '▼' }}
+        </span>
       </button>
 
-    </ng-container>
+      @if (showUserMenu) {
+        <div class="user-dropdown">
 
-    <ng-template #guest>
-      <a routerLink="/login" class="signup-btn">Login</a>
-      <a routerLink="/register" class="signup-btn">Sign Up</a>
-    </ng-template>
+          <div class="dropdown-user-info">
+            <strong>{{ currentUser.firstname }} {{ currentUser.lastname }}</strong>
+            <span>{{ currentUser.role }}</span>
+          </div>
 
-  </div>
+          <div class="dropdown-divider"></div>
+
+          <button class="dropdown-item" (click)="goToMyProfile()">
+            <span>👤</span>
+            My Profile
+          </button>
+
+          <button class="dropdown-item logout-item" (click)="logout()">
+            <span>↪</span>
+            Logout
+          </button>
+
+        </div>
+      }
+
+    </div>
+
+  } @else {
+
+    <a routerLink="/login" class="signup-btn">Login</a>
+    <a routerLink="/register" class="signup-btn">Sign Up</a>
+
+  }
+
+</div>
+
 
 </nav>
 

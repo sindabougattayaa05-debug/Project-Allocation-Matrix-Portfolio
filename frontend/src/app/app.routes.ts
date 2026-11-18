@@ -11,6 +11,9 @@ import { Jobs } from './features/jobs/jobs';
 
 import { PostJob } from './features/jobs/post-job';
 import { FindJobs } from './features/jobs/find-job';
+import { ClientDashboard } from './features/students/pages/cilent-dashboard/client-dashboard';
+
+
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'login', component: Login },
@@ -20,5 +23,6 @@ export const routes: Routes = [
   { path: 'freelancer-reviews', component: FreelancerReviews },
   { path: 'jobs', component: Jobs },
   { path: 'post-job', component: PostJob },
-  { path: 'find-job', component: FindJobs }
+  { path: 'find-job', component: FindJobs },
+  { path: 'client-dashboard', component: ClientDashboard },
 ];

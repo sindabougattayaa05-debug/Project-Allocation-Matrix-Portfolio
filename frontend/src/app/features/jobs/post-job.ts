@@ -30,8 +30,25 @@ export class PostJob {
   });
 
   addJob(): void {
+
     if (this.jobForm.invalid) {
       this.jobForm.markAllAsTouched();
+      return;
+    }
+
+    // Get connected user
+    const savedUser = localStorage.getItem('user');
+
+    if (!savedUser) {
+      this.errorMessage = 'Please login before posting a job.';
+      return;
+    }
+
+    const user = JSON.parse(savedUser);
+
+    // Check client role
+    if (user.role !== 'client') {
+      this.errorMessage = 'Only clients can post jobs.';
       return;
     }
 
@@ -46,13 +63,18 @@ export class PostJob {
         .map(s => s.trim())
         .filter(s => s.length > 0),
       budget: formValue.budget!,
-      deadline: formValue.deadline!
+      deadline: formValue.deadline!,
+      postedBy: user.id
     };
 
     this.loading = true;
+    this.message = '';
+    this.errorMessage = '';
 
     this.jobService.createJob(newJob).subscribe({
+
       next: () => {
+
         this.message = 'Job created successfully!';
         this.errorMessage = '';
 
@@ -67,7 +89,9 @@ export class PostJob {
 
         this.loading = false;
       },
+
       error: (error) => {
+
         this.errorMessage =
           error.error?.errors?.join(', ') ||
           error.error?.message ||
