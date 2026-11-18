@@ -1,5 +1,6 @@
+
 import { Component } from '@angular/core';
-import { Router , RouterLink} from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { UserService } from '../../students/services/user';
 
 @Component({
@@ -10,27 +11,59 @@ import { UserService } from '../../students/services/user';
 })
 export class Login {
 
+  selectedRole: string = '';
+
   constructor(
     private userService: UserService,
     private router: Router
   ) {}
 
-  login(event: Event, username: string, password: string) {
+  login(
+    event: Event,
+    username: string,
+    password: string
+  ) {
     event.preventDefault();
+
+    // Vérifier le choix du rôle
+    if (!this.selectedRole) {
+      alert('Please choose Client or Freelancer!');
+      return;
+    }
 
     this.userService.loginUser({
       username: username,
       password: password
     }).subscribe({
+
       next: (response: any) => {
-        localStorage.setItem('user', JSON.stringify(response.user));
+
+        console.log('LOGIN RESPONSE:', response);
+        console.log('DATABASE ROLE:', response.user.role);
+        console.log('SELECTED ROLE:', this.selectedRole);
+
+        const user = response.user;
+
+        // Vérifier si le rôle choisi correspond au compte
+        if (user.role !== this.selectedRole) {
+          alert('Incorrect account type!');
+          return;
+        }
+
+        localStorage.setItem('user', JSON.stringify(user));
 
         alert('Login successful!');
+
+        // Redirection selon le rôle
         this.router.navigate(['/profile']);
+
+
       },
+
       error: (err) => {
         alert(err.error?.message || 'Login failed!');
       }
+
     });
   }
 }

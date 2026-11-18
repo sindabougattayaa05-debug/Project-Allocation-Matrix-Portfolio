@@ -1,3 +1,4 @@
+
 import { Component } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { UserService } from '../../students/services/user';
@@ -9,6 +10,8 @@ import { UserService } from '../../students/services/user';
   templateUrl: './register.html',
 })
 export class Register {
+
+  selectedRole: string = '';
 
   constructor(
     private userService: UserService,
@@ -24,11 +27,17 @@ export class Register {
   ) {
     event.preventDefault();
 
+    if (!this.selectedRole) {
+      alert('Please choose Client or Freelancer!');
+      return;
+    }
+
     const userData = {
       firstname,
       lastname,
       username,
       password,
+      role: this.selectedRole,
       bio: '',
       skills: []
     };
@@ -39,11 +48,9 @@ export class Register {
         this.router.navigate(['/login']);
       },
       error: (err) => {
-  console.log('REGISTER ERROR:', err);
-  console.log('ERROR DETAILS:', err.error);
-
-  alert(err.error?.message || 'Registration failed!');
-}
+        console.log('REGISTER ERROR:', err);
+        alert(err.error?.message || 'Registration failed!');
+      }
     });
   }
 }

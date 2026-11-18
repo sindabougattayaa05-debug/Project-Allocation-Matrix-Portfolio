@@ -42,6 +42,25 @@
         Créez votre compte et rejoignez notre communauté étudiante.
       </p>
 
+      <!-- ROLE SELECTION -->
+      <label>Choose your account type</label>
+
+      <div class="role-selection">
+        <button
+          type="button"
+          [class.active]="selectedRole === 'client'"
+          (click)="selectedRole = 'client'">
+          Client
+        </button>
+
+        <button
+          type="button"
+          [class.active]="selectedRole === 'freelancer'"
+          (click)="selectedRole = 'freelancer'">
+          Freelancer
+        </button>
+      </div>
+
       <form (submit)="register(
         $event,
         firstname.value,
@@ -91,6 +110,8 @@
         Already have an account?
         <a routerLink="/login">Login</a>
       </p>
+
+      <a [routerLink]="['/']" class="home-link">Home</a>
 
     </div>
 

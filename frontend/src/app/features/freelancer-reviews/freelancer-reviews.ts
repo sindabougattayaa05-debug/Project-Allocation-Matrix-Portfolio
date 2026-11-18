@@ -3,10 +3,10 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ReviewApi } from '../reviews/review-api';
-
+import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-freelancer-reviews',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './freelancer-reviews.html',
   styleUrl: './freelancer-reviews.css'
 })

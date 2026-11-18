@@ -1,2 +1,38 @@
 
+<nav class="navbar">
+
+  <a routerLink="/" fragment="home" class="logo">
+    <span class="logo-icon">J</span>
+    Jobi<span>fy</span>
+  </a>
+
+  <div class="nav-links">
+    <a routerLink="/" fragment="home">Home</a>
+    <a routerLink="/reviews">Reviews clients</a>
+    <a routerLink="/freelancer-reviews">Reviews étudiants</a>
+  </div>
+
+  <div class="nav-actions">
+
+    <ng-container *ngIf="currentUser; else guest">
+
+      <span class="welcome-user">
+        Welcome, {{ currentUser.firstname }}
+      </span>
+
+      <button class="signup-btn" (click)="logout()">
+        Logout
+      </button>
+
+    </ng-container>
+
+    <ng-template #guest>
+      <a routerLink="/login" class="signup-btn">Login</a>
+      <a routerLink="/register" class="signup-btn">Sign Up</a>
+    </ng-template>
+
+  </div>
+
+</nav>
+
 <router-outlet></router-outlet>

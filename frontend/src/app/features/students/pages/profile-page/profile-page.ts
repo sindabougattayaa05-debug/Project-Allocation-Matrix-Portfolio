@@ -5,9 +5,9 @@ import { Skills } from '../../components/skills/skills';
 import { Portfolio } from '../../components/portfolio/portfolio';
 import { UserService } from '../../services/user';
 import { Router } from '@angular/router';
-
+import { RouterLink } from '@angular/router';
 @Component({
-  imports: [Profile, Skills, Portfolio],
+  imports: [Profile, Skills, Portfolio, RouterLink],
   selector: 'app-profile-page',
   styleUrl: './profile-page.css',
   templateUrl: './profile-page.html',

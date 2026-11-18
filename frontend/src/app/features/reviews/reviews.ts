@@ -2,10 +2,10 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
 import { ReviewApi } from './review-api';
-
+import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-reviews',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './reviews.html',
   styleUrl: './reviews.css'
 })

@@ -9,6 +9,8 @@ import { Reviews } from './features/reviews/reviews';
 import { FreelancerReviews } from './features/freelancer-reviews/freelancer-reviews';
 import { Jobs } from './features/jobs/jobs';
 
+import { PostJob } from './features/jobs/post-job';
+import { FindJobs } from './features/jobs/find-job';
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'login', component: Login },
@@ -16,5 +18,7 @@ export const routes: Routes = [
   { path: 'profile', component: ProfilePage },
   { path: 'reviews', component: Reviews },
   { path: 'freelancer-reviews', component: FreelancerReviews },
-  { path: 'jobs', component: Jobs }
+  { path: 'jobs', component: Jobs },
+  { path: 'post-job', component: PostJob },
+  { path: 'find-job', component: FindJobs }
 ];

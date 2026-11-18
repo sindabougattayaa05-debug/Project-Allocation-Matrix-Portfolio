@@ -45,7 +45,7 @@ const userController = {
     },
     create: async (req, res) => {
         try {
-            const { firstname, lastname, username, password, bio } = req.body;
+            const { firstname, lastname, username, password,role, bio } = req.body;
             const skills = req.body.skills === undefined ? [] : req.body.skills;
             if (!validateSkills(skills)) {
                 return res.status(400).json({
@@ -69,6 +69,7 @@ const userController = {
                 lastname,
                 username,
                 password: hashpassword,
+                role:role,
                 bio,
                 skills:skills
             });
@@ -83,6 +84,11 @@ const userController = {
                     skills: user.skills
                 }
             });
+            if (!role || !['client', 'freelancer'].includes(role)) {
+    return res.status(400).json({
+        message: "Please choose Client or Freelancer"
+    });
+}
 
         } catch (err) {
             console.error("CREATE ERROR:", err);
@@ -125,8 +131,10 @@ const userController = {
                 firstname: user.firstname,
                 lastname: user.lastname,
                 username: user.username,
+                role: user.role,
                 bio: user.bio,
                 skills: data.skills
+                
             }//retourne l'info du user
         });}
         catch (err) {
@@ -136,15 +144,29 @@ const userController = {
         }
     },
 
+
 register: async (req, res) => {
     try {
-        const { firstname, lastname, username, password } = req.body;
+        const {
+            firstname,
+            lastname,
+            username,
+            password,
+            role
+        } = req.body;
 
-        if (!firstname || !lastname || !username || !password) {
+        if (!firstname || !lastname || !username || !password || !role) {
             return res.status(400).json({
                 message: "All fields are required"
             });
         }
+
+        if (!['client', 'freelancer'].includes(role)) {
+            return res.status(400).json({
+                message: "Invalid role"
+            });
+        }
+
         const userexist = await User.findOne({
             where: { username: username }
         });
@@ -164,6 +186,7 @@ register: async (req, res) => {
             lastname,
             username,
             password: hashpassword,
+            role,
             bio: "",
             skills: []
         });
@@ -175,6 +198,7 @@ register: async (req, res) => {
                 firstname: user.firstname,
                 lastname: user.lastname,
                 username: user.username,
+                role: user.role,
                 bio: user.bio,
                 skills: user.skills
             }
@@ -186,6 +210,7 @@ register: async (req, res) => {
         });
     }
 },
+
 
     update: async (req, res) => {
         try {
