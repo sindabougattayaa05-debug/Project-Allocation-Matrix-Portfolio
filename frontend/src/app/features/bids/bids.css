@@ -1,0 +1,454 @@
+
+/* =================================
+   BIDS PAGE - PREMIUM PINK DESIGN
+================================= */
+
+.bids-container {
+  max-width: 1200px;
+  margin: 45px auto;
+  padding: 35px;
+  color: #5c2945;
+  background: linear-gradient(145deg, #fff5fa, #ffffff);
+  border: 1px solid #ffe1ef;
+  border-radius: 24px;
+  min-height: 70vh;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  box-shadow: 0 15px 45px rgba(184, 50, 128, 0.10);
+  animation: fadeIn 0.7s ease;
+  overflow-x: auto;
+}
+
+/* PAGE ANIMATION */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TITLE */
+.bids-container h2 {
+  text-align: center;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin: 10px 0 35px;
+  color: #b83280;
+  position: relative;
+}
+
+.bids-container h2::after {
+  content: "";
+  display: block;
+  width: 85px;
+  height: 4px;
+  margin: 12px auto 0;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #ec70ac, #b83280);
+}
+
+/* ADD BID FORM */
+.add-bid-form {
+  background: linear-gradient(135deg, #fff0f7, #ffffff);
+  padding: 25px;
+  border: 1px solid #ffd5e8;
+  border-radius: 18px;
+  margin-bottom: 30px;
+  box-shadow: 0 6px 20px rgba(184, 50, 128, 0.07);
+}
+
+.add-bid-form h3 {
+  color: #b83280;
+  font-size: 21px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: #8e3868;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid #f3bfd8;
+  border-radius: 12px;
+  background: white;
+  color: #5c2945;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.form-group textarea {
+  min-height: 95px;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #b83280;
+  box-shadow: 0 0 0 4px rgba(184, 50, 128, 0.10);
+}
+
+/* ADD BUTTON */
+.add-btn {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #ec70ac, #b83280);
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.add-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(184, 50, 128, 0.25);
+}
+
+/* OFFERS COUNT */
+.bids-container > p:not(.error) {
+  display: inline-block;
+  padding: 12px 20px;
+  margin-bottom: 22px;
+  background: linear-gradient(135deg, #ffe1ef, #fff0f7);
+  color: #b83280;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(184, 50, 128, 0.08);
+  border: 1px solid #ffd5e8;
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #ffe1ef;
+  box-shadow: 0 8px 25px rgba(184, 50, 128, 0.09);
+}
+
+/* TABLE HEADER */
+thead {
+  background: linear-gradient(135deg, #ec70ac, #b83280);
+}
+
+th {
+  padding: 19px 14px;
+  color: white;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* TABLE CELLS */
+td {
+  padding: 18px 14px;
+  color: #715365;
+  border-bottom: 1px solid #ffeaf2;
+  font-size: 14px;
+  transition: background 0.25s ease;
+}
+
+/* ALTERNATING ROWS */
+tbody tr:nth-child(even) {
+  background: #fff8fb;
+}
+
+tbody tr {
+  transition: background 0.25s ease;
+}
+
+tbody tr:hover {
+  background: #ffeaf2;
+}
+
+/* ID COLUMN */
+td:first-child {
+  color: #b83280;
+  font-weight: 800;
+}
+
+/* PRICE COLUMN */
+td:nth-child(3) {
+  color: #b83280;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* STATUS BADGES */
+.status {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  transition: 0.3s ease;
+}
+
+.status:hover {
+  transform: scale(1.05);
+}
+
+.status.pending {
+  background: #fff0c9;
+  color: #9a6810;
+  border: 1px solid #ffe2a0;
+}
+
+.status.accepted {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
+.status.rejected {
+  background: #ffe4e6;
+  color: #be123c;
+  border: 1px solid #fda4af;
+}
+
+/* ACTIONS */
+.actions {
+  white-space: nowrap;
+  min-width: 210px;
+}
+
+/* ACCEPT BUTTON */
+.accept-btn {
+  padding: 9px 15px;
+  margin: 3px;
+  border: 1px solid #86efac;
+  border-radius: 22px;
+  background: #dcfce7;
+  color: #15803d;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.accept-btn:hover {
+  background: #16a34a;
+  color: white;
+  border-color: #16a34a;
+  box-shadow: 0 5px 14px rgba(22, 163, 74, 0.20);
+  transform: translateY(-3px);
+}
+
+/* REJECT BUTTON */
+.reject-btn {
+  padding: 9px 15px;
+  margin: 3px;
+  border: 1px solid #fda4af;
+  border-radius: 22px;
+  background: #ffe4e6;
+  color: #be123c;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.reject-btn:hover {
+  background: #e11d48;
+  color: white;
+  border-color: #e11d48;
+  box-shadow: 0 5px 14px rgba(225, 29, 72, 0.20);
+  transform: translateY(-3px);
+}
+
+/* DELETE BUTTON */
+.delete-btn {
+  padding: 10px 19px;
+  margin: 3px;
+  border: 1px solid #ffd0e3;
+  border-radius: 25px;
+  background: #fff0f6;
+  color: #c02f76;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.delete-btn:hover {
+  background: linear-gradient(135deg, #ec70ac, #b83280);
+  color: white;
+  border-color: #b83280;
+  box-shadow: 0 6px 15px rgba(184, 50, 128, 0.25);
+  transform: translateY(-3px);
+}
+
+.delete-btn:active,
+.accept-btn:active,
+.reject-btn:active {
+  transform: scale(0.95);
+}
+
+/* BUTTON ACCESSIBILITY */
+button:focus-visible {
+  outline: 3px solid #ec70ac;
+  outline-offset: 3px;
+}
+
+/* ERROR MESSAGE */
+.error {
+  color: #b42318;
+  background: #fff0f0;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border-left: 4px solid #dc2626;
+  font-weight: 600;
+}
+
+/* EMPTY TABLE */
+tbody tr td[colspan] {
+  text-align: center;
+  padding: 35px;
+  color: #b83280;
+  font-weight: 700;
+  background: #fff8fb;
+}
+
+/* TABLE SCROLLBAR */
+.bids-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.bids-container::-webkit-scrollbar-track {
+  background: #fff0f6;
+  border-radius: 10px;
+}
+
+.bids-container::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #ec70ac, #b83280);
+  border-radius: 10px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+  .bids-container {
+    margin: 25px 15px;
+    padding: 25px 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .bids-container {
+    margin: 12px;
+    padding: 20px 12px;
+    border-radius: 16px;
+  }
+
+  .bids-container h2 {
+    font-size: 25px;
+  }
+
+  .bids-container > p:not(.error) {
+    font-size: 12px;
+  }
+
+  th, td {
+    padding: 13px 10px;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .bids-container,
+  tbody tr,
+  .delete-btn,
+  .accept-btn,
+  .reject-btn,
+  .add-btn,
+  .status {
+    animation: none;
+    transition: none;
+  }
+}
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 220px;
+}
+
+.actions button {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+  white-space: nowrap;
+}
+
+.accept-btn {
+  background: #d8f5e3;
+  color: #187a43;
+}
+
+.accept-btn:hover {
+  background: #187a43;
+  color: white;
+}
+
+.reject-btn {
+  background: #ffe0e5;
+  color: #b4233c;
+}
+
+.reject-btn:hover {
+  background: #b4233c;
+  color: white;
+}
+
+.delete-btn {
+  background: #fce4ec;
+  color: #ad1457;
+}
+
+.delete-btn:hover {
+  background: #ad1457;
+  color: white;
+}
+.reset-btn {
+  background: #6c63a8;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.reset-btn:hover {
+  background: #514985;
+  transform: translateY(-2px);
+}
