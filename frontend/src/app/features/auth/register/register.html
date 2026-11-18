@@ -1,0 +1,123 @@
+
+<div class="register-page">
+
+  <!-- LEFT BRAND SIDE -->
+  <div class="register-brand">
+    <div class="brand-content">
+
+      <img src="assets/jobify.png" alt="Jobify Logo">
+
+      <h1>Join Jobify Today!</h1>
+
+      <p>
+        Create your account and discover new opportunities.
+        Connect with clients and freelancers and start your journey.
+      </p>
+
+      <div class="brand-features">
+        <div>✦ Find exciting opportunities</div>
+        <div>✦ Connect with talented people</div>
+        <div>✦ Build your professional future</div>
+      </div>
+
+      <div class="brand-footer">
+        JOBIFY — YOUR FUTURE STARTS HERE
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RIGHT REGISTER FORM -->
+  <div class="register-section">
+
+    <div class="register-container">
+
+      <span class="welcome">WELCOME TO JOBIFY</span>
+
+      <h2>Create Account</h2>
+
+      <p class="subtitle">
+        Fill in your information to get started.
+      </p>
+
+      <form (ngSubmit)="register()">
+
+        <label>First Name</label>
+        <input
+          type="text"
+          name="firstname"
+          [(ngModel)]="firstname"
+          placeholder="Enter your first name"
+          required
+        >
+
+        <label>Last Name</label>
+        <input
+          type="text"
+          name="lastname"
+          [(ngModel)]="lastname"
+          placeholder="Enter your last name"
+          required
+        >
+
+        <label>Username</label>
+        <input
+          type="text"
+          name="username"
+          [(ngModel)]="username"
+          placeholder="Choose a username"
+          required
+        >
+
+        <label>Password</label>
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Create a password"
+          required
+        >
+
+        <label>Account Type</label>
+
+        <div class="role-selection">
+
+          <button
+            type="button"
+            [class.active]="role === 'client'"
+            (click)="role = 'client'"
+          >
+            Client
+          </button>
+
+          <button
+            type="button"
+            [class.active]="role === 'freelancer'"
+            (click)="role = 'freelancer'"
+          >
+            Freelancer
+          </button>
+
+        </div>
+
+        <p class="error" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </p>
+
+        <button type="submit">
+          Create Account →
+        </button>
+
+      </form>
+
+      <p class="login-text">
+        Already have an account?
+        <a routerLink="/login">Login</a>
+      </p>
+
+      <a routerLink="/" class="home-link">← Back to Home</a>
+
+    </div>
+  </div>
+
+</div>
