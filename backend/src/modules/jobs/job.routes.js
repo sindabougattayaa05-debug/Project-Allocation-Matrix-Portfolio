@@ -5,7 +5,9 @@ const router = express.Router();
 const {
   createJob,
   getAllJobs,
+
   getMyJobs,
+
   getJobById,
   updateJob,
   deleteJob
@@ -19,10 +21,11 @@ router.post('/', validateJob, createJob);
 // READ ALL
 router.get('/', getAllJobs);
 
+
 // GET JOBS OF ONE CLIENT
 router.get('/my/:userId', getMyJobs);
 
-// READ ONE
+
 router.get('/:id', getJobById);
 
 // UPDATE

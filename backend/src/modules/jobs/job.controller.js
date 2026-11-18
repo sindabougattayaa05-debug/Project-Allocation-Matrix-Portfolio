@@ -66,6 +66,7 @@ const getMyJobs = async (req, res) => {
 };
 
 
+origin/chahd-felli
 // GET ONE JOB
 const getJobById = async (req, res) => {
   try {
@@ -146,6 +147,7 @@ const deleteJob = async (req, res) => {
 module.exports = {
   createJob,
   getAllJobs,
+
   getMyJobs,
   getJobById,
   updateJob,

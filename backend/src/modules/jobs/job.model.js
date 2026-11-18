@@ -1,4 +1,5 @@
 
+
 const { DataTypes } = require("sequelize");
 const { bd } = require("../../config/bd");
 

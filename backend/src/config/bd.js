@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 const { Sequelize } = require("sequelize");
 
@@ -8,6 +9,14 @@ const bd = new Sequelize({
     host: "localhost",
     dialect:"mysql"
 
+=======
+const { Sequelize } = require("sequelize");
+
+const bd = new Sequelize("marketplace", "root", "", {
+    host: "localhost",
+    port: 3306,
+    dialect: "mysql"
+>>>>>>> origin/chahd-felli
 });
 
 module.exports = { bd };

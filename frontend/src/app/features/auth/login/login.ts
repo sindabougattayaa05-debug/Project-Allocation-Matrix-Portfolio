@@ -4,10 +4,17 @@ import { Router, RouterLink } from '@angular/router';
 import { UserService } from '../../students/services/user';
 
 @Component({
+<<<<<<< HEAD
   imports: [RouterLink],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',
+=======
+  selector: 'app-login',
+  imports: [RouterLink],
+  templateUrl: './login.html',
+  styleUrl: './login.css',
+>>>>>>> origin/chahd-felli
 })
 export class Login {
 
@@ -54,6 +61,7 @@ export class Login {
 
         alert('Login successful!');
 
+<<<<<<< HEAD
         // Redirection selon le rôle
         // Redirection selon le rôle
         if (user.role === 'client') {
@@ -62,6 +70,10 @@ export class Login {
         this.router.navigate(['/profile']);
       }
 
+=======
+        // Redirection après connexion
+        this.router.navigate(['/bids']);
+>>>>>>> origin/chahd-felli
 
       },
 
