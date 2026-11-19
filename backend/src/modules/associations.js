@@ -1,5 +1,5 @@
 
-const User = require("./users/user.model");
+const User = require("./users/models/user.model");
 const Job = require("./jobs/job.model");
 const Bid = require("./Bid/Bid");
 

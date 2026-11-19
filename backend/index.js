@@ -1,21 +1,16 @@
-
 require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
 const { bd } = require("./src/config/bd");
 
+const app = express();
+const PORT = 3000;
+
 // Load models and associations
 require("./src/modules/associations");
 
-// Routes
-const userRoutes = require("./src/modules/users/user.router");
-const bidRoutes = require("./src/modules/Bid/bidRoutes");
-const jobRoutes = require("./src/modules/jobs/job.routes");
-
-const app = express();
-
-// CORS Configuration
+// Middleware
 app.use(cors({
     origin: "http://localhost:4200",
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
@@ -24,34 +19,42 @@ app.use(cors({
 
 app.use(express.json());
 
-// Request Logger
+// Request logger
 app.use((req, res, next) => {
     console.log("REQUEST RECEIVED:", req.method, req.url);
     next();
 });
 
-// API Routes
-app.use("/api/users", userRoutes);
-app.use("/api/bids", bidRoutes);
-app.use("/api/jobs", jobRoutes);
+// Users routes
+const userRouter = require("./src/modules/users/routers/user.router");
+app.use("/users", userRouter);
+app.use("/api/users", userRouter);
 
-// Test Route
+// Jobs routes
+const jobRouter = require("./src/modules/jobs/job.routes");
+app.use("/api/jobs", jobRouter);
+
+// Reviews routes
+const reviewRoutes = require("./src/modules/reviews/routers/review.routes");
+app.use("/api/reviews", reviewRoutes);
+//test route :
 app.get("/test", (req, res) => {
     res.send("TEST ROUTE WORKS");
 });
+// Bids routes
+const bidRoutes = require("./src/modules/Bid/bidRoutes");
+app.use("/api/bids", bidRoutes);
 
-// Home Route
+// Home route
 app.get("/", (req, res) => {
     res.send("Student Micro-Job Marketplace API is working!");
 });
 
-// Server Configuration
-const PORT = 3000;
-
+// Start server
 async function startServer() {
     try {
         await bd.authenticate();
-        console.log("Database connected!");
+        console.log("Database connected successfully!");
 
         await bd.sync();
         console.log("Database tables synchronized!");
@@ -62,7 +65,6 @@ async function startServer() {
 
     } catch (error) {
         console.error("Server startup error:", error);
-        process.exit(1);
     }
 }
 
