@@ -36,4 +36,8 @@ Bid.belongsTo(User, {
     as: "student"
 });
 
-module.exports = { User, Job, Bid };
+module.exports = {
+    User,
+    Job,
+    Bid
+};

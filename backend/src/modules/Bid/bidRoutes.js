@@ -4,19 +4,19 @@ const router = express.Router();
 
 const bidController = require("./bidController");
 
-// Create a new bid
+// CREATE BID
 router.post("/", bidController.createBid);
 
-// Get all bids
+// GET ALL BIDS
 router.get("/", bidController.getAllBids);
 
-// Get bid by ID
+// GET BID BY ID
 router.get("/:id", bidController.getBidById);
 
-// Update bid status
+// UPDATE BID STATUS
 router.patch("/:id/status", bidController.updateBidStatus);
 
-// Delete a bid
+// DELETE BID
 router.delete("/:id", bidController.deleteBid);
 
 module.exports = router;

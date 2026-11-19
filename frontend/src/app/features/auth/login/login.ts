@@ -32,17 +32,24 @@ export class Login {
     }
 
     this.userService.loginUser({
-      username: username,
+      username: username.trim(),
       password: password
     }).subscribe({
 
       next: (response: any) => {
 
         console.log('LOGIN RESPONSE:', response);
-        console.log('DATABASE ROLE:', response.user.role);
-        console.log('SELECTED ROLE:', this.selectedRole);
+
+        // Vérifier la réponse du serveur
+        if (!response || !response.user || !response.token) {
+          alert('Invalid server response!');
+          return;
+        }
 
         const user = response.user;
+
+        console.log('DATABASE ROLE:', user.role);
+        console.log('SELECTED ROLE:', this.selectedRole);
 
         // Vérifier si le rôle choisi correspond au compte
         if (user.role !== this.selectedRole) {
@@ -50,6 +57,8 @@ export class Login {
           return;
         }
 
+        // Sauvegarder le token et les informations utilisateur
+        localStorage.setItem('token', response.token);
         localStorage.setItem('user', JSON.stringify(user));
 
         alert('Login successful!');
@@ -60,7 +69,11 @@ export class Login {
       },
 
       error: (err) => {
-        alert(err.error?.message || 'Login failed!');
+        console.error('LOGIN ERROR:', err);
+
+        alert(
+          err.error?.message || 'Login failed!'
+        );
       }
 
     });
