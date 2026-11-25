@@ -45,57 +45,92 @@ const userController = {
         }
     },
     create: async (req, res) => {
-        try {
-            const { firstname, lastname, username, password,role, bio } = req.body;
-            const skills = req.body.skills === undefined ? [] : req.body.skills;
-            if (!validateSkills(skills)) {
-                return res.status(400).json({
-                    message: "Skills invalides"});
-            }
+    try {
+        const {
+            firstname,
+            lastname,
+            username,
+            password,
+            role,
+            bio
+        } = req.body;
 
-            const userexist = await User.findOne({
-                where: { username: username }
+        const skills = req.body.skills === undefined
+            ? []
+            : req.body.skills;
+
+        // 1. Validate required fields
+        if (!firstname || !lastname || !username || !password || !role) {
+            return res.status(400).json({
+                message: "All fields are required"
             });
-
-            if (userexist) {
-                return res.status(409).json({ 
-                    message: "Username already exists" });
-            }
-            const id = uuidv4();
-            const hashpassword = await bcrypt.hash(password, 10);
-
-            const user = await User.create({
-                id,
-                firstname,
-                lastname,
-                username,
-                password: hashpassword,
-                role:role,
-                bio,
-                skills:skills
-            });
-            res.status(201).json({
-                message: "User created successfully",
-                user: {
-                    id: user.id,
-                    firstname: user.firstname,
-                    lastname: user.lastname,
-                    username: user.username,
-                    bio: user.bio,
-                    skills: user.skills
-                }
-            });
-            if (!role || !['client', 'freelancer'].includes(role)) {
-    return res.status(400).json({
-        message: "Please choose Client or Freelancer"
-    });
-}
-
-        } catch (err) {
-            console.error("CREATE ERROR:", err);
-            res.status(500).json({ message: err.message });
         }
-    },
+
+        // 2. Validate role
+        if (!['client', 'freelancer'].includes(role)) {
+            return res.status(400).json({
+                message: "Please choose Client or Freelancer"
+            });
+        }
+
+        // 3. Validate skills
+        if (!validateSkills(skills)) {
+            return res.status(400).json({
+                message: "Skills invalides"
+            });
+        }
+
+        // 4. Check if username already exists
+        const userexist = await User.findOne({
+            where: { username }
+        });
+
+        if (userexist) {
+            return res.status(409).json({
+                message: "Username already exists"
+            });
+        }
+
+        // 5. Generate ID
+        const id = uuidv4();
+
+        // 6. Hash password
+        const hashpassword = await bcrypt.hash(password, 10);
+
+        // 7. Create user
+        const user = await User.create({
+            id,
+            firstname,
+            lastname,
+            username,
+            password: hashpassword,
+            role,
+            bio,
+            skills
+        });
+
+        // 8. Return response
+        return res.status(201).json({
+            message: "User created successfully",
+            user: {
+                id: user.id,
+                firstname: user.firstname,
+                lastname: user.lastname,
+                username: user.username,
+                role: user.role,
+                bio: user.bio,
+                skills: user.skills
+            }
+        });
+
+    } catch (err) {
+        console.error("CREATE ERROR:", err);
+
+        return res.status(500).json({
+            message: err.message
+        });
+    }
+},
     login: async (req, res) => {
         try {
             const { username, password } = req.body;

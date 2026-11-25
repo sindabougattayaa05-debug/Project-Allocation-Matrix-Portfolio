@@ -1,8 +1,12 @@
 
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { finalize } from 'rxjs';
+
 import { BidsApi, Bid } from './bids-api';
+import { JobService,Job } from '../jobs/job';
+
 
 @Component({
   selector: 'app-bids',
@@ -14,95 +18,264 @@ import { BidsApi, Bid } from './bids-api';
 export class Bids implements OnInit {
 
   bids: Bid[] = [];
+  jobs: Job[] = [];
+
   errorMessage = '';
+  successMessage = '';
+
+  isSubmitting = false;
+  updatingBidId: string | null = null;
+  deletingBidId: string | null = null;
 
   newBid = {
+    jobId: '',
     message: '',
     price: 0
   };
 
-  constructor(private bidsApi: BidsApi) {}
+  constructor(
+    private bidsApi: BidsApi,
+    private jobService: JobService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
     this.loadBids();
+    this.loadJobs();
   }
 
-  // Get all bids
- loadBids(): void {
-  this.bidsApi.getAllBids().subscribe({
-    next: (data) => {
-      console.log('BIDS RECEIVED:', data);
-      this.bids = data;
-      console.log('BIDS LENGTH:', this.bids.length);
-console.log('BIDS DATA:', this.bids);
-      this.errorMessage = '';
-    },
-    error: (error) => {
-      console.error('Error loading bids:', error);
-      this.errorMessage = 'Error loading bids';
-    }
-  });
-}
+  // LOAD ALL BIDS
+  loadBids(): void {
+    this.bidsApi.getAllBids().subscribe({
+      next: (response) => {
+        this.bids = response.data || [];
+        this.cdr.detectChanges();
+      },
+      error: (error) => {
+        console.error('Error loading bids:', error);
+        this.errorMessage = 'Unable to load bids.';
+        this.cdr.detectChanges();
+      }
+    });
+  }
 
-  // Add new bid
+  // LOAD ALL JOBS
+  loadJobs(): void {
+    this.jobService.getJobs().subscribe({
+      next: (response) => {
+        this.jobs = response.data || [];
+        this.cdr.detectChanges();
+      },
+      error: (error) => {
+        console.error('Error loading jobs:', error);
+        this.errorMessage = 'Unable to load jobs.';
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  // ADD NEW BID
   addBid(): void {
-    if (
-      !this.newBid.message.trim() ||
-      this.newBid.price <= 0
-    ) {
-      this.errorMessage = 'Please enter a valid message and price';
+
+    this.errorMessage = '';
+    this.successMessage = '';
+
+    if (this.isSubmitting) return;
+
+    if (!this.newBid.jobId) {
+      this.errorMessage = 'Please select a job.';
       return;
     }
 
-    this.bidsApi.createBid(this.newBid).subscribe({
-      next: () => {
-        this.newBid = {
-          message: '',
-          price: 0
-        };
+    if (!this.newBid.message.trim()) {
+      this.errorMessage = 'Please enter a message.';
+      return;
+    }
 
-        this.errorMessage = '';
-        this.loadBids();
-      },
-      error: (error) => {
-        console.error('Error adding bid:', error);
-        this.errorMessage = 'Error adding bid';
+    const numericPrice = Number(this.newBid.price);
+
+    if (!Number.isFinite(numericPrice) || numericPrice <= 0) {
+      this.errorMessage = 'Please enter a valid price.';
+      return;
+    }
+
+    let user: any;
+
+    try {
+      const storedUser = localStorage.getItem('user');
+
+      if (!storedUser) {
+        this.errorMessage = 'Please login first.';
+        return;
       }
-    });
+
+      user = JSON.parse(storedUser);
+
+    } catch (error) {
+      console.error('User parsing error:', error);
+      this.errorMessage = 'Invalid user information. Please login again.';
+      return;
+    }
+
+    if (!user || !user.id) {
+      this.errorMessage = 'User ID not found. Please login again.';
+      return;
+    }
+
+    const bidData = {
+      jobId: String(this.newBid.jobId),
+      studentId: String(user.id),
+      message: this.newBid.message.trim(),
+      price: numericPrice
+    };
+
+    console.log('Sending bid:', bidData);
+
+    this.isSubmitting = true;
+
+    this.bidsApi.createBid(bidData)
+      .pipe(
+        finalize(() => {
+          this.isSubmitting = false;
+          this.cdr.detectChanges();
+        })
+      )
+      .subscribe({
+        next: (response) => {
+
+          console.log('Bid created:', response);
+
+          this.successMessage =
+            response.message || 'Bid added successfully!';
+
+          this.newBid = {
+            jobId: '',
+            message: '',
+            price: 0
+          };
+
+          this.loadBids();
+          this.cdr.detectChanges();
+        },
+
+        error: (error) => {
+          console.error('Create bid error:', error);
+
+          this.errorMessage =
+            error.error?.message || 'Error adding bid.';
+
+          this.cdr.detectChanges();
+        }
+      });
   }
 
-  // Accept, Reject or Reset bid status
+  // UPDATE BID STATUS
   updateStatus(
-    id: number,
-    status: 'PENDING' | 'ACCEPTED' | 'REJECTED'
+    id: string,
+    status: 'ACCEPTED' | 'REJECTED' | 'COMPLETED'
   ): void {
 
-    this.bidsApi.updateBidStatus(id, status).subscribe({
-      next: () => {
-        this.loadBids();
-      },
-      error: (error) => {
-        console.error('Error updating bid status:', error);
-        this.errorMessage = 'Error updating bid status';
-      }
-    });
+    this.errorMessage = '';
+    this.successMessage = '';
+
+    if (this.updatingBidId !== null ||
+        this.deletingBidId !== null) {
+      return;
+    }
+
+    const bidId = String(id);
+
+    this.updatingBidId = bidId;
+    this.cdr.detectChanges();
+
+    this.bidsApi.updateBidStatus(id, status)
+      .pipe(
+        finalize(() => {
+          this.updatingBidId = null;
+          this.cdr.detectChanges();
+        })
+      )
+      .subscribe({
+        next: (response) => {
+
+          this.bids = this.bids.map(bid =>
+            String(bid.id) === bidId
+              ? {
+                  ...bid,
+                  status: response.data?.status || status
+                }
+              : bid
+          );
+
+          this.successMessage =
+            response.message ||
+            'Bid status updated successfully.';
+
+          this.cdr.detectChanges();
+        },
+
+        error: (error) => {
+          console.error('Error updating bid:', error);
+
+          this.errorMessage =
+            error.error?.message ||
+            'Error updating bid status.';
+
+          this.cdr.detectChanges();
+        }
+      });
   }
 
-  // Delete bid
-  deleteBid(id: number): void {
-    this.bidsApi.deleteBid(id).subscribe({
-      next: () => {
-        this.loadBids();
-      },
-      error: (error) => {
-        console.error('Error deleting bid:', error);
-        this.errorMessage = 'Error deleting bid';
-      }
-    });
+  // DELETE BID
+  deleteBid(id: string): void {
+
+    this.errorMessage = '';
+    this.successMessage = '';
+
+    if (this.updatingBidId !== null ||
+        this.deletingBidId !== null) {
+      return;
+    }
+
+    const bidId = String(id);
+
+    this.deletingBidId = bidId;
+    this.cdr.detectChanges();
+
+    this.bidsApi.deleteBid(id)
+      .pipe(
+        finalize(() => {
+          this.deletingBidId = null;
+          this.cdr.detectChanges();
+        })
+      )
+      .subscribe({
+        next: (response) => {
+
+          this.bids = this.bids.filter(
+            bid => String(bid.id) !== bidId
+          );
+
+          this.successMessage =
+            response.message || 'Bid deleted successfully.';
+
+          this.cdr.detectChanges();
+        },
+
+        error: (error) => {
+          console.error('Delete bid error:', error);
+
+          this.errorMessage =
+            error.error?.message || 'Error deleting bid.';
+
+          this.cdr.detectChanges();
+        }
+      });
   }
 
-  // Confirm before deleting
-  confirmDelete(id: number): void {
+  // CONFIRM DELETE
+  confirmDelete(id: string): void {
+
     const confirmed = confirm(
       'Are you sure you want to delete this bid?'
     );
@@ -110,6 +283,20 @@ console.log('BIDS DATA:', this.bids);
     if (confirmed) {
       this.deleteBid(id);
     }
+  }
+
+  // CHECK STATUS
+  isAccepted(status: string): boolean {
+    return status === 'ACCEPTED';
+  }
+
+  isCompleted(status: string): boolean {
+    return status === 'COMPLETED';
+  }
+
+  // TRACK BID ID
+  trackByBidId(index: number, bid: Bid): string {
+    return String(bid.id);
   }
 
 }

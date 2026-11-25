@@ -39,4 +39,8 @@ export class UserService {
   getUsers(): Observable<any> {
     return this.http.get(`${this.url}/showall`);
   }
+  deleteUser(id: string): Observable<any> {
+  return this.http.delete(`${this.url}/delete/${id}`);
+  }
+  
 }

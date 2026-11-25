@@ -3,9 +3,6 @@ const User = require('./users/models/user.model');
 const Job = require('./jobs/job.model');
 const Review = require('./reviews/models/review.model');
 
-
-const User = require("./users/user.model");
-const Job = require("./jobs/job.model");
 const Bid = require("./Bid/Bid");
 
 User.hasMany(Job, {
@@ -64,9 +61,17 @@ Bid.belongsTo(Job, {
 
 // Freelancer submits Bids
 
+User.hasMany(Bid, {
+    foreignKey: "studentId",
+    as: "myBids"
+});
 
 Bid.belongsTo(User, {
     foreignKey: "studentId",
     as: "student"
 });
-
+module.exports = {
+    User,
+    Job,
+    Bid
+};

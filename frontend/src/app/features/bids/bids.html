@@ -3,119 +3,226 @@
 
   <h2>Gestion des offres (Bids)</h2>
 
+  <!-- Messages -->
   <p *ngIf="errorMessage" class="error">
     {{ errorMessage }}
   </p>
 
-  <!-- Add New Bid Form -->
+  <p *ngIf="successMessage" class="success">
+    {{ successMessage }}
+  </p>
+
+  <!-- ADD NEW BID -->
   <div class="add-bid-form">
-    <h3>Ajouter une nouvelle offre</h3>
+
+    <h3>Add a New Bid</h3>
 
     <form (ngSubmit)="addBid()">
 
       <div class="form-group">
-        <label>Message</label>
-        <textarea
-          name="message"
-          [(ngModel)]="newBid.message"
-          placeholder="Describe your proposal..."
-          required>
-        </textarea>
+
+        <label for="jobId">Select Job</label>
+
+        <select
+          id="jobId"
+          name="jobId"
+          [(ngModel)]="newBid.jobId"
+          required
+        >
+          <option value="">-- Select a Job --</option>
+
+          <option
+            *ngFor="let job of jobs"
+            [value]="job.id"
+          >
+            {{ job.title }} (ID: {{ job.id }})
+          </option>
+
+        </select>
+
+        <p *ngIf="jobs.length === 0">
+          No jobs available.
+        </p>
+
       </div>
 
       <div class="form-group">
-        <label>Price (TND)</label>
-        <input
-          type="number"
-          name="price"
-          [(ngModel)]="newBid.price"
-          placeholder="Enter your price"
-          min="0.01"
-          step="0.01"
-          required>
+
+        <label for="message">Message</label>
+
+        <textarea
+          id="message"
+          name="message"
+          [(ngModel)]="newBid.message"
+          placeholder="Write your proposal..."
+          required
+        ></textarea>
+
       </div>
 
-      <button type="submit" class="add-btn">
-        Add Bid
+      <div class="form-group">
+
+        <label for="price">Price</label>
+
+        <input
+          id="price"
+          name="price"
+          type="number"
+          [(ngModel)]="newBid.price"
+          min="0.01"
+          step="0.01"
+          placeholder="Enter your price"
+          required
+        >
+
+      </div>
+
+      <button
+        type="submit"
+        class="submit-btn"
+        [disabled]="isSubmitting"
+      >
+        {{ isSubmitting ? 'Loading...' : 'Add Bid' }}
       </button>
 
     </form>
+
   </div>
 
-  <p>Nombre des offres : {{ bids.length }}</p>
 
-  <table>
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Message</th>
-        <th>Price</th>
-        <th>Status</th>
-        <th>Created At</th>
-        <th>Updated At</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
+  <!-- BIDS LIST -->
+  <div class="bids-list">
 
-    <tbody>
-      <tr *ngFor="let bid of bids">
+    <h3>All Bids ({{ bids.length }})</h3>
 
-        <td>{{ bid.id }}</td>
-        <td>{{ bid.message }}</td>
-        <td>{{ bid.price }} TND</td>
+    <div class="table-responsive">
 
-        <td>
-          <span
-            class="status"
-            [ngClass]="{
-              'pending': bid.status === 'PENDING',
-              'accepted': bid.status === 'ACCEPTED',
-              'rejected': bid.status === 'REJECTED'
-            }">
-            {{ bid.status }}
-          </span>
-        </td>
+      <table>
 
-        <td>{{ bid.createdAt | date:'short' }}</td>
-        <td>{{ bid.updatedAt | date:'short' }}</td>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Job ID</th>
+            <th>Student ID</th>
+            <th>Message</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Created At</th>
+            <th>Updated At</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
 
-        <td class="actions">
+        <tbody>
 
-          <button
-            *ngIf="bid.status === 'PENDING'"
-            class="accept-btn"
-            (click)="updateStatus(bid.id, 'ACCEPTED')">
-            Accept
-          </button>
+          <tr
+            *ngFor="let bid of bids; trackBy: trackByBidId"
+          >
 
-          <button
-            *ngIf="bid.status === 'PENDING'"
-            class="reject-btn"
-            (click)="updateStatus(bid.id, 'REJECTED')">
-            Reject
-          </button>
+            <td>{{ bid.id }}</td>
 
-          <button
-            *ngIf="bid.status !== 'PENDING'"
-            class="reset-btn"
-            (click)="updateStatus(bid.id, 'PENDING')">
-            Reset
-          </button>
+            <td>{{ bid.jobId }}</td>
 
-          <button
-            class="delete-btn"
-            (click)="confirmDelete(bid.id)">
-            Delete
-          </button>
+            <td>{{ bid.studentId }}</td>
 
-        </td>
-      </tr>
+            <td>{{ bid.message }}</td>
 
-      <tr *ngIf="bids.length === 0">
-        <td colspan="7">Aucune offre disponible</td>
-      </tr>
+            <td>{{ bid.price }}</td>
 
-    </tbody>
-  </table>
+            <!-- STATUS -->
+            <td>
+
+              <span
+                class="status-badge"
+                [ngClass]="{
+                  'pending': bid.status === 'PENDING',
+                  'accepted': bid.status === 'ACCEPTED',
+                  'rejected': bid.status === 'REJECTED',
+                  'completed': bid.status === 'COMPLETED'
+                }"
+              >
+                {{ bid.status }}
+              </span>
+
+            </td>
+
+            <td>
+              {{ bid.createdAt | date:'short' }}
+            </td>
+
+            <td>
+              {{ bid.updatedAt | date:'short' }}
+            </td>
+
+            <!-- ACTIONS -->
+            <td class="actions">
+
+              <!-- ACCEPT AND REJECT -->
+              <ng-container *ngIf="bid.status === 'PENDING'">
+
+                <button
+                  type="button"
+                  class="accept-btn"
+                  (click)="updateStatus(bid.id, 'ACCEPTED')"
+                  [disabled]="updatingBidId !== null || deletingBidId !== null"
+                >
+                  {{ updatingBidId === bid.id ? 'Loading...' : 'Accept' }}
+                </button>
+
+                <button
+                  type="button"
+                  class="reject-btn"
+                  (click)="updateStatus(bid.id, 'REJECTED')"
+                  [disabled]="updatingBidId !== null || deletingBidId !== null"
+                >
+                  {{ updatingBidId === bid.id ? 'Loading...' : 'Reject' }}
+                </button>
+
+              </ng-container>
+
+
+              <!-- COMPLETED -->
+              <button
+                *ngIf="bid.status === 'ACCEPTED'"
+                type="button"
+                class="completed-btn"
+                (click)="updateStatus(bid.id, 'COMPLETED')"
+                [disabled]="updatingBidId !== null || deletingBidId !== null"
+              >
+                {{ updatingBidId === bid.id ? 'Loading...' : 'Completed' }}
+              </button>
+
+
+              <!-- DELETE -->
+              <button
+                type="button"
+                class="delete-btn"
+                (click)="confirmDelete(bid.id)"
+                [disabled]="deletingBidId !== null || updatingBidId !== null"
+              >
+                {{ deletingBidId === bid.id ? 'Loading...' : 'Delete' }}
+              </button>
+
+            </td>
+
+          </tr>
+
+
+          <!-- EMPTY TABLE -->
+          <tr *ngIf="bids.length === 0">
+
+            <td colspan="9" class="empty-message">
+              No bids available.
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
 
 </div>

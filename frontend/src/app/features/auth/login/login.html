@@ -1,11 +1,35 @@
-
 <div class="login-page">
+
+  <!-- Toast Notification -->
+  @if (showToast) {
+    <div class="toast-notification"
+         [class.success]="toastType === 'success'"
+         [class.error]="toastType === 'error'">
+
+      <div class="toast-icon">
+        @if (toastType === 'success') {
+          ✓
+        } @else {
+          !
+        }
+      </div>
+
+      <div class="toast-content">
+        <strong>
+          {{ toastType === 'success' ? 'Success!' : 'Oops!' }}
+        </strong>
+        <p>{{ toastMessage }}</p>
+      </div>
+
+      <button type="button" class="toast-close"
+              (click)="closeToast()">×</button>
+    </div>
+  }
 
   <!-- PARTIE GAUCHE : PRESENTATION JOBIFY -->
   <div class="login-brand">
 
     <div class="brand-content">
-
       <img src="/jobify-logo.png" alt="Jobify Logo">
 
       <h1>La plateforme des étudiants, par les étudiants.</h1>
@@ -26,8 +50,8 @@
       <div class="brand-footer">
         YOUR SKILLS. YOUR OPPORTUNITIES. YOUR FUTURE.
       </div>
-
     </div>
+
   </div>
 
   <!-- PARTIE DROITE : LOGIN -->
@@ -36,41 +60,33 @@
     <div class="login-container">
 
       <span class="welcome">WELCOME BACK</span>
-      <div class="role-selection">
-  <button
-    type="button"
-    [class.active]="selectedRole === 'client'"
-    (click)="selectedRole = 'client'">
-    Client
-  </button>
 
-  <button
-    type="button"
-    [class.active]="selectedRole === 'freelancer'"
-    (click)="selectedRole = 'freelancer'">
-    Freelancer
-  </button>
-</div>
+      <div class="role-selection">
+        <button type="button"
+                [class.active]="selectedRole === 'client'"
+                (click)="selectedRole = 'client'">
+          Client
+        </button>
+
+        <button type="button"
+                [class.active]="selectedRole === 'freelancer'"
+                (click)="selectedRole = 'freelancer'">
+          Freelancer
+        </button>
+      </div>
+
       <h2>Connexion</h2>
       <p class="subtitle">Connectez-vous à votre espace JOBIFY.</p>
 
       <form (submit)="login($event, username.value, password.value)">
 
         <label>Username</label>
-        <input
-          type="text"
-          #username
-          placeholder="Enter your username"
-          required
-        >
+        <input type="text" #username
+               placeholder="Enter your username" required>
 
         <label>Password</label>
-        <input
-          type="password"
-          #password
-          placeholder="Enter your password"
-          required
-        >
+        <input type="password" #password
+               placeholder="Enter your password" required>
 
         <button type="submit">Se connecter →</button>
 
@@ -80,12 +96,6 @@
         Vous n'avez pas encore de compte ?
         <a routerLink="/register">S'inscrire</a>
       </p>
-<<<<<<< HEAD
-=======
-      <a [routerLink]="['/']" class="home-link">
-   Home
-</a>
->>>>>>> origin/chahd-felli
 
     </div>
 

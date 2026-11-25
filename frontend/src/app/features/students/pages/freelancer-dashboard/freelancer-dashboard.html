@@ -1,49 +1,123 @@
-<div class="dashboard">
 
-  <header class="welcome">
-    <div>
-      <h1>Freelancer Dashboard</h1>
-      <p>Find jobs and manage your proposals.</p>
-    </div>
-  </header>
+<div class="dashboard-container">
+  <div class="dashboard-content">
 
-  <section class="stats">
+    <section class="welcome-section">
+      <div>
+        <h1>Welcome to JOBIFY 👋</h1>
+        <p>Find opportunities and manage your freelance work.</p>
+      </div>
+    </section>
 
-    <div class="stat-card">
-      <h3>Available Jobs</h3>
-      <p>{{ availableJobs.length }}</p>
-    </div>
+    <section class="stats-container">
+      <div class="stat-card">
+        <div class="stat-icon">💼</div>
+        <div>
+          <h3>Available Jobs</h3>
+          <p>{{ availableJobs.length }}</p>
+        </div>
+      </div>
 
-    <div class="stat-card">
-      <h3>My Proposals</h3>
-      <p>{{ myBids.length }}</p>
-    </div>
+      <div class="stat-card">
+        <div class="stat-icon">📨</div>
+        <div>
+          <h3>My Proposals</h3>
+          <p>{{ myBids.length }}</p>
+        </div>
+      </div>
 
-    <div class="stat-card">
-      <h3>Accepted Jobs</h3>
-      <p>{{ getBidsByStatus('ACCEPTED').length }}</p>
-    </div>
+      <div class="stat-card">
+        <div class="stat-icon">🤝</div>
+        <div>
+          <h3>Accepted Jobs</h3>
+          <p>{{ getBidsByStatus('ACCEPTED').length }}</p>
+        </div>
+      </div>
 
-    <div class="stat-card">
-      <h3>Completed Jobs</h3>
-      <p>{{ getBidsByStatus('COMPLETED').length }}</p>
-    </div>
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div>
+          <h3>Completed Jobs</h3>
+          <p>{{ getBidsByStatus('COMPLETED').length }}</p>
+        </div>
+      </div>
+    </section>
 
-  </section>
+    <section class="jobs-section">
+      <div class="section-header">
+        <div>
+          <h2>Available Jobs</h2>
+          <p>Explore jobs and find your next opportunity.</p>
+        </div>
+      </div>
 
-  <section class="content">
-    <h2>My Proposals</h2>
+      <div class="jobs-grid" *ngIf="availableJobs.length > 0; else noJobs">
+        <div class="job-card" *ngFor="let job of availableJobs">
+          <div class="job-top">
+            <span class="category">{{ job.category }}</span>
+            <span class="job-status">Open</span>
+          </div>
 
-    <div *ngIf="myBids.length === 0" class="empty">
-      You haven't submitted any proposals yet.
-    </div>
+          <h3>{{ job.title }}</h3>
+          <p class="job-description">{{ job.description }}</p>
 
-    <div class="bid-card" *ngFor="let bid of myBids">
-      <h3>Job: {{ bid.jobId }}</h3>
-      <p>{{ bid.message }}</p>
-      <p>Price: {{ bid.price }}</p>
-      <span class="status">{{ bid.status }}</span>
-    </div>
-  </section>
+          <div class="job-details">
+            <p><strong>Budget:</strong> {{ job.budget }}</p>
+            <p><strong>Deadline:</strong> {{ job.deadline | date:'mediumDate' }}</p>
+          </div>
 
+          <div class="skills">
+            <span *ngFor="let skill of (job.skills || [])">
+              {{ skill }}
+            </span>
+          </div>
+
+          <button class="apply-btn" disabled>
+            Apply Now
+          </button>
+        </div>
+      </div>
+
+      <ng-template #noJobs>
+        <div class="empty-state">
+          <div>🔍</div>
+          <h3>No available jobs</h3>
+          <p>There are no open jobs at the moment. Come back later!</p>
+        </div>
+      </ng-template>
+    </section>
+
+    <section class="proposals-section">
+      <div class="section-header">
+        <div>
+          <h2>My Proposals</h2>
+          <p>Track the status of your submitted proposals.</p>
+        </div>
+      </div>
+
+      <div *ngIf="myBids.length > 0; else noBids">
+        <div class="proposal-card" *ngFor="let bid of myBids">
+          <div>
+            <h3>Job #{{ bid.jobId }}</h3>
+            <p>{{ bid.message }}</p>
+            <span class="proposal-price">Your price: {{ bid.price }}</span>
+          </div>
+
+          <span class="status"
+            [ngClass]="bid.status.toLowerCase()">
+            {{ bid.status }}
+          </span>
+        </div>
+      </div>
+
+      <ng-template #noBids>
+        <div class="empty-state">
+          <div>📨</div>
+          <h3>No proposals yet</h3>
+          <p>Your submitted proposals will appear here.</p>
+        </div>
+      </ng-template>
+    </section>
+
+  </div>
 </div>

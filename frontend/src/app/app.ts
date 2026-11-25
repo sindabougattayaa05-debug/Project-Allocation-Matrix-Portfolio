@@ -1,4 +1,3 @@
-
 import { Component, signal, OnInit, OnDestroy } from '@angular/core';
 import { Router, RouterLink, RouterOutlet, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -20,6 +19,7 @@ export class App implements OnInit, OnDestroy {
 
   currentUser: any = null;
   showUserMenu = false;
+  isAdminRoute = false;
 
   private routerSubscription?: Subscription;
 
@@ -30,9 +30,12 @@ export class App implements OnInit, OnDestroy {
 
     this.routerSubscription = this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
-      .subscribe(() => {
+      .subscribe((event: NavigationEnd) => {
+        this.isAdminRoute = event.urlAfterRedirects.startsWith('/admin');
         this.loadUser();
       });
+
+    this.isAdminRoute = this.router.url.startsWith('/admin');
   }
 
   loadUser(): void {
@@ -40,7 +43,7 @@ export class App implements OnInit, OnDestroy {
 
     try {
       this.currentUser = savedUser ? JSON.parse(savedUser) : null;
-    } catch (error) {
+    } catch {
       this.currentUser = null;
       localStorage.removeItem('user');
     }
