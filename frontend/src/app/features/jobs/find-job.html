@@ -1,5 +1,5 @@
 
-<div >
+<div>
 
   <h1>Available Jobs</h1>
 
@@ -15,21 +15,45 @@
 
     <h2>Find Your Opportunity</h2>
 
+    <p>Discover opportunities that match your skills.</p>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <span>🔍</span>
+      <input
+        type="text"
+        placeholder="Search jobs by title, description, category or skills..."
+        [(ngModel)]="searchKeyword">
+    </div>
+
     <p *ngIf="loading">Loading jobs...</p>
 
-<div *ngIf="!loading && jobs.length === 0">
-  No jobs available.
-</div>
+    <div *ngIf="!loading && jobs.length === 0">
+      No jobs available.
+    </div>
 
-<div class="job-card" *ngFor="let job of jobs">
-  <h3>{{ job.title }}</h3>
-  <p><strong>Description:</strong> {{ job.description }}</p>
-  <p><strong>Category:</strong> {{ job.category }}</p>
-  <p><strong>Skills:</strong> {{ formatSkills(job.skills) }}</p>
-  <p><strong>Budget:</strong> {{ job.budget }} DT</p>
-  <p><strong>Deadline:</strong> {{ job.deadline | date:'medium' }}</p>
-  <p><strong>Status:</strong> {{ job.status }}</p>
-</div>
+    <div *ngIf="!loading && jobs.length > 0 && filteredJobs.length === 0">
+      No jobs found for "{{ searchKeyword }}".
+    </div>
+
+    <div class="job-card" *ngFor="let job of filteredJobs">
+
+      <h3>{{ job.title }}</h3>
+
+      <p><strong>Description:</strong> {{ job.description }}</p>
+
+      <p><strong>Category:</strong> {{ job.category }}</p>
+
+      <p><strong>Skills:</strong> {{ formatSkills(job.skills) }}</p>
+
+      <p><strong>Budget:</strong> {{ job.budget }} DT</p>
+
+      <p><strong>Deadline:</strong> {{ job.deadline | date:'medium' }}</p>
+
+      <p><strong>Status:</strong> {{ job.status }}</p>
+
+    </div>
+
   </section>
 
 </div>

@@ -66,7 +66,7 @@ const getMyJobs = async (req, res) => {
 };
 
 
-origin/chahd-felli
+
 // GET ONE JOB
 const getJobById = async (req, res) => {
   try {

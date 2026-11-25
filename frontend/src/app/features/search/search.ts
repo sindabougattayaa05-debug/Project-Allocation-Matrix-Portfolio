@@ -1,15 +1,17 @@
 
-import { Component, ChangeDetectorRef } from '@angular/core';
+import { Component, ChangeDetectorRef, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { SearchService } from './search.service';
 import { finalize } from 'rxjs';
 
 @Component({
-  imports: [],
   selector: 'app-search',
+  standalone: true,
+  imports: [],
   styleUrl: './search.css',
   templateUrl: './search.html',
 })
-export class Search {
+export class Search implements OnInit {
 
   keyword = '';
   category = '';
@@ -22,8 +24,20 @@ export class Search {
 
   constructor(
     private searchService: SearchService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private route: ActivatedRoute
   ) {}
+
+  ngOnInit(): void {
+    this.route.queryParamMap.subscribe(params => {
+      const keyword = params.get('keyword');
+
+      if (keyword) {
+        this.keyword = keyword;
+        this.searchJobs();
+      }
+    });
+  }
 
   searchJobs() {
     this.loading = true;
@@ -49,7 +63,9 @@ export class Search {
       },
       error: (error) => {
         console.error('Search error:', error);
-        this.errorMessage = error.message || 'Search failed. Please try again.';
+        this.errorMessage =
+          error.error?.message || error.message ||
+          'Search failed. Please try again.';
         this.cdr.detectChanges();
       }
     });
