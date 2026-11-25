@@ -12,63 +12,55 @@ import { Jobs } from './features/jobs/jobs';
 import { PostJob } from './features/jobs/post-job';
 import { FindJobs } from './features/jobs/find-job';
 import { ClientDashboard } from './features/students/pages/cilent-dashboard/client-dashboard';
+import { FreelancerDashboard } from './features/students/pages/freelancer-dashboard/freelancer-dashboard';
+
+import { AdminDashboard } from './admin-dashbord/admin-dashbord';
+import { AdminLayout } from './layouts/admin-layout/admin-layout';
+import { AllUsers } from './features/all-users/all-users';
+import { AllJobs } from './features/jobs/all-jobs/all-jobs';
 
 export const routes: Routes = [
 
-  {
-    path: '',
-    component: Home
-  },
+  { path: '', component: Home },
 
-  {
-    path: 'login',
-    component: Login
-  },
+  { path: 'login', component: Login },
 
-  {
-    path: 'register',
-    component: Register
-  },
+  { path: 'register', component: Register },
 
-  {
-    path: 'profile',
-    component: ProfilePage
-  },
+  { path: 'profile', component: ProfilePage },
 
-  {
-    path: 'reviews',
-    component: Reviews
-  },
+  { path: 'reviews', component: Reviews },
 
-  {
-    path: 'freelancer-reviews',
-    component: FreelancerReviews
-  },
+  { path: 'freelancer-reviews', component: FreelancerReviews },
 
-  {
-    path: 'jobs',
-    component: Jobs
-  },
+  { path: 'jobs', component: Jobs },
 
-  {
-    path: 'post-job',
-    component: PostJob
-  },
+  { path: 'post-job', component: PostJob },
 
-  {
-    path: 'find-job',
-    component: FindJobs
-  },
+  { path: 'find-job', component: FindJobs },
 
-  {
-    path: 'client-dashboard',
-    component: ClientDashboard
-  },
+  { path: 'client-dashboard', component: ClientDashboard },
 
   {
     path: 'search',
     loadComponent: () =>
       import('./features/search/search').then(m => m.Search)
+  },
+
+  {
+    path: 'admin',
+    component: AdminLayout,
+    children: [
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: 'dashboard', component: AdminDashboard },
+      { path: 'users', component: AllUsers },
+      { path: 'jobs', component: AllJobs }
+    ]
+  },
+
+  {
+    path: 'freelancer-dashboard',
+    component: FreelancerDashboard
   }
 
 ];

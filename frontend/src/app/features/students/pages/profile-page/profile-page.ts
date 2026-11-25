@@ -3,9 +3,10 @@ import { Component, OnInit , ChangeDetectorRef} from '@angular/core';
 import { Profile } from '../../components/profile/profile';
 import { Skills } from '../../components/skills/skills';
 import { Portfolio } from '../../components/portfolio/portfolio';
-import { UserService } from '../../services/user';
+
 import { Router } from '@angular/router';
 import { RouterLink } from '@angular/router';
+import { UserService } from '../../../../services/user';
 @Component({
   imports: [Profile, Skills, Portfolio, RouterLink],
   selector: 'app-profile-page',

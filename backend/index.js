@@ -1,3 +1,4 @@
+require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
@@ -14,7 +15,9 @@ const bidRouter = require("./src/modules/Bid/bidRoutes");
 const searchRouter = require("./src/modules/search/routers/search.routes");
 
 const app = express();
+const PORT = 3000;
 
+// Middleware
 app.use(cors({
     origin: "http://localhost:4200",
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
@@ -23,14 +26,24 @@ app.use(cors({
 
 app.use(express.json());
 
+// Request logger
+app.use((req, res, next) => {
+    console.log("REQUEST RECEIVED:", req.method, req.url);
+    next();
+});
+
 // Routes
 app.use("/users", userRouter);
 app.use("/api/users", userRouter);
-
 app.use("/api/jobs", jobRouter);
 app.use("/api/reviews", reviewRouter);
 app.use("/api/bids", bidRouter);
 app.use("/api/search", searchRouter);
+
+// Test route
+app.get("/test", (req, res) => {
+    res.send("TEST ROUTE WORKS");
+});
 
 // Home route
 app.get("/", (req, res) => {
@@ -38,8 +51,6 @@ app.get("/", (req, res) => {
 });
 
 // Start server
-const PORT = 3000;
-
 async function startServer() {
     try {
         await bd.authenticate();
@@ -51,7 +62,6 @@ async function startServer() {
         app.listen(PORT, () => {
             console.log(`Server running on port ${PORT}`);
         });
-
     } catch (error) {
         console.error("Server startup error:", error);
     }

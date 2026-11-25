@@ -1,4 +1,3 @@
-
 const User = require("./users/models/user.model");
 const Job = require("./jobs/job.model");
 const Review = require("./reviews/models/review.model");

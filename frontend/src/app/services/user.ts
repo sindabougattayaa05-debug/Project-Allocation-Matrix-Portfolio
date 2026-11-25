@@ -1,4 +1,3 @@
-
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -37,5 +36,11 @@ export class UserService {
   getUserById(id: string): Observable<any> {
     return this.http.get(`${this.url}/showbyid/${id}`);
   }
-
+  getUsers(): Observable<any> {
+    return this.http.get(`${this.url}/showall`);
+  }
+  deleteUser(id: string): Observable<any> {
+  return this.http.delete(`${this.url}/delete/${id}`);
+  }
+  
 }

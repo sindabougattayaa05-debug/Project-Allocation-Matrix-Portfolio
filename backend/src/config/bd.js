@@ -1,4 +1,3 @@
-
 const { Sequelize } = require("sequelize");
 
 const bd = new Sequelize("marketplace", "root", "", {

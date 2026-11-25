@@ -1,80 +1,78 @@
-<nav class="navbar">
+@if (!isAdminRoute) {
+  <nav class="navbar">
 
-  <a routerLink="/" fragment="home" class="logo">
-    <span class="logo-icon">J</span>
-    Jobi<span>fy</span>
-  </a>
-
-  <div class="nav-links">
-    <a routerLink="/" fragment="home">Home</a>
-
-    <a href="/reviews"
-       (click)="navigateToReview($event, '/reviews')">
-      Reviews clients
+    <a routerLink="/" fragment="home" class="logo">
+      <span class="logo-icon">J</span>
+      Jobi<span>fy</span>
     </a>
 
-    <a href="/freelancer-reviews"
-       (click)="navigateToReview($event, '/freelancer-reviews')">
-      Reviews étudiants
-    </a>
-  </div>
+    <div class="nav-links">
+      <a routerLink="/" fragment="home">Home</a>
 
-  <div class="nav-actions">
+      <a href="/reviews"
+         (click)="navigateToReview($event, '/reviews')">
+        Reviews clients
+      </a>
 
-    @if (currentUser) {
+      <a href="/freelancer-reviews"
+         (click)="navigateToReview($event, '/freelancer-reviews')">
+        Reviews étudiants
+      </a>
+    </div>
 
-      <div class="user-menu">
+    <div class="nav-actions">
 
-        <button class="user-menu-trigger" (click)="toggleUserMenu()">
-          <span class="user-avatar">
-            {{ currentUser.firstname?.charAt(0) }}
-          </span>
+      @if (currentUser) {
+        <div class="user-menu">
 
-          <span class="welcome-user">
-            {{ currentUser.firstname }}
-          </span>
+          <button class="user-menu-trigger" (click)="toggleUserMenu()">
+            <span class="user-avatar">
+              {{ currentUser.firstname?.charAt(0) }}
+            </span>
 
-          <span class="dropdown-arrow">
-            {{ showUserMenu ? '▲' : '▼' }}
-          </span>
-        </button>
+            <span class="welcome-user">
+              {{ currentUser.firstname }}
+            </span>
 
-        @if (showUserMenu) {
-          <div class="user-dropdown">
+            <span class="dropdown-arrow">
+              {{ showUserMenu ? '▲' : '▼' }}
+            </span>
+          </button>
 
-            <div class="dropdown-user-info">
-              <strong>
-                {{ currentUser.firstname }} {{ currentUser.lastname }}
-              </strong>
-              <span>{{ currentUser.role }}</span>
+          @if (showUserMenu) {
+            <div class="user-dropdown">
+
+              <div class="dropdown-user-info">
+                <strong>
+                  {{ currentUser.firstname }} {{ currentUser.lastname }}
+                </strong>
+                <span>{{ currentUser.role }}</span>
+              </div>
+
+              <div class="dropdown-divider"></div>
+
+              <button class="dropdown-item" (click)="goToMyProfile()">
+                <span>👤</span>
+                My Profile
+              </button>
+
+              <button class="dropdown-item logout-item" (click)="logout()">
+                <span>↪</span>
+                Logout
+              </button>
+
             </div>
+          }
+        </div>
 
-            <div class="dropdown-divider"></div>
+      } @else {
+        <a routerLink="/login" class="signup-btn">Login</a>
+        <a routerLink="/register" class="signup-btn">Sign Up</a>
+      }
 
-            <button class="dropdown-item" (click)="goToMyProfile()">
-              <span>👤</span>
-              My Profile
-            </button>
+    </div>
 
-            <button class="dropdown-item logout-item" (click)="logout()">
-              <span>↪</span>
-              Logout
-            </button>
-
-          </div>
-        }
-
-      </div>
-
-    } @else {
-
-      <a routerLink="/login" class="signup-btn">Login</a>
-      <a routerLink="/register" class="signup-btn">Sign Up</a>
-
-    }
-
-  </div>
-
-</nav>
+  </nav>
+}
 
 <router-outlet></router-outlet>

@@ -16,18 +16,17 @@ const Review = bd.define("Review", {
 
     reviewedUserId: {//(user gotten)id de l'utilisateur qui recoit la review
         type: DataTypes.STRING(255),
-        allowNull: true
+        allowNull: false
     },
     //  pour review JOB
     jobId: {
         type: DataTypes.INTEGER,
-        allowNull: true
+        allowNull: false
     },
     //freelancer evalue client et clien evaalue el job
     reviewType: {
         type: DataTypes.ENUM("CLIENT", "FREELANCER"),
-        allowNull: false,
-        defaultValue: "CLIENT"
+        allowNull: false
     },
 
     rating: {

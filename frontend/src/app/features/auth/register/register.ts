@@ -3,7 +3,8 @@ import { Component } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { UserService } from '../../students/services/user';
+import { UserService } from '../../../services/user';
+
 
 @Component({
   selector: 'app-register',
