@@ -1,0 +1,76 @@
+
+<div class="admin-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" [class.closed]="!sidebarOpen">
+
+    <div class="logo">
+      <div class="logo-icon">J</div>
+      <span>JOBIFY <small>ADMIN</small></span>
+    </div>
+
+    <div class="menu-title">MAIN MENU</div>
+
+    <nav class="sidebar-menu">
+
+      <a routerLink="/admin/dashboard"
+         routerLinkActive="active">
+        <span>▦</span>
+        <span class="menu-text">Dashboard</span>
+      </a>
+
+      <a routerLink="/admin/users"
+         routerLinkActive="active">
+        <span>♙</span>
+        <span class="menu-text">Users</span>
+      </a>
+
+      <a routerLink="/admin/jobs"
+         routerLinkActive="active">
+        <span>▤</span>
+        <span class="menu-text">Jobs</span>
+      </a>
+
+      <a routerLink="/admin/bids"
+         routerLinkActive="active">
+        <span>◈</span>
+        <span class="menu-text">Bids</span>
+      </a>
+
+      <a routerLink="/admin/reports"
+         routerLinkActive="active">
+        <span>▥</span>
+        <span class="menu-text">Reports</span>
+      </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a routerLink="/">
+        <span>↩</span>
+        <span class="menu-text">Back to website</span>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <button class="toggle-btn" (click)="toggleSidebar()">☰</button>
+
+      <div class="topbar-right">
+        <span class="admin-label">Administrator</span>
+        <div class="admin-avatar">A</div>
+      </div>
+    </header>
+
+    <section class="page-content">
+      <router-outlet></router-outlet>
+    </section>
+
+  </main>
+
+</div>
+

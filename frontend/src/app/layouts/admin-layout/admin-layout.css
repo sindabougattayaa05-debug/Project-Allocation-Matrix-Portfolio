@@ -1,0 +1,170 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f8f7fb;
+  font-family: Arial, sans-serif;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 250px;
+  background: #21172b;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 25px 16px;
+  transition: width 0.3s ease;
+  flex-shrink: 0;
+}
+
+.sidebar.closed {
+  width: 75px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 10px 35px;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.logo-icon {
+  background: linear-gradient(135deg, #b83280, #7026a5);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+
+.logo small {
+  display: block;
+  color: #d78abb;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 3px;
+}
+
+.sidebar.closed .logo span,
+.sidebar.closed .menu-title,
+.sidebar.closed .menu-text {
+  display: none;
+}
+
+.menu-title {
+  color: #a99caf;
+  font-size: 11px;
+  padding: 0 12px 15px;
+  letter-spacing: 1.5px;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px;
+  color: #c9bdcf;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: 0.2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: #b83280;
+  color: white;
+}
+
+.sidebar a span:first-child {
+  font-size: 20px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+/* MAIN */
+.main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  height: 75px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.toggle-btn {
+  border: none;
+  background: #f5e8f0;
+  color: #b83280;
+  font-size: 22px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.admin-label {
+  color: #55475d;
+  font-weight: 600;
+}
+
+.admin-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #b83280;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.page-content {
+  padding: 30px;
+}
+
+@media (max-width: 650px) {
+  .sidebar {
+    width: 75px;
+  }
+
+  .sidebar .logo span,
+  .sidebar .menu-title,
+  .sidebar .menu-text {
+    display: none;
+  }
+
+  .page-content {
+    padding: 15px;
+  }
+
+  .topbar {
+    padding: 0 15px;
+  }
+}
+
