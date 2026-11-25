@@ -291,3 +291,57 @@
     flex-direction: column;
   }
 }
+/* MY PROFILE CARD */
+.dashboard-card {
+  background: #ffffff;
+  border: 1px solid #f0dce8;
+  border-radius: 18px;
+  padding: 28px 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(190, 120, 160, 0.08);
+}
+
+.dashboard-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(190, 120, 160, 0.18);
+  border-color: #d98bb5;
+}
+
+.dashboard-card .card-icon {
+  width: 55px;
+  height: 55px;
+  background: #fce8f1;
+  color: #b84f85;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27px;
+  margin-bottom: 18px;
+}
+
+.dashboard-card h2 {
+  color: #38243b;
+  font-size: 21px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.dashboard-card p {
+  color: #817184;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.dashboard-card .card-link {
+  color: #b84f85;
+  font-size: 14px;
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+.dashboard-card:hover .card-link {
+  color: #87345f;
+}

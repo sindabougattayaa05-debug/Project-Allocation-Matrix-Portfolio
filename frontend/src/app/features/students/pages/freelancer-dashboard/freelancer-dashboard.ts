@@ -1,9 +1,8 @@
-
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 import { BidsApi, Bid } from '../../../bids/bids-api';
-import { JobService, Job } from '../../../jobs/job';
 
 @Component({
   selector: 'app-freelancer-dashboard',
@@ -15,48 +14,33 @@ import { JobService, Job } from '../../../jobs/job';
 export class FreelancerDashboard implements OnInit {
 
   private bidsApi = inject(BidsApi);
-  private jobService = inject(JobService);
+  private router = inject(Router);
 
-  availableJobs: Job[] = [];
   myBids: Bid[] = [];
-
   currentUserId = '';
 
   ngOnInit(): void {
-    // Récupérer l'utilisateur connecté
     const savedUser = localStorage.getItem('user');
 
     if (savedUser) {
       const user = JSON.parse(savedUser);
       this.currentUserId = String(user.id);
 
-      this.loadAvailableJobs();
       this.loadMyBids();
     } else {
       console.error('No logged-in user found!');
     }
   }
 
-  // Get all available jobs
-  loadAvailableJobs(): void {
-    this.jobService.getJobs().subscribe({
-      next: (response) => {
-        this.availableJobs = response.data.filter(
-          (job) => job.status === 'open'
-        );
-      },
-      error: (error) => {
-        console.error('Error loading jobs:', error);
-      }
-    });
+  goToProfile(): void {
+    this.router.navigate(['/profile']);
   }
 
-  // Get bids of the connected freelancer
   loadMyBids(): void {
     this.bidsApi.getAllBids().subscribe({
       next: (response) => {
         this.myBids = response.data.filter(
-          (bid) => String(bid.studentId) === this.currentUserId
+          bid => String(bid.studentId) === this.currentUserId
         );
       },
       error: (error) => {
@@ -65,10 +49,7 @@ export class FreelancerDashboard implements OnInit {
     });
   }
 
-  // Filter bids by status
   getBidsByStatus(status: string): Bid[] {
-    return this.myBids.filter(
-      (bid) => bid.status === status
-    );
+    return this.myBids.filter(bid => bid.status === status);
   }
 }
