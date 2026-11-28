@@ -39,8 +39,10 @@
   </div>
 
   <div class="table-card" *ngIf="!loading">
+
     <div class="table-header">
       <h2>All Student Proposals</h2>
+
       <button class="refresh-btn" (click)="loadBids()">
         ↻ Refresh
       </button>
@@ -67,16 +69,23 @@
 
         <tbody>
           <tr *ngFor="let bid of bids">
+
             <td class="id-cell">{{ bid.id }}</td>
+
             <td>
-  <strong>{{ getJob(bid)?.title || 'Job #' + bid.jobId }}</strong>
-  <br>
-  <small *ngIf="getJob(bid)">
-    Budget: {{ getJob(bid)?.budget }}
-  </small>
-</td>
+              <strong>
+                {{ getJob(bid)?.title || 'Job #' + bid.jobId }}
+              </strong>
+              <br>
+              <small *ngIf="getJob(bid)">
+                Budget: {{ getJob(bid)?.budget }}
+              </small>
+            </td>
+
             <td>{{ bid.studentId }}</td>
+
             <td class="message-cell">{{ bid.message }}</td>
+
             <td class="price-cell">{{ bid.price }}</td>
 
             <td>
@@ -86,32 +95,41 @@
             </td>
 
             <td class="actions">
-              <button
-                *ngIf="bid.status === 'PENDING'"
-                class="accept-btn"
-                (click)="updateStatus(bid, 'ACCEPTED')">
-                Accept
-              </button>
 
-              <button
-                *ngIf="bid.status === 'PENDING'"
-                class="reject-btn"
-                (click)="updateStatus(bid, 'REJECTED')">
-                Reject
-              </button>
+              <!-- CLIENT ACTIONS -->
+              <ng-container *ngIf="isClient()">
 
-              <button
-                *ngIf="bid.status === 'ACCEPTED'"
-                class="complete-btn"
-                (click)="updateStatus(bid, 'COMPLETED')">
-                Complete
-              </button>
+                <button
+                  *ngIf="bid.status === 'PENDING'"
+                  class="accept-btn"
+                  (click)="updateStatus(bid, 'ACCEPTED')">
+                  Accept
+                </button>
 
+                <button
+                  *ngIf="bid.status === 'PENDING'"
+                  class="reject-btn"
+                  (click)="updateStatus(bid, 'REJECTED')">
+                  Reject
+                </button>
+
+                <button
+                  *ngIf="bid.status === 'ACCEPTED'"
+                  class="complete-btn"
+                  (click)="updateStatus(bid, 'COMPLETED')">
+                  Complete
+                </button>
+
+              </ng-container>
+
+              <!-- FREELANCER ACTIONS -->
               <button
+                *ngIf="isFreelancer()"
                 class="delete-btn"
                 (click)="deleteBid(bid.id)">
                 Delete
               </button>
+
             </td>
           </tr>
         </tbody>

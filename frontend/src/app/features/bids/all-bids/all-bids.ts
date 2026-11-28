@@ -26,13 +26,45 @@ export class AllBids implements OnInit {
   bids: Bid[] = [];
   jobs: Job[] = [];
 
+  currentUserRole = '';
+
   loading = false;
   errorMessage = '';
   successMessage = '';
 
   ngOnInit(): void {
+    this.loadUserRole();
     this.loadJobs();
     this.loadBids();
+  }
+
+  // GET CURRENT USER ROLE
+  loadUserRole(): void {
+    try {
+      const storedUser = localStorage.getItem('user');
+
+      if (storedUser) {
+        const user = JSON.parse(storedUser);
+        this.currentUserRole = (
+          user.role || user.user?.role || ''
+        ).toLowerCase();
+      } else {
+        this.currentUserRole = (
+          localStorage.getItem('role') || ''
+        ).toLowerCase();
+      }
+    } catch (error) {
+      console.error('Error reading user role:', error);
+      this.currentUserRole = '';
+    }
+  }
+
+  isClient(): boolean {
+    return this.currentUserRole === 'client';
+  }
+
+  isFreelancer(): boolean {
+    return this.currentUserRole === 'freelancer';
   }
 
   // LOAD ALL JOBS
@@ -82,11 +114,15 @@ export class AllBids implements OnInit {
     });
   }
 
-  // UPDATE BID STATUS
+  // UPDATE BID STATUS - CLIENT ONLY
   updateStatus(
     bid: Bid,
     status: 'ACCEPTED' | 'REJECTED' | 'COMPLETED'
   ): void {
+
+    if (!this.isClient()) {
+      return;
+    }
 
     this.bidsApi.updateBidStatus(bid.id, status).subscribe({
       next: () => {
@@ -101,8 +137,12 @@ export class AllBids implements OnInit {
     });
   }
 
-  // DELETE BID
+  // DELETE BID - FREELANCER ONLY
   deleteBid(id: string): void {
+
+    if (!this.isFreelancer()) {
+      return;
+    }
 
     if (!confirm('Are you sure you want to delete this bid?')) {
       return;

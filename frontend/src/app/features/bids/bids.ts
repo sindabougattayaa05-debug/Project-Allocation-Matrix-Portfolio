@@ -5,7 +5,6 @@ import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs';
 
 import { BidsApi, Bid } from './bids-api';
-import { JobService,Job } from '../jobs/job';
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
@@ -18,11 +17,12 @@ import { ActivatedRoute } from '@angular/router';
 export class Bids implements OnInit {
 
   bids: Bid[] = [];
-  jobs: Job[] = [];
 
   errorMessage = '';
   successMessage = '';
 
+  currentUserRole = '';
+selectedJobId: string | null = null;
   isSubmitting = false;
   updatingBidId: string | null = null;
   deletingBidId: string | null = null;
@@ -33,66 +33,94 @@ export class Bids implements OnInit {
     price: 0
   };
 
- constructor(
-  private bidsApi: BidsApi,
-  private jobService: JobService,
-  private cdr: ChangeDetectorRef,
-  private route: ActivatedRoute
-) {}
+  constructor(
+    private bidsApi: BidsApi,
+    private cdr: ChangeDetectorRef,
+    private route: ActivatedRoute
+  ) {}
 
  ngOnInit(): void {
+  this.loadUserRole();
+
   this.route.queryParamMap.subscribe(params => {
-    const jobId = params.get('jobId');
+    this.selectedJobId = params.get('jobId');
 
-    if (jobId) {
-      this.newBid.jobId = jobId;
+    if (this.selectedJobId) {
+      this.newBid.jobId = this.selectedJobId;
     }
-  });
 
-  this.loadBids();
-  this.loadJobs();
-}
+    this.loadBids();
+  });
+}                              
+
+  // LOAD USER ROLE
+  loadUserRole(): void {
+    try {
+      const storedUser = localStorage.getItem('user');
+
+      if (!storedUser) {
+        this.currentUserRole = '';
+        return;
+      }
+
+      const parsedUser = JSON.parse(storedUser);
+      const user = parsedUser.user || parsedUser;
+
+      this.currentUserRole = (user.role || '').toLowerCase();
+
+    } catch (error) {
+      console.error('User parsing error:', error);
+      this.currentUserRole = '';
+    }
+  }
+
+  // CHECK USER ROLE
+  isClient(): boolean {
+    return this.currentUserRole === 'client';
+  }
+
+  isFreelancer(): boolean {
+    return this.currentUserRole === 'freelancer';
+  }
 
   // LOAD ALL BIDS
-  loadBids(): void {
-    this.bidsApi.getAllBids().subscribe({
-      next: (response) => {
-        this.bids = response.data || [];
-        this.cdr.detectChanges();
-      },
-      error: (error) => {
-        console.error('Error loading bids:', error);
-        this.errorMessage = 'Unable to load bids.';
-        this.cdr.detectChanges();
-      }
-    });
-  }
+loadBids(): void {
+  this.bidsApi.getAllBids().subscribe({
+    next: (response) => {
+      const allBids = response.data || [];
 
-  // LOAD ALL JOBS
-  loadJobs(): void {
-    this.jobService.getJobs().subscribe({
-      next: (response) => {
-        this.jobs = response.data || [];
-        this.cdr.detectChanges();
-      },
-      error: (error) => {
-        console.error('Error loading jobs:', error);
-        this.errorMessage = 'Unable to load jobs.';
-        this.cdr.detectChanges();
-      }
-    });
-  }
+      this.bids = this.selectedJobId
+        ? allBids.filter(
+            bid => String(bid.jobId) === String(this.selectedJobId)
+          )
+        : allBids;
 
-  // ADD NEW BID
+      this.cdr.detectChanges();
+    },
+    error: (error) => {
+      console.error('Error loading bids:', error);
+      this.errorMessage = 'Unable to load bids.';
+      this.cdr.detectChanges();
+    }
+  });
+}
+
+  // ADD NEW BID - FREELANCER ONLY
   addBid(): void {
 
     this.errorMessage = '';
     this.successMessage = '';
 
+    if (!this.isFreelancer()) {
+      this.errorMessage = 'Only freelancers can add bids.';
+      return;
+    }
+
     if (this.isSubmitting) return;
 
     if (!this.newBid.jobId) {
-      this.errorMessage = 'Please select a job.';
+      this.errorMessage =
+        'Please open a job and click Apply Now first.';
       return;
     }
 
@@ -118,7 +146,8 @@ export class Bids implements OnInit {
         return;
       }
 
-      user = JSON.parse(storedUser);
+      const parsedUser = JSON.parse(storedUser);
+      user = parsedUser.user || parsedUser;
 
     } catch (error) {
       console.error('User parsing error:', error);
@@ -138,8 +167,6 @@ export class Bids implements OnInit {
       price: numericPrice
     };
 
-    console.log('Sending bid:', bidData);
-
     this.isSubmitting = true;
 
     this.bidsApi.createBid(bidData)
@@ -151,17 +178,11 @@ export class Bids implements OnInit {
       )
       .subscribe({
         next: (response) => {
-
-          console.log('Bid created:', response);
-
           this.successMessage =
             response.message || 'Bid added successfully!';
 
-          this.newBid = {
-            jobId: '',
-            message: '',
-            price: 0
-          };
+          this.newBid.message = '';
+          this.newBid.price = 0;
 
           this.loadBids();
           this.cdr.detectChanges();
@@ -178,17 +199,24 @@ export class Bids implements OnInit {
       });
   }
 
-  // UPDATE BID STATUS
+  // UPDATE BID STATUS - CLIENT ONLY
   updateStatus(
     id: string,
     status: 'ACCEPTED' | 'REJECTED' | 'COMPLETED'
   ): void {
 
+    if (!this.isClient()) {
+      this.errorMessage = 'Only clients can update bid status.';
+      return;
+    }
+
     this.errorMessage = '';
     this.successMessage = '';
 
-    if (this.updatingBidId !== null ||
-        this.deletingBidId !== null) {
+    if (
+      this.updatingBidId !== null ||
+      this.deletingBidId !== null
+    ) {
       return;
     }
 
@@ -206,7 +234,6 @@ export class Bids implements OnInit {
       )
       .subscribe({
         next: (response) => {
-
           this.bids = this.bids.map(bid =>
             String(bid.id) === bidId
               ? {
@@ -217,8 +244,7 @@ export class Bids implements OnInit {
           );
 
           this.successMessage =
-            response.message ||
-            'Bid status updated successfully.';
+            response.message || 'Bid status updated successfully.';
 
           this.cdr.detectChanges();
         },
@@ -227,22 +253,28 @@ export class Bids implements OnInit {
           console.error('Error updating bid:', error);
 
           this.errorMessage =
-            error.error?.message ||
-            'Error updating bid status.';
+            error.error?.message || 'Error updating bid status.';
 
           this.cdr.detectChanges();
         }
       });
   }
 
-  // DELETE BID
+  // DELETE BID - FREELANCER ONLY
   deleteBid(id: string): void {
+
+    if (!this.isFreelancer()) {
+      this.errorMessage = 'Only freelancers can delete bids.';
+      return;
+    }
 
     this.errorMessage = '';
     this.successMessage = '';
 
-    if (this.updatingBidId !== null ||
-        this.deletingBidId !== null) {
+    if (
+      this.updatingBidId !== null ||
+      this.deletingBidId !== null
+    ) {
       return;
     }
 
@@ -260,7 +292,6 @@ export class Bids implements OnInit {
       )
       .subscribe({
         next: (response) => {
-
           this.bids = this.bids.filter(
             bid => String(bid.id) !== bidId
           );
@@ -285,6 +316,8 @@ export class Bids implements OnInit {
   // CONFIRM DELETE
   confirmDelete(id: string): void {
 
+    if (!this.isFreelancer()) return;
+
     const confirmed = confirm(
       'Are you sure you want to delete this bid?'
     );
@@ -307,5 +340,4 @@ export class Bids implements OnInit {
   trackByBidId(index: number, bid: Bid): string {
     return String(bid.id);
   }
-
 }

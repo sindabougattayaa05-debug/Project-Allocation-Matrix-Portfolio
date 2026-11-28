@@ -19,6 +19,43 @@
   box-shadow: 0 3px 15px rgba(184, 50, 128, 0.08);
 }
 
+.job-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.job-actions button {
+  flex: 1;
+  min-width: 130px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.proposals-btn {
+  background: #b83280;
+  color: white;
+}
+
+.proposals-btn:hover {
+  background: #922566;
+  transform: translateY(-2px);
+}
+
+.delete-btn {
+  background: #fff0f5;
+  color: #b83280;
+}
+
+.delete-btn:hover {
+  background: #fbd5e7;
+}
+
 .brand {
   font-size: 23px;
   font-weight: bold;
