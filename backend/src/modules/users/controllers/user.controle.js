@@ -43,58 +43,79 @@ const userController = {
             res.status(500).json({ message: err.message });
         }
     },
-    create: async (req, res) => {
-        try {
-            const { firstname, lastname, username, password,role, bio } = req.body;
-            const skills = req.body.skills === undefined ? [] : req.body.skills;
-            if (!validateSkills(skills)) {
-                return res.status(400).json({
-                    message: "Skills invalides"});
-            }
+    
+create: async (req, res) => {
+    try {
+        const { firstname, lastname, username, password, role, bio } = req.body;
+        const skills = req.body.skills === undefined ? [] : req.body.skills;
 
-            const userexist = await User.findOne({
-                where: { username: username }
+        // Validate required fields
+        if (!firstname || !lastname || !username || !password) {
+            return res.status(400).json({
+                message: "All fields are required"
             });
-
-            if (userexist) {
-                return res.status(409).json({ 
-                    message: "Username already exists" });
-            }
-            const id = uuidv4();
-            const hashpassword = await bcrypt.hash(password, 10);
-
-            const user = await User.create({
-                id,
-                firstname,
-                lastname,
-                username,
-                password: hashpassword,
-                role:role,
-                bio,
-                skills:skills
-            });
-            res.status(201).json({
-                message: "User created successfully",
-                user: {
-                    id: user.id,
-                    firstname: user.firstname,
-                    lastname: user.lastname,
-                    username: user.username,
-                    bio: user.bio,
-                    skills: user.skills
-                }
-            });
-            if (!role || !['client', 'freelancer'].includes(role)) {
-    return res.status(400).json({
-        message: "Please choose Client or Freelancer"
-    });
-}
-
-        } catch (err) {
-            console.error("CREATE ERROR:", err);
-            res.status(500).json({ message: err.message });
         }
-    },
+
+        // Validate role
+        if (!role || !['client', 'freelancer'].includes(role)) {
+            return res.status(400).json({
+                message: "Please choose Client or Freelancer"
+            });
+        }
+
+        // Validate skills
+        if (!validateSkills(skills)) {
+            return res.status(400).json({
+                message: "Skills invalides"
+            });
+        }
+
+        // Check existing username
+        const userexist = await User.findOne({
+            where: { username }
+        });
+
+        if (userexist) {
+            return res.status(409).json({
+                message: "Username already exists"
+            });
+        }
+
+        const id = uuidv4();
+        const hashpassword = await bcrypt.hash(password, 10);
+
+        const user = await User.create({
+            id,
+            firstname,
+            lastname,
+            username,
+            password: hashpassword,
+            role,
+            bio,
+            skills
+        });
+
+        return res.status(201).json({
+            message: "User created successfully",
+            user: {
+                id: user.id,
+                firstname: user.firstname,
+                lastname: user.lastname,
+                username: user.username,
+                role: user.role,
+                bio: user.bio,
+                skills: user.skills
+            }
+        });
+
+    } catch (err) {
+        console.error("CREATE ERROR:", err);
+        return res.status(500).json({
+            message: err.message
+        });
+    }
+},
+
     login: async (req, res) => {
         try {
             const { username, password } = req.body;

@@ -2,7 +2,7 @@
 import { Login } from './features/auth/login/login';
 import { Register } from './features/auth/register/register';
 import { ProfilePage } from './features/students/pages/profile-page/profile-page';
-
+import { Bids } from './features/bids/bids';
 import { Home } from './features/home/home';
 import { Reviews } from './features/reviews/reviews';
 import { FreelancerReviews } from './features/freelancer-reviews/freelancer-reviews';
@@ -18,12 +18,13 @@ import { AdminLayout } from './layouts/admin-layout/admin-layout';
 import { AllUsers } from './features/all-users/all-users';
 import { AllJobs } from './features/jobs/all-jobs/all-jobs';
 import { FreelancerDashboard } from './features/students/pages/freelancer-dashboard/freelancer-dashboard';
-import { AllBids } from './features/bids/all-bids/all-bids';
+
 
 export const routes: Routes= [
   { path: '', component: Home },
   { path: 'login', component: Login },
   { path: 'register', component: Register },
+  { path: 'bids', component: Bids },
   { path: 'profile', component: ProfilePage },
   { path: 'reviews', component: Reviews },
   { path: 'freelancer-reviews', component: FreelancerReviews },
@@ -38,8 +39,7 @@ export const routes: Routes= [
     { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
     { path: 'dashboard', component: AdminDashboard },
     { path: 'users', component: AllUsers },
-    { path: 'jobs', component: AllJobs },
-    { path: 'bids', component: AllBids }
+    { path: 'jobs', component: AllJobs }
    ]
   },
   {

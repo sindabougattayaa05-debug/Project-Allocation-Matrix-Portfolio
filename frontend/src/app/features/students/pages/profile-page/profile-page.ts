@@ -1,14 +1,14 @@
 
-import { Component, OnInit , ChangeDetectorRef} from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Router } from '@angular/router';
+
 import { Profile } from '../../components/profile/profile';
 import { Skills } from '../../components/skills/skills';
 import { Portfolio } from '../../components/portfolio/portfolio';
-
-import { Router } from '@angular/router';
-import { RouterLink } from '@angular/router';
 import { UserService } from '../../../../services/user';
+
 @Component({
-  imports: [Profile, Skills, Portfolio, RouterLink],
+  imports: [Profile, Skills, Portfolio],
   selector: 'app-profile-page',
   styleUrl: './profile-page.css',
   templateUrl: './profile-page.html',
@@ -42,10 +42,11 @@ export class ProfilePage implements OnInit {
 
           this.profileData = userData;
           this.skillsData = userData.skills || [];
+
           this.cdr.detectChanges();
 
-           console.log('AFTER DATABASE LOAD:', this.profileData.firstname);
-           console.log('PROFILE DATA:', this.profileData);
+          console.log('AFTER DATABASE LOAD:', this.profileData.firstname);
+          console.log('PROFILE DATA:', this.profileData);
         },
         error: (err) => {
           console.log('Error loading profile:', err);
@@ -63,7 +64,7 @@ export class ProfilePage implements OnInit {
       const user = JSON.parse(savedUser);
 
       this.userService.updateUser(user.id, data).subscribe({
-        next: (response: any) => {
+        next: () => {
           alert('Profile updated successfully!');
         },
         error: (err) => {
@@ -73,24 +74,27 @@ export class ProfilePage implements OnInit {
       });
     }
   }
+
   onSkillsChanged(data: string[]) {
     this.skillsData = [...data];
-    
+
     const savedUser = localStorage.getItem('user');
+
     if (savedUser) {
       const user = JSON.parse(savedUser);
+
       this.userService.updateUser(user.id, { skills: data }).subscribe({
-        next: (response: any) => {
+        next: () => {
           console.log('Skills saved successfully!');
         },
-      error: (err) => {
-        console.log('Error saving skills:', err);
-        alert('Error saving skills!');
-      }
-     });
+        error: (err) => {
+          console.log('Error saving skills:', err);
+          alert('Error saving skills!');
+        }
+      });
     }
   }
-  
+
   logout() {
     localStorage.removeItem('user');
     this.router.navigate(['/login']);

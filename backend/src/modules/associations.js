@@ -61,17 +61,23 @@ Bid.belongsTo(Job, {
 
 // Freelancer submits Bids
 
+
 User.hasMany(Bid, {
     foreignKey: "studentId",
     as: "myBids"
 });
 
+
 Bid.belongsTo(User, {
     foreignKey: "studentId",
     as: "student"
 });
+
 module.exports = {
     User,
     Job,
     Bid
 };
+
+
+

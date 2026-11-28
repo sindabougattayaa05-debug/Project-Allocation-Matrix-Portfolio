@@ -1,3 +1,4 @@
+
 <div class="find-jobs-container">
 
   <h1>Find Jobs</h1>
@@ -20,14 +21,22 @@
       No jobs available.
     </div>
 
-    <div class="job-card" *ngFor="let job of jobs">
+    <div
+      class="job-card"
+      *ngFor="let job of jobs">
 
       <div class="job-top">
-        <span class="category">{{ job.category }}</span>
 
-        <span class="job-status" [ngClass]="job.status?.toLowerCase()">
+        <span class="category">
+          {{ job.category }}
+        </span>
+
+        <span
+          class="job-status"
+          [ngClass]="job.status?.toLowerCase()">
           {{ job.status || 'Unknown' }}
         </span>
+
       </div>
 
       <h3>{{ job.title }}</h3>
@@ -53,13 +62,15 @@
       </p>
 
       <button
+  type="button"
   class="apply-btn"
   *ngIf="canApply(job)"
-  (click)="applyForJob(job)">
-  Apply Now 💗
+  (click)="applyNow(job)">
+  Apply Now
 </button>
 
     </div>
 
   </section>
+
 </div>
