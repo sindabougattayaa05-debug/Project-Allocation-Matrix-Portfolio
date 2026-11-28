@@ -121,3 +121,153 @@ h2 {
     font-size: 27px;
   }
 }
+.find-jobs-container {
+  padding: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.find-jobs-container h1 {
+  font-size: 30px;
+  font-weight: 700;
+  color: #29243f;
+  margin-bottom: 25px;
+}
+
+.jobs-list h2 {
+  font-size: 23px;
+  color: #29243f;
+  margin-bottom: 8px;
+}
+
+.jobs-list > p {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+/* Jobs layout */
+.jobs-list {
+  margin-top: 25px;
+}
+
+.jobs-list .job-card {
+  background: #fff;
+  border: 1px solid #eee8f5;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(70, 40, 100, 0.06);
+  transition: 0.3s ease;
+}
+
+.jobs-list .job-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(70, 40, 100, 0.12);
+}
+
+/* Category and Status */
+.job-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.category {
+  background: #f2eaff;
+  color: #8146b5;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.job-status {
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+/* Status colors */
+.job-status.open {
+  background: #e3f8ec;
+  color: #21864b;
+}
+
+.job-status.in_progress {
+  background: #fff2d9;
+  color: #b7791f;
+}
+
+.job-status.completed {
+  background: #e5edff;
+  color: #3c5da8;
+}
+
+.job-status.expired {
+  background: #ffe5e5;
+  color: #c0392b;
+}
+
+/* Job information */
+.job-card h3 {
+  color: #29243f;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.job-card p {
+  color: #666;
+  line-height: 1.7;
+  margin-bottom: 9px;
+}
+
+.job-card strong {
+  color: #39304d;
+}
+
+/* Apply button */
+.apply-btn {
+  background: linear-gradient(135deg, #8e44ad, #6c3483);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: 0.3s;
+}
+
+.apply-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(108, 52, 131, 0.25);
+}
+
+.apply-btn:disabled {
+  background: #c7c2cc;
+  cursor: not-allowed;
+}
+
+/* Messages */
+.success-message {
+  background: #e3f8ec;
+  color: #21864b;
+  padding: 12px 16px;
+  border-radius: 9px;
+  margin-bottom: 15px;
+}
+
+.error-message {
+  background: #ffe5e5;
+  color: #c0392b;
+  padding: 12px 16px;
+  border-radius: 9px;
+  margin-bottom: 15px;
+}
+.job-card {
+  cursor: pointer;
+}

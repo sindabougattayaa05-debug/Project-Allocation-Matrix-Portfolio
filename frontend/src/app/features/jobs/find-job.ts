@@ -1,8 +1,11 @@
 
-import { Component, OnInit, inject , ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { JobService, Job } from './job';
 import { RouterLink } from '@angular/router';
+
+import { Router } from '@angular/router';
+
 @Component({
   selector: 'app-find-jobs',
   standalone: true,
@@ -15,49 +18,60 @@ export class FindJobs implements OnInit {
   private jobService = inject(JobService);
   private cdr = inject(ChangeDetectorRef);
 
+  private router = inject(Router);
+
   jobs: Job[] = [];
   loading = false;
   message = '';
   errorMessage = '';
 
-ngOnInit(): void {
-  this.loadJobs();
-}
+  currentUserRole = '';
 
-loadJobs(): void {
-  this.loading = true;
+  ngOnInit(): void {
+    // Récupérer l'utilisateur connecté
+    const savedUser = localStorage.getItem('user');
 
-  this.jobService.getJobs().subscribe({
-    next: (response) => {
-      this.jobs = response.data;
-      this.loading = false;
-      this.cdr.detectChanges();
-
-      console.log('Jobs:', this.jobs);
-      console.log('Loading:', this.loading);
-    },
-    error: (error) => {
-      console.log(error);
-      this.loading = false;
-      this.errorMessage = 'Impossible de charger les jobs.';
-      this.cdr.detectChanges();
+    if (savedUser) {
+      const user = JSON.parse(savedUser);
+      this.currentUserRole = user.role;
     }
-  });
-}
-  deleteJob(id: number): void {
-    if (!confirm('Do you really want to delete this job?')) return;
 
-    this.jobService.deleteJob(id).subscribe({
-      next: () => {
-        this.message = 'Job deleted successfully!';
-        this.errorMessage = '';
-        this.loadJobs();
+    // Charger les jobs
+    this.loadJobs();
+  }
+
+  // Vérifier si l'utilisateur peut appliquer
+  canApply(job: Job): boolean {
+    return this.currentUserRole === 'freelancer'
+      && job.status === 'open';
+  }
+
+  loadJobs(): void {
+    this.loading = true;
+
+    this.jobService.getJobs().subscribe({
+      next: (response) => {
+        this.jobs = response.data;
+        this.loading = false;
+        this.cdr.detectChanges();
+
+        console.log('Jobs:', this.jobs);
       },
-      error: () => {
-        this.errorMessage = 'Error deleting job.';
+      error: (error) => {
+        console.error(error);
+        this.loading = false;
+        this.errorMessage = 'Impossible de charger les jobs.';
+        this.cdr.detectChanges();
       }
     });
   }
+  openJob(): void {
+  const savedUser = localStorage.getItem('user');
+
+  if (!savedUser) {
+    this.router.navigate(['/login']);
+  }
+}
 
   formatSkills(skills: string[] | string): string {
     if (Array.isArray(skills)) {

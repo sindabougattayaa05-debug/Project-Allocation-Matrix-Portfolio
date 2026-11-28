@@ -73,10 +73,11 @@ export class App implements OnInit, OnDestroy {
     this.showUserMenu = false;
 
     if (this.currentUser?.role === 'client') {
-      this.router.navigate(['/client-dashboard']);
-    } else {
-      this.router.navigate(['/profile']);
-    }
+    this.router.navigate(['/client-dashboard']);
+  } 
+  else if (this.currentUser?.role === 'freelancer') {
+    this.router.navigate(['/freelancer-dashboard']);
+  }
   }
 
   logout(): void {
