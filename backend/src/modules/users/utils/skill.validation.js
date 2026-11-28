@@ -8,6 +8,8 @@ function validateSkills(skills) {
             return false;
         }
     }
+
     return true;
 }
+
 module.exports = validateSkills;

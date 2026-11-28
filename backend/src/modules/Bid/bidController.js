@@ -1,7 +1,7 @@
 
 const Bid = require("./Bid");
 const { v4: uuidv4 } = require("uuid");
-
+const Job = require("../jobs/job.model");
 // ===============================
 // CREATE BID
 // ===============================
@@ -112,6 +112,8 @@ exports.getBidById = async (req, res) => {
 // ===============================
 // UPDATE BID STATUS
 // ===============================
+
+
 exports.updateBidStatus = async (req, res) => {
     try {
         const { id } = req.params;
@@ -143,17 +145,34 @@ exports.updateBidStatus = async (req, res) => {
             });
         }
 
-        if (
-            status === "COMPLETED" &&
-            bid.status !== "ACCEPTED"
-        ) {
+        if (status === "COMPLETED" && bid.status !== "ACCEPTED") {
             return res.status(400).json({
                 message: "Only accepted bids can be completed"
             });
         }
 
+        let job = null;
+
+        // Check associated job before completing the bid
+        if (status === "COMPLETED") {
+            job = await Job.findByPk(bid.jobId);
+
+            if (!job) {
+                return res.status(404).json({
+                    message: "Associated job not found"
+                });
+            }
+        }
+
+        // Update bid status
         bid.status = status;
         await bid.save();
+
+        // Complete the associated job
+        if (status === "COMPLETED") {
+            job.status = "completed";
+            await job.save();
+        }
 
         return res.status(200).json({
             message: "Bid status updated successfully",
@@ -169,7 +188,6 @@ exports.updateBidStatus = async (req, res) => {
         });
     }
 };
-
 
 // ===============================
 // DELETE BID
@@ -201,3 +219,5 @@ exports.deleteBid = async (req, res) => {
         });
     }
 };
+
+

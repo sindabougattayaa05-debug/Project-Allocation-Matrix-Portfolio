@@ -1,0 +1,366 @@
+
+<div class="landing-page">
+
+  <!-- ACCESS DENIED POPUP -->
+  <div
+    class="access-overlay"
+    *ngIf="showAccessDenied"
+    (click)="closeAccessDenied()">
+
+    <div
+      class="access-popup"
+      (click)="$event.stopPropagation()">
+
+      <div class="access-icon">🔒</div>
+
+      <h2>Access Restricted</h2>
+
+      <p>{{ accessDeniedMessage }}</p>
+
+      <button
+        class="access-close-btn"
+        (click)="closeAccessDenied()">
+        Understood
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- NAVBAR -->
+
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+
+      <div class="badge">
+        <span>🎓</span>
+        Built for Students
+      </div>
+
+      <h1>
+        Small Jobs.
+        <span>Big Opportunities.</span>
+      </h1>
+
+      <p>
+        Connect with talented students, find opportunities,
+        and turn your skills into real experience.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a
+          href="/find-job"
+          class="primary-btn"
+          (click)="navigateToFeature($event, 'freelancer', '/find-job')">
+          Find a Job →
+        </a>
+
+        <a
+          href="/post-job"
+          class="secondary-btn"
+          (click)="navigateToFeature($event, 'client', '/post-job')">
+          Post a Job
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <!-- HERO IMAGE -->
+    <div class="hero-image">
+
+      <div class="floating-card card-one">
+        🎨 Graphic Design
+        <small>New opportunity</small>
+      </div>
+
+      <div class="illustration">
+        <div class="illustration-circle">🎓</div>
+        <h2>Start Your Journey!</h2>
+        <p>Learn · Work · Earn</p>
+      </div>
+
+      <div class="floating-card card-two">
+        ⭐ 5.0 Rating
+        <small>Trusted students</small>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CATEGORIES -->
+  <section class="categories" id="categories">
+
+    <div class="section-header">
+
+      <span class="section-label">
+        EXPLORE OPPORTUNITIES
+      </span>
+
+      <h2>
+        Find Your Perfect <span>Gig</span>
+      </h2>
+
+      <p>
+        Discover opportunities and share your skills with other students.
+      </p>
+
+    </div>
+
+
+    <div class="category-grid">
+
+      <!-- POST A JOB -->
+      <a
+        href="/post-job"
+        class="category-card"
+        (click)="navigateToFeature($event, 'client', '/post-job')">
+
+        <div class="category-icon">💼</div>
+
+        <h3>Post a Job</h3>
+
+        <p>
+          Publish a job and find talented students for your project.
+        </p>
+
+        <span class="arrow">→</span>
+
+      </a>
+
+
+      <!-- FIND A JOB -->
+      <a
+        href="/find-job"
+        class="category-card"
+        (click)="navigateToFeature($event, 'freelancer', '/find-job')">
+
+        <div class="category-icon">🔍</div>
+
+        <h3>Find a Job</h3>
+
+        <p>
+          Explore available jobs and find opportunities that match your skills.
+        </p>
+
+        <span class="arrow">→</span>
+
+      </a>
+
+
+      <!-- CLIENT REVIEWS -->
+      <a
+        href="/reviews"
+        class="category-card"
+        (click)="navigateToReview($event, '/reviews')">
+
+        <div class="category-icon">⭐</div>
+
+        <h3>Reviews clients</h3>
+
+        <p>
+          Read reviews and discover feedback from other students.
+        </p>
+
+        <span class="arrow">→</span>
+
+      </a>
+
+
+      <!-- FREELANCER REVIEWS -->
+      <a
+        href="/freelancer-reviews"
+        class="category-card"
+        (click)="navigateToReview($event, '/freelancer-reviews')">
+
+        <div class="category-icon">💻</div>
+
+        <h3>Reviews étudiants</h3>
+
+        <p>
+          Read reviews and discover feedback from other clients.
+        </p>
+
+        <span class="arrow">→</span>
+
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- FEATURES -->
+  <section class="features">
+
+    <div class="feature-content">
+
+      <span class="section-label">
+        WHY JOBIFY?
+      </span>
+
+      <h2>
+        More Than Just
+        <span>A Job Board</span>
+      </h2>
+
+      <p>
+        Student Micro-Job Marketplace helps students
+        build experience, earn money, and connect with
+        other talented students.
+      </p>
+
+
+      <div class="feature-list">
+
+        <div class="feature-item">
+
+          <span>✓</span>
+
+          <div>
+            <h3>Build Real Experience</h3>
+            <p>Work on real projects and improve your skills.</p>
+          </div>
+
+        </div>
+
+
+        <div class="feature-item">
+
+          <span>✓</span>
+
+          <div>
+            <h3>Flexible Opportunities</h3>
+            <p>Choose jobs that fit your schedule.</p>
+          </div>
+
+        </div>
+
+
+        <div class="feature-item">
+
+          <span>✓</span>
+
+          <div>
+            <h3>Trusted Community</h3>
+            <p>Connect with students and build your network.</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CTA -->
+  <section class="cta">
+
+    <div class="cta-content">
+
+      <span class="section-label">
+        READY TO START?
+      </span>
+
+      <h2>
+        Your Next Opportunity
+        <span>Starts Here.</span>
+      </h2>
+
+      <p>
+        Join Student Micro-Job Marketplace and turn
+        your skills into opportunities.
+      </p>
+
+
+      <div class="cta-buttons">
+
+        <a
+          routerLink="/register"
+          class="primary-btn">
+          Get Started →
+        </a>
+
+        <a
+          href="/find-job"
+          class="secondary-btn"
+          (click)="navigateToFeature($event, 'freelancer', '/find-job')">
+          Explore Jobs
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <div class="footer-content">
+
+      <div class="footer-brand">
+
+        <a
+          routerLink="/"
+          fragment="home"
+          class="logo">
+
+          <span class="logo-icon">J</span>
+          Jobi<span>fy</span>
+
+        </a>
+
+        <p>
+          Connecting students with opportunities.
+        </p>
+
+      </div>
+
+
+      <div class="footer-links">
+
+        <a
+          routerLink="/"
+          (click)="goHome()">
+          Home
+        </a>
+
+        <a
+          href="/reviews"
+          (click)="navigateToReview($event, '/reviews')">
+          Reviews clients
+        </a>
+
+        <a
+          href="/freelancer-reviews"
+          (click)="navigateToReview($event, '/freelancer-reviews')">
+          Reviews étudiants
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+      <p>
+        © 2026 Student Micro-Job Marketplace. All rights reserved.
+      </p>
+
+    </div>
+
+  </footer>
+
+</div>

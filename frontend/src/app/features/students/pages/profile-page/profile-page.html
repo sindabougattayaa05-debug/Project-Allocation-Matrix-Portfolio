@@ -1,0 +1,38 @@
+
+<div class="profile-page">
+
+  <!-- HEADER JOBIFY -->
+  <header class="profile-header">
+    <div class="header-brand">
+      <img src="/jobify-logo.png" alt="JOBIFY Logo">
+      <span>JOBIFY</span>
+    </div>
+
+    <button class="logout-btn" (click)="logout()">
+      Logout →
+    </button>
+  </header>
+
+  <!-- PROFILE CONTENT -->
+  <main class="profile-content">
+
+   <div class="dashboard-header">
+  <span>YOUR PERSONAL SPACE</span>
+  <h1>My Dashboard</h1>
+  <p>Manage your profile, showcase your skills and build your future.</p>
+</div>
+
+<app-profile
+  [profileData]="profileData"
+  (profileChanged)="onProfileChanged($event)">
+</app-profile>
+
+<app-skills
+  [skillsData]="skillsData"
+  (skillsChanged)="onSkillsChanged($event)">
+</app-skills>
+
+<app-portfolio
+  [profileData]="profileData"
+  [skillsData]="skillsData">
+</app-portfolio>

@@ -1,42 +1,45 @@
 
 <div class="register-page">
 
-  <!-- LEFT BRAND SIDE -->
+  <!-- LEFT SIDE: JOBIFY PRESENTATION -->
   <div class="register-brand">
     <div class="brand-content">
 
-      <img src="assets/jobify.png" alt="Jobify Logo">
+      <img src="/jobify-logo.png" alt="Jobify Logo">
 
-      <h1>Join Jobify Today!</h1>
+      <h1>La plateforme des étudiants, par les étudiants.</h1>
 
       <p>
-        Create your account and discover new opportunities.
-        Connect with clients and freelancers and start your journey.
+        Découvrez JOBIFY, une marketplace dédiée aux étudiants
+        pour publier des micro-jobs, proposer leurs services
+        et développer leurs compétences.
       </p>
 
       <div class="brand-features">
-        <div>✦ Find exciting opportunities</div>
-        <div>✦ Connect with talented people</div>
-        <div>✦ Build your professional future</div>
+        <div>✦ Publiez et trouvez des micro-jobs</div>
+        <div>✦ Proposez vos services et vos talents</div>
+        <div>✦ Collaborez avec d'autres étudiants</div>
+        <div>✦ Développez votre expérience professionnelle</div>
       </div>
 
       <div class="brand-footer">
-        JOBIFY — YOUR FUTURE STARTS HERE
+        YOUR SKILLS. YOUR OPPORTUNITIES. YOUR FUTURE.
       </div>
 
     </div>
   </div>
 
-  <!-- RIGHT REGISTER FORM -->
+  <!-- RIGHT SIDE: REGISTER FORM -->
   <div class="register-section">
 
     <div class="register-container">
 
-      <span class="welcome">WELCOME TO JOBIFY</span>
+      <span class="welcome">JOIN JOBIFY</span>
 
       <h2>Create Account</h2>
 
       <p class="subtitle">
+        Créez votre compte et rejoignez notre communauté étudiante.
         Fill in your information to get started.
       </p>
 
@@ -76,30 +79,31 @@
           [(ngModel)]="password"
           placeholder="Create a password"
           required
+          minlength="6"
         >
 
-        <label>Account Type</label>
+        <!-- ROLE SELECTION -->
+        <label>Choose your account type</label>
 
         <div class="role-selection">
 
           <button
             type="button"
-            [class.active]="role === 'client'"
-            (click)="role = 'client'"
-          >
+            [class.active]="selectedRole === 'client'"
+            (click)="selectedRole = 'client'">
             Client
           </button>
 
           <button
             type="button"
-            [class.active]="role === 'freelancer'"
-            (click)="role = 'freelancer'"
-          >
+            [class.active]="selectedRole === 'freelancer'"
+            (click)="selectedRole = 'freelancer'">
             Freelancer
           </button>
 
         </div>
 
+        <!-- ERROR MESSAGE -->
         <p class="error" *ngIf="errorMessage">
           {{ errorMessage }}
         </p>
@@ -118,6 +122,7 @@
       <a routerLink="/" class="home-link">← Back to Home</a>
 
     </div>
+
   </div>
 
 </div>

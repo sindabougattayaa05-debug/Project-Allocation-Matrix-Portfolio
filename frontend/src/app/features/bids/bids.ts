@@ -5,7 +5,8 @@ import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs';
 
 import { BidsApi, Bid } from './bids-api';
-import { JobService, Job } from '../jobs/job.service';
+import { JobService,Job } from '../jobs/job';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-bids',
@@ -32,16 +33,25 @@ export class Bids implements OnInit {
     price: 0
   };
 
-  constructor(
-    private bidsApi: BidsApi,
-    private jobService: JobService,
-    private cdr: ChangeDetectorRef
-  ) {}
+ constructor(
+  private bidsApi: BidsApi,
+  private jobService: JobService,
+  private cdr: ChangeDetectorRef,
+  private route: ActivatedRoute
+) {}
 
-  ngOnInit(): void {
-    this.loadBids();
-    this.loadJobs();
-  }
+ ngOnInit(): void {
+  this.route.queryParamMap.subscribe(params => {
+    const jobId = params.get('jobId');
+
+    if (jobId) {
+      this.newBid.jobId = jobId;
+    }
+  });
+
+  this.loadBids();
+  this.loadJobs();
+}
 
   // LOAD ALL BIDS
   loadBids(): void {
@@ -60,7 +70,7 @@ export class Bids implements OnInit {
 
   // LOAD ALL JOBS
   loadJobs(): void {
-    this.jobService.getAllJobs().subscribe({
+    this.jobService.getJobs().subscribe({
       next: (response) => {
         this.jobs = response.data || [];
         this.cdr.detectChanges();
