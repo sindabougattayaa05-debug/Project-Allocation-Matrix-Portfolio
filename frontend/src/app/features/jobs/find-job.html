@@ -1,7 +1,10 @@
+
 <div class="find-jobs-container">
 
   <h1>Find Jobs</h1>
-<app-search (jobsFound)="onJobsFound($event)"></app-search>
+
+  <!-- SEARCH COMPONENT -->
+  <app-search (jobsFound)="onJobsFound($event)"></app-search>
 
   <div *ngIf="message" class="success-message">
     {{ message }}
@@ -15,15 +18,31 @@
 
     <h2>Find Your Opportunity</h2>
 
+    <p>Discover opportunities that match your skills.</p>
+
+    <!-- SEARCH BY KEYWORD -->
+    <div class="search-bar">
+      <span>🔍</span>
+      <input
+        type="text"
+        placeholder="Search jobs by title, description, category or skills..."
+        [(ngModel)]="searchKeyword">
+    </div>
+
     <p *ngIf="loading">Loading jobs...</p>
 
     <div *ngIf="!loading && jobs.length === 0">
       No jobs available.
     </div>
 
+    <div *ngIf="!loading && jobs.length > 0 && filteredJobs.length === 0">
+      No jobs found for "{{ searchKeyword }}".
+    </div>
+
+    <!-- JOBS LIST -->
     <div
       class="job-card"
-      *ngFor="let job of jobs">
+      *ngFor="let job of filteredJobs">
 
       <div class="job-top">
 
@@ -72,4 +91,5 @@
     </div>
 
   </section>
+
 </div>

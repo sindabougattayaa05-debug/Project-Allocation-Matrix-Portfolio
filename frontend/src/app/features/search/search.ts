@@ -1,16 +1,25 @@
-import { Component, ChangeDetectorRef, EventEmitter, Output } from '@angular/core';
+
+import {
+  Component,
+  ChangeDetectorRef,
+  EventEmitter,
+  Output,
+  OnInit
+} from '@angular/core';
+
+import { ActivatedRoute } from '@angular/router';
 import { SearchService } from './search.service';
 import { finalize } from 'rxjs';
 import { Job } from '../jobs/job';
 
 @Component({
-  standalone: true,
   selector: 'app-search',
+  standalone: true,
   imports: [],
-  styleUrl: './search.css',
   templateUrl: './search.html',
+  styleUrl: './search.css'
 })
-export class Search {
+export class Search implements OnInit {
 
   @Output() jobsFound = new EventEmitter<Job[]>();
 
@@ -25,8 +34,20 @@ export class Search {
 
   constructor(
     private searchService: SearchService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private route: ActivatedRoute
   ) {}
+
+  ngOnInit(): void {
+    this.route.queryParamMap.subscribe(params => {
+      const keyword = params.get('keyword');
+
+      if (keyword) {
+        this.keyword = keyword;
+        this.searchJobs();
+      }
+    });
+  }
 
   searchJobs(): void {
     this.loading = true;
@@ -51,10 +72,15 @@ export class Search {
         this.jobsFound.emit(response.data || []);
         this.cdr.detectChanges();
       },
+
       error: (error) => {
         console.error('Search error:', error);
+
         this.errorMessage =
-          error.error?.message || 'Search failed. Please try again.';
+          error.error?.message ||
+          error.message ||
+          'Search failed. Please try again.';
+
         this.cdr.detectChanges();
       }
     });

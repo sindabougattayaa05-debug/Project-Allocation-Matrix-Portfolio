@@ -1,15 +1,15 @@
-
-import { Component } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { UserService } from '../../../services/user';
 
 @Component({
-  imports: [RouterLink],
   selector: 'app-login',
-  styleUrl: './login.css',
+  standalone: true,
+  imports: [RouterLink],
   templateUrl: './login.html',
+  styleUrl: './login.css',
 })
-export class Login {
+export class Login implements OnDestroy {
 
   selectedRole: string = '';
   toastMessage: string = '';
@@ -39,7 +39,7 @@ export class Login {
     clearTimeout(this.toastTimer);
   }
 
-  login(event: Event, username: string, password: string) {
+  login(event: Event, username: string, password: string): void {
     event.preventDefault();
 
     if (!this.selectedRole) {
@@ -53,12 +53,11 @@ export class Login {
     }).subscribe({
 
       next: (response: any) => {
-
         console.log('LOGIN RESPONSE:', response);
 
         const user = response.user;
 
-        if (user.role !== this.selectedRole) {
+        if (!user || user.role !== this.selectedRole) {
           this.showNotification('Incorrect account type!', 'error');
           return;
         }
@@ -74,7 +73,6 @@ export class Login {
             this.router.navigate(['/freelancer-dashboard']);
           }
         }, 1000);
-
       },
 
       error: (err) => {
@@ -85,5 +83,9 @@ export class Login {
       }
 
     });
+  }
+
+  ngOnDestroy(): void {
+    clearTimeout(this.toastTimer);
   }
 }

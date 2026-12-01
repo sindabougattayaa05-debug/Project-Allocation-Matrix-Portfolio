@@ -1,4 +1,3 @@
-
 const Job = require('./job.model');
 
 // CREATE JOB
@@ -39,7 +38,7 @@ const getAllJobs = async (req, res) => {
   }
 };
 
-// GET MY JOBS (Jobs posted by one client)
+// GET MY JOBS
 const getMyJobs = async (req, res) => {
   try {
     const { userId } = req.params;
@@ -56,7 +55,6 @@ const getMyJobs = async (req, res) => {
       count: jobs.length,
       data: jobs
     });
-
   } catch (error) {
     res.status(500).json({
       success: false,
@@ -64,7 +62,6 @@ const getMyJobs = async (req, res) => {
     });
   }
 };
-
 
 
 // GET ONE JOB
@@ -147,9 +144,8 @@ const deleteJob = async (req, res) => {
 module.exports = {
   createJob,
   getAllJobs,
-
   getMyJobs,
   getJobById,
   updateJob,
   deleteJob
-} ;
+};

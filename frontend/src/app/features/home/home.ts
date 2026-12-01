@@ -17,6 +17,9 @@ export class Home implements OnInit {
   showAccessDenied = false;
   accessDeniedMessage = '';
 
+  // Search feature from Hadil
+  searchKeyword = '';
+
   constructor(private router: Router) {}
 
   ngOnInit(): void {
@@ -33,66 +36,69 @@ export class Home implements OnInit {
     }
   }
 
-  
-navigateToFeature(
-  event: Event,
-  requiredRole: string,
-  route: string
-): void {
-  event.preventDefault();
-
-  this.loadUser();
-
-  // Find Jobs is accessible to guests
-  if (route === '/find-job' && !this.currentUser) {
-    this.router.navigate(['/find-job']);
-    return;
+  // Navigate to Search page
+  goToSearch(): void {
+    this.router.navigate(['/search'], {
+      queryParams: {
+        keyword: this.searchKeyword.trim() || null
+      }
+    });
   }
 
-  // Post Job requires login
-  if (!this.currentUser) {
-    this.accessDeniedMessage =
-      'Please log in first to access the Post a Job feature.';
-    this.showAccessDenied = true;
-    return;
+  navigateToFeature(
+    event: Event,
+    requiredRole: string,
+    route: string
+  ): void {
+    event.preventDefault();
+
+    this.loadUser();
+
+    if (route === '/find-job' && !this.currentUser) {
+      this.router.navigate(['/find-job']);
+      return;
+    }
+
+    if (!this.currentUser) {
+      this.accessDeniedMessage =
+        'Please log in first to access the Post a Job feature.';
+      this.showAccessDenied = true;
+      return;
+    }
+
+    if (this.currentUser.role !== requiredRole) {
+      this.accessDeniedMessage =
+        requiredRole === 'client'
+          ? 'Only Clients can access the Post a Job feature.'
+          : 'Only Freelancers can access the Find a Job feature.';
+
+      this.showAccessDenied = true;
+      return;
+    }
+
+    this.showAccessDenied = false;
+    this.router.navigate([route]);
   }
-
-  // Check user role
-  if (this.currentUser.role !== requiredRole) {
-    this.accessDeniedMessage =
-      requiredRole === 'client'
-        ? 'Only Clients can access the Post a Job feature.'
-        : 'Only Freelancers can access the Find a Job feature.';
-
-    this.showAccessDenied = true;
-    return;
-  }
-
-  this.showAccessDenied = false;
-  this.router.navigate([route]);
-}
-
 
   closeAccessDenied(): void {
     this.showAccessDenied = false;
   }
 
-navigateToReview(event: Event, route: string): void {
-  event.preventDefault();
+  navigateToReview(event: Event, route: string): void {
+    event.preventDefault();
 
-  this.loadUser();
+    this.loadUser();
 
-  if (!this.currentUser) {
-    this.accessDeniedMessage =
-      'Please log in first to access Reviews.';
-    this.showAccessDenied = true;
-    return;
+    if (!this.currentUser) {
+      this.accessDeniedMessage =
+        'Please log in first to access Reviews.';
+      this.showAccessDenied = true;
+      return;
+    }
+
+    this.showAccessDenied = false;
+    this.router.navigate([route]);
   }
-
-  this.showAccessDenied = false;
-  this.router.navigate([route]);
-}
-
 
   logout(): void {
     localStorage.removeItem('user');
@@ -156,7 +162,6 @@ navigateToReview(event: Event, route: string): void {
       description: 'Finish the work and share your experience.'
     }
   ];
-  
 
   goHome(): void {
     window.scrollTo({

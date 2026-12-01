@@ -1,15 +1,21 @@
-
 require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
 const { bd } = require("./src/config/bd");
 
-const app = express();
-const PORT = 3000;
-
 // Load models and associations
 require("./src/modules/associations");
+
+// Import routers
+const userRouter = require("./src/modules/users/routers/user.router");
+const jobRouter = require("./src/modules/jobs/job.routes");
+const reviewRouter = require("./src/modules/reviews/routers/review.routes");
+const bidRouter = require("./src/modules/Bid/bidRoutes");
+const searchRouter = require("./src/modules/search/routers/search.routes");
+
+const app = express();
+const PORT = 3000;
 
 // Middleware
 app.use(cors({
@@ -31,28 +37,19 @@ app.use((req, res, next) => {
     next();
 });
 
-// Users routes
-const userRouter = require("./src/modules/users/routers/user.router");
+// Routes
 app.use("/users", userRouter);
 app.use("/api/users", userRouter);
-
-// Jobs routes
-const jobRouter = require("./src/modules/jobs/job.routes");
 app.use("/api/jobs", jobRouter);
+app.use("/api/reviews", reviewRouter);
+app.use("/api/bids", bidRouter);
+app.use("/api/search", searchRouter);
 
-// Reviews routes
-const reviewRoutes = require("./src/modules/reviews/routers/review.routes");
-app.use("/api/reviews", reviewRoutes);
-//test route :
+// Test route
 app.get("/test", (req, res) => {
     res.send("TEST ROUTE WORKS");
 });
-// Bids routes
-const bidRoutes = require("./src/modules/Bid/bidRoutes");
-app.use("/api/bids", bidRoutes);
-// Search routes
-const searchRoutes = require("./src/modules/search/routers/search.routes");
-app.use("/api/search", searchRoutes);
+
 // Home route
 app.get("/", (req, res) => {
     res.send("Student Micro-Job Marketplace API is working!");
@@ -70,7 +67,6 @@ async function startServer() {
         app.listen(PORT, () => {
             console.log(`Server running on port ${PORT}`);
         });
-
     } catch (error) {
         console.error("Server startup error:", error);
     }

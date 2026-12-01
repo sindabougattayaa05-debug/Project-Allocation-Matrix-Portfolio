@@ -9,13 +9,20 @@
     <div class="nav-links">
       <a routerLink="/" fragment="home">Home</a>
 
-     
+      <a href="/reviews"
+         (click)="navigateToReview($event, '/reviews')">
+        Reviews clients
+      </a>
+
+      <a href="/freelancer-reviews"
+         (click)="navigateToReview($event, '/freelancer-reviews')">
+        Reviews étudiants
+      </a>
     </div>
 
     <div class="nav-actions">
 
       @if (currentUser) {
-
         <div class="user-menu">
 
           <button class="user-menu-trigger" (click)="toggleUserMenu()">
@@ -56,14 +63,11 @@
 
             </div>
           }
-
         </div>
 
       } @else {
-
         <a routerLink="/login" class="signup-btn">Login</a>
         <a routerLink="/register" class="signup-btn">Sign Up</a>
-
       }
 
     </div>

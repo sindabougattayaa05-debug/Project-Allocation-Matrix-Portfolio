@@ -26,9 +26,8 @@
     </div>
   }
 
-  <!-- PARTIE GAUCHE : PRESENTATION JOBIFY -->
+  <!-- Partie gauche : présentation JOBIFY -->
   <div class="login-brand">
-
     <div class="brand-content">
       <img src="/jobify-logo.png" alt="Jobify Logo">
 
@@ -51,12 +50,10 @@
         YOUR SKILLS. YOUR OPPORTUNITIES. YOUR FUTURE.
       </div>
     </div>
-
   </div>
 
-  <!-- PARTIE DROITE : LOGIN -->
+  <!-- Partie droite : Login -->
   <div class="login-section">
-
     <div class="login-container">
 
       <span class="welcome">WELCOME BACK</span>
@@ -79,7 +76,6 @@
       <p class="subtitle">Connectez-vous à votre espace JOBIFY.</p>
 
       <form (submit)="login($event, username.value, password.value)">
-
         <label>Username</label>
         <input type="text" #username
                placeholder="Enter your username" required>
@@ -89,7 +85,6 @@
                placeholder="Enter your password" required>
 
         <button type="submit">Se connecter →</button>
-
       </form>
 
       <p class="register-text">
@@ -97,8 +92,11 @@
         <a routerLink="/register">S'inscrire</a>
       </p>
 
-    </div>
+      <a [routerLink]="['/']" class="home-link">
+        ← Back to Home
+      </a>
 
+    </div>
   </div>
 
 </div>

@@ -1,12 +1,10 @@
-
 const { Sequelize } = require("sequelize");
 
-const bd = new Sequelize({
-    database:"marketplace",
-    username:"root",
-    password:"",
+const bd = new Sequelize("marketplace", "root", "", {
     host: "localhost",
-    dialect:"mysql"
-
+    port: 3306,
+    dialect: "mysql",
+    logging: false
 });
+
 module.exports = { bd };

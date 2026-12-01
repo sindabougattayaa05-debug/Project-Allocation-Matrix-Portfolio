@@ -1,10 +1,10 @@
 
-const User = require('./users/models/user.model');
-const Job = require('./jobs/job.model');
-const Review = require('./reviews/models/review.model');
+const User = require("./users/models/user.model");
+const Job = require("./jobs/job.model");
+const Review = require("./reviews/models/review.model");
 const Bid = require("./Bid/Bid");
 
-// User creates Jobs
+// User - Jobs
 User.hasMany(Job, {
     foreignKey: "postedBy",
     as: "jobs"
@@ -15,7 +15,7 @@ Job.belongsTo(User, {
     as: "creator"
 });
 
-// User writes Reviews
+// User - Reviews written
 User.hasMany(Review, {
     foreignKey: "reviewerId",
     as: "writtenReviews"
@@ -26,7 +26,7 @@ Review.belongsTo(User, {
     as: "reviewer"
 });
 
-// User receives Reviews
+// User - Reviews received
 User.hasMany(Review, {
     foreignKey: "reviewedUserId",
     as: "receivedReviews"
@@ -37,7 +37,7 @@ Review.belongsTo(User, {
     as: "reviewedUser"
 });
 
-// Job receives Reviews
+// Job - Reviews
 Job.hasMany(Review, {
     foreignKey: "jobId",
     as: "reviews"
@@ -48,7 +48,7 @@ Review.belongsTo(Job, {
     as: "job"
 });
 
-// Job receives Bids
+// Job - Bids
 Job.hasMany(Bid, {
     foreignKey: "jobId",
     as: "bids"
@@ -59,10 +59,10 @@ Bid.belongsTo(Job, {
     as: "job"
 });
 
-// Freelancer submits Bids
+// User - Bids
 User.hasMany(Bid, {
     foreignKey: "studentId",
-    as: "myBids"
+    as: "submittedBids"
 });
 
 Bid.belongsTo(User, {
@@ -70,9 +70,4 @@ Bid.belongsTo(User, {
     as: "student"
 });
 
-module.exports = {
-    User,
-    Job,
-    Review,
-    Bid
-};
+module.exports = { User, Job, Review, Bid };
