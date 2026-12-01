@@ -104,10 +104,24 @@
             }
             </div>
 
-          <button class="delete-btn"
-                  (click)="deleteJob(job.id)">
-            Delete Project
-          </button>
+          <div class="job-actions">
+
+  <button
+    class="delete-btn"
+    type="button"
+    (click)="deleteJob(job.id)">
+    Delete Project
+  </button>
+
+  <button
+    class="proposals-btn"
+    type="button"
+    [routerLink]="['/bids']"
+    [queryParams]="{ jobId: job.id }">
+    View Proposals
+  </button>
+
+</div>
 
         </div>
 

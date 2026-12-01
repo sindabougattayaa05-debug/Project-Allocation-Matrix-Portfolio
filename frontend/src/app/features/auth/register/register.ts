@@ -78,13 +78,22 @@ export class Register {
 
       error: (err) => {
 
-        console.log('REGISTER ERROR:', err);
+  console.log('REGISTER ERROR:', err);
+  console.log('STATUS:', err.status);
+  console.log('SERVER MESSAGE:', err.error?.message);
 
-        this.errorMessage =
-          err.error?.message || 'Registration failed!';
-      }
+  if (err.status === 409) {
+    this.errorMessage = 'This username already exists. Please choose another one!';
+  }
+  else if (err.status === 400) {
+    this.errorMessage = err.error?.message || 'Invalid registration data!';
+  }
+  else {
+    this.errorMessage = 'Registration failed. Please try again!';
+  }
+
+}
 
     });
   }
 }
-

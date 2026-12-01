@@ -15,7 +15,7 @@ export class UserService {
   private http = inject(HttpClient);
 
   // Use the URL corresponding to your Express route
-  private url = 'http://localhost:3000/users';
+private url = 'http://localhost:3000/api/users';
 
   createUser(data: any): Observable<any> {
     return this.http.post(`${this.url}/create`, data);

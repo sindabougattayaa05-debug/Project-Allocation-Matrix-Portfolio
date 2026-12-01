@@ -1,97 +1,135 @@
 
-import { Component, OnInit , ChangeDetectorRef} from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+
 import { Profile } from '../../components/profile/profile';
 import { Skills } from '../../components/skills/skills';
 import { Portfolio } from '../../components/portfolio/portfolio';
 
-import { Router } from '@angular/router';
-import { RouterLink } from '@angular/router';
-import { UserService } from '../../../../services/user';
 @Component({
-  imports: [Profile, Skills, Portfolio, RouterLink],
   selector: 'app-profile-page',
-  styleUrl: './profile-page.css',
+  standalone: true,
+  imports: [
+    CommonModule,
+    Profile,
+    Skills,
+    Portfolio
+  ],
   templateUrl: './profile-page.html',
+  styleUrl: './profile-page.css'
 })
 export class ProfilePage implements OnInit {
 
-  profileData: any = {};
+  profileData: any = {
+    firstname: '',
+    lastname: '',
+    username: '',
+    bio: ''
+  };
+
   skillsData: string[] = [];
 
   constructor(
-    private userService: UserService,
-    private cdr: ChangeDetectorRef,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) {}
 
-  ngOnInit() {
-    const savedUser = localStorage.getItem('user');
-
-    console.log('Saved user:', savedUser);
-
-    if (savedUser) {
-      const user = JSON.parse(savedUser);
-
-      console.log('User ID:', user.id);
-
-      this.userService.getUserById(user.id).subscribe({
-        next: (response: any) => {
-          console.log('User from database:', response);
-
-          const userData = response.user || response;
-
-          this.profileData = userData;
-          this.skillsData = userData.skills || [];
-          this.cdr.detectChanges();
-
-           console.log('AFTER DATABASE LOAD:', this.profileData.firstname);
-           console.log('PROFILE DATA:', this.profileData);
-        },
-        error: (err) => {
-          console.log('Error loading profile:', err);
-        }
-      });
-    }
+  ngOnInit(): void {
+    this.loadProfileData();
   }
 
-  onProfileChanged(data: any) {
-    this.profileData = data;
+  // LOAD PROFILE DATA
+  loadProfileData(): void {
+    try {
+      const storedUser = localStorage.getItem('user');
 
-    const savedUser = localStorage.getItem('user');
+      if (storedUser) {
+        const parsedUser = JSON.parse(storedUser);
+        const user = parsedUser.user || parsedUser;
 
-    if (savedUser) {
-      const user = JSON.parse(savedUser);
+        this.profileData = {
+          firstname: user.firstname || '',
+          lastname: user.lastname || '',
+          username: user.username || '',
+          bio: user.bio || ''
+        };
 
-      this.userService.updateUser(user.id, data).subscribe({
-        next: (response: any) => {
-          alert('Profile updated successfully!');
-        },
-        error: (err) => {
-          console.log(err);
-          alert('Error updating profile!');
-        }
-      });
-    }
-  }
-  onSkillsChanged(data: string[]) {
-    this.skillsData = [...data];
-    
-    const savedUser = localStorage.getItem('user');
-    if (savedUser) {
-      const user = JSON.parse(savedUser);
-      this.userService.updateUser(user.id, { skills: data }).subscribe({
-        next: (response: any) => {
-          console.log('Skills saved successfully!');
-        },
-      error: (err) => {
-        console.log('Error saving skills:', err);
-        alert('Error saving skills!');
+        this.skillsData = user.skills || [];
       }
-     });
+
+      const savedProfile = localStorage.getItem('profileData');
+      const savedSkills = localStorage.getItem('skillsData');
+
+      if (savedProfile) {
+        this.profileData = {
+          ...this.profileData,
+          ...JSON.parse(savedProfile)
+        };
+      }
+
+      if (savedSkills) {
+        this.skillsData = JSON.parse(savedSkills);
+      }
+
+    } catch (error) {
+      console.error('Error loading profile:', error);
     }
+
+    this.cdr.detectChanges();
   }
-  
-  logout() {
+
+  // UPDATE PROFILE
+  onProfileChanged(data: any): void {
+    this.profileData = {
+      ...this.profileData,
+      ...data
+    };
+
+    localStorage.setItem(
+      'profileData',
+      JSON.stringify(this.profileData)
+    );
+
+    // Update locally stored user information
+    try {
+      const storedUser = localStorage.getItem('user');
+
+      if (storedUser) {
+        const parsedUser = JSON.parse(storedUser);
+
+        if (parsedUser.user) {
+          parsedUser.user = {
+            ...parsedUser.user,
+            ...this.profileData
+          };
+        } else {
+          Object.assign(parsedUser, this.profileData);
+        }
+
+        localStorage.setItem('user', JSON.stringify(parsedUser));
+      }
+    } catch (error) {
+      console.error('Error updating user data:', error);
+    }
+
+    this.cdr.detectChanges();
+  }
+
+  // UPDATE SKILLS
+  onSkillsChanged(skills: string[]): void {
+    this.skillsData = [...skills];
+
+    localStorage.setItem(
+      'skillsData',
+      JSON.stringify(this.skillsData)
+    );
+
+    this.cdr.detectChanges();
+  }
+
+  // LOGOUT
+  logout(): void {
     localStorage.removeItem('user');
     this.router.navigate(['/login']);
   }

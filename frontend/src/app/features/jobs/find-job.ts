@@ -1,15 +1,13 @@
-
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { JobService, Job } from './job';
-import { RouterLink } from '@angular/router';
-
 import { Router } from '@angular/router';
+import { Search } from '../search/search';
 
 @Component({
   selector: 'app-find-jobs',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, Search],
   templateUrl: './find-job.html',
   styleUrl: './find-job.css'
 })
@@ -17,61 +15,88 @@ export class FindJobs implements OnInit {
 
   private jobService = inject(JobService);
   private cdr = inject(ChangeDetectorRef);
-
   private router = inject(Router);
 
   jobs: Job[] = [];
   loading = false;
   message = '';
   errorMessage = '';
-
   currentUserRole = '';
 
   ngOnInit(): void {
-    // Récupérer l'utilisateur connecté
     const savedUser = localStorage.getItem('user');
 
     if (savedUser) {
-      const user = JSON.parse(savedUser);
-      this.currentUserRole = user.role;
+      try {
+        const parsedUser = JSON.parse(savedUser);
+        const user = parsedUser.user || parsedUser;
+        this.currentUserRole = user.role || '';
+      } catch (error) {
+        console.error('User parsing error:', error);
+        this.currentUserRole = '';
+      }
     }
 
-    // Charger les jobs
     this.loadJobs();
   }
 
-  // Vérifier si l'utilisateur peut appliquer
+  onJobsFound(foundJobs: Job[]): void {
+    this.jobs = foundJobs;
+    this.cdr.detectChanges();
+  }
+
   canApply(job: Job): boolean {
     return this.currentUserRole === 'freelancer'
-      && job.status === 'open';
+      && job.status?.toLowerCase() === 'open';
   }
 
   loadJobs(): void {
     this.loading = true;
+    this.errorMessage = '';
 
     this.jobService.getJobs().subscribe({
       next: (response) => {
-        this.jobs = response.data;
+        this.jobs = response.data || [];
         this.loading = false;
-        this.cdr.detectChanges();
-
         console.log('Jobs:', this.jobs);
+        this.cdr.detectChanges();
       },
       error: (error) => {
-        console.error(error);
+        console.error('Error loading jobs:', error);
         this.loading = false;
         this.errorMessage = 'Impossible de charger les jobs.';
         this.cdr.detectChanges();
       }
     });
   }
-  openJob(): void {
-  const savedUser = localStorage.getItem('user');
 
-  if (!savedUser) {
-    this.router.navigate(['/login']);
+  applyNow(job: Job): void {
+    const savedUser = localStorage.getItem('user');
+
+    if (!savedUser) {
+      this.router.navigate(['/login']);
+      return;
+    }
+
+    try {
+      const parsedUser = JSON.parse(savedUser);
+      const user = parsedUser.user || parsedUser;
+
+      if (user.role !== 'freelancer') {
+        this.errorMessage = 'Only freelancers can apply for jobs.';
+        this.cdr.detectChanges();
+        return;
+      }
+
+      this.router.navigate(['/bids'], {
+        queryParams: { jobId: job.id }
+      });
+
+    } catch (error) {
+      console.error('User parsing error:', error);
+      this.router.navigate(['/login']);
+    }
   }
-}
 
   formatSkills(skills: string[] | string): string {
     if (Array.isArray(skills)) {
@@ -81,7 +106,6 @@ export class FindJobs implements OnInit {
     if (typeof skills === 'string') {
       try {
         const parsed = JSON.parse(skills);
-
         if (Array.isArray(parsed)) {
           return parsed.join(', ');
         }

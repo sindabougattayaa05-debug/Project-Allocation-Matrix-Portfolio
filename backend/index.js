@@ -13,9 +13,14 @@ require("./src/modules/associations");
 
 // Middleware
 app.use(cors({
-    origin: "http://localhost:4200",
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"]
+  origin: (origin, callback) => {
+    if (!origin || /^http:\/\/localhost:\d+$/.test(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']
 }));
 
 app.use(express.json());
@@ -45,7 +50,9 @@ app.get("/test", (req, res) => {
 // Bids routes
 const bidRoutes = require("./src/modules/Bid/bidRoutes");
 app.use("/api/bids", bidRoutes);
-
+// Search routes
+const searchRoutes = require("./src/modules/search/routers/search.routes");
+app.use("/api/search", searchRoutes);
 // Home route
 app.get("/", (req, res) => {
     res.send("Student Micro-Job Marketplace API is working!");
@@ -70,3 +77,4 @@ async function startServer() {
 }
 
 startServer();
+

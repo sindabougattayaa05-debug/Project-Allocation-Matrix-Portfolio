@@ -66,6 +66,7 @@ const getMyJobs = async (req, res) => {
 };
 
 
+
 // GET ONE JOB
 const getJobById = async (req, res) => {
   try {

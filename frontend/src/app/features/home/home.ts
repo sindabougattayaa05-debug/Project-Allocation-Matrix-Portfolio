@@ -163,5 +163,4 @@ navigateToReview(event: Event, route: string): void {
       top: 0,
       behavior: 'smooth'
     });
-  }
-}
+  }}

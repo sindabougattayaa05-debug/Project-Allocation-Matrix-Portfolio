@@ -1,7 +1,7 @@
 <div class="container">
 
   <h1>Student Micro-Job Marketplace</h1>
-
+<p>Current role: {{ currentUserRole }}</p>
   <!-- Success message -->
   <div *ngIf="message" class="success-message">
     {{ message }}
@@ -89,9 +89,24 @@
       <p><strong>Deadline:</strong> {{ job.deadline | date:'medium' }}</p>
       <p><strong>Status:</strong> {{ job.status }}</p>
 
-      <button *ngIf="job.id" (click)="deleteJob(job.id!)">
-        Delete
-      </button>
+<div class="job-actions">
+
+  <button
+    *ngIf="job.id"
+    type="button"
+    (click)="deleteJob(job.id!)">
+    Delete Project
+  </button>
+
+  <button
+    *ngIf="job.id"
+    type="button"
+    [routerLink]="['/bids']"
+    [queryParams]="{ jobId: job.id }">
+    View Proposals
+  </button>
+
+</div>
 
     </div>
   </section>
