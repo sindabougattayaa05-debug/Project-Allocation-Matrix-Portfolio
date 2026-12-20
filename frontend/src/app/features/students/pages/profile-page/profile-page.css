@@ -1,0 +1,123 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #fff5fa;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.profile-page {
+  min-height: 100vh;
+  padding-bottom: 25px;
+  background: #fff5fa;
+}
+
+/* Hide old black header - global navbar is already in app.html */
+.profile-header {
+  display: none;
+}
+
+/* Profile content */
+.profile-content {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 35px 20px;
+}
+
+/* Dashboard heading */
+.dashboard-header {
+  width: 100%;
+  text-align: center;
+  margin: 35px auto 45px;
+}
+
+.dashboard-header span {
+  color: #b83280;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.dashboard-header h1 {
+  margin: 15px 0;
+  color: #54294e;
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.dashboard-header p {
+  margin: 0;
+  color: #806d82;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Profile components */
+app-profile,
+app-skills,
+app-portfolio {
+  display: block;
+  width: 100%;
+  margin: 0 auto 25px;
+}
+
+/* Footer */
+.profile-footer {
+  text-align: center;
+  padding: 25px 15px;
+  color: #b83280;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+/* Home link */
+.home-link {
+  display: block;
+  width: fit-content;
+  margin: 30px 0 0 25px;
+  padding: 12px 25px;
+  background: #ffe7f3;
+  color: #d63384;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  border: 1px solid #ffc2df;
+  border-radius: 25px;
+  box-shadow: 0 4px 12px rgba(255, 79, 163, 0.12);
+  transition: 0.3s;
+}
+
+.home-link:hover {
+  background: linear-gradient(135deg, #ff4fa3, #9b5cff);
+  color: white;
+  transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+  .profile-content {
+    padding: 25px 15px;
+  }
+
+  .dashboard-header {
+    margin: 25px auto 35px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 30px;
+  }
+
+  .dashboard-header p {
+    font-size: 13px;
+  }
+
+  .profile-footer {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+}

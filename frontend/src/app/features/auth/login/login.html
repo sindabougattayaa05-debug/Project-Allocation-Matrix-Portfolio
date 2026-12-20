@@ -1,0 +1,102 @@
+<div class="login-page">
+
+  <!-- Toast Notification -->
+  @if (showToast) {
+    <div class="toast-notification"
+         [class.success]="toastType === 'success'"
+         [class.error]="toastType === 'error'">
+
+      <div class="toast-icon">
+        @if (toastType === 'success') {
+          ✓
+        } @else {
+          !
+        }
+      </div>
+
+      <div class="toast-content">
+        <strong>
+          {{ toastType === 'success' ? 'Success!' : 'Oops!' }}
+        </strong>
+        <p>{{ toastMessage }}</p>
+      </div>
+
+      <button type="button" class="toast-close"
+              (click)="closeToast()">×</button>
+    </div>
+  }
+
+  <!-- Partie gauche : présentation JOBIFY -->
+  <div class="login-brand">
+    <div class="brand-content">
+      <img src="/jobify-logo.png" alt="Jobify Logo">
+
+      <h1>La plateforme des étudiants, par les étudiants.</h1>
+
+      <p>
+        Découvrez JOBIFY, une marketplace dédiée aux étudiants
+        pour publier des micro-jobs, proposer leurs services
+        et développer leurs compétences.
+      </p>
+
+      <div class="brand-features">
+        <div>✦ Publiez et trouvez des micro-jobs</div>
+        <div>✦ Proposez vos services et vos talents</div>
+        <div>✦ Collaborez avec d'autres étudiants</div>
+        <div>✦ Développez votre expérience professionnelle</div>
+      </div>
+
+      <div class="brand-footer">
+        YOUR SKILLS. YOUR OPPORTUNITIES. YOUR FUTURE.
+      </div>
+    </div>
+  </div>
+
+  <!-- Partie droite : Login -->
+  <div class="login-section">
+    <div class="login-container">
+
+      <span class="welcome">WELCOME BACK</span>
+
+      <div class="role-selection">
+        <button type="button"
+                [class.active]="selectedRole === 'client'"
+                (click)="selectedRole = 'client'">
+          Client
+        </button>
+
+        <button type="button"
+                [class.active]="selectedRole === 'freelancer'"
+                (click)="selectedRole = 'freelancer'">
+          Freelancer
+        </button>
+      </div>
+
+      <h2>Connexion</h2>
+      <p class="subtitle">Connectez-vous à votre espace JOBIFY.</p>
+
+      <form (submit)="login($event, username.value, password.value)">
+        <label>Username</label>
+        <input type="text" #username
+               placeholder="Enter your username" required>
+
+        <label>Password</label>
+        <input type="password" #password
+               placeholder="Enter your password" required>
+
+        <button type="submit">Se connecter →</button>
+      </form>
+
+      <p class="register-text">
+        Vous n'avez pas encore de compte ?
+        <a routerLink="/register">S'inscrire</a>
+      </p>
+
+      <a [routerLink]="['/']" class="home-link">
+        ← Back to Home
+      </a>
+
+    </div>
+  </div>
+
+</div>
