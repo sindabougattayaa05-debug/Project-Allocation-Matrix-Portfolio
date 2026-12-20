@@ -1,34 +1,39 @@
+
 <div class="container">
 
   <h1>Student Micro-Job Marketplace</h1>
-<p>Current role: {{ currentUserRole }}</p>
-  <!-- Success message -->
+
+  <p>Current role: {{ currentUserRole }}</p>
+
   <div *ngIf="message" class="success-message">
     {{ message }}
   </div>
 
-  <!-- Error message -->
   <div *ngIf="errorMessage" class="error-message">
     {{ errorMessage }}
   </div>
 
   <!-- Job creation form -->
   <section class="job-form">
+
     <h2>Post a New Job</h2>
 
     <form [formGroup]="jobForm" (ngSubmit)="addJob()">
 
       <label>Title</label>
-      <input type="text" formControlName="title"
-             placeholder="Enter job title">
+      <input
+        type="text"
+        formControlName="title"
+        placeholder="Enter job title">
 
       <div *ngIf="jobForm.get('title')?.touched && jobForm.get('title')?.invalid">
         <small>Title is required (minimum 3 characters).</small>
       </div>
 
       <label>Description</label>
-      <textarea formControlName="description"
-                placeholder="Describe the job"></textarea>
+      <textarea
+        formControlName="description"
+        placeholder="Describe the job"></textarea>
 
       <div *ngIf="jobForm.get('description')?.touched && jobForm.get('description')?.invalid">
         <small>Description is required (minimum 10 characters).</small>
@@ -44,12 +49,17 @@
       </select>
 
       <label>Skills (separate with commas)</label>
-      <input type="text" formControlName="skills"
-             placeholder="HTML, CSS, JavaScript">
+      <input
+        type="text"
+        formControlName="skills"
+        placeholder="HTML, CSS, JavaScript">
 
       <label>Budget (DT)</label>
-      <input type="number" formControlName="budget"
-             placeholder="Enter budget" min="0.01">
+      <input
+        type="number"
+        formControlName="budget"
+        placeholder="Enter budget"
+        min="0.01">
 
       <div *ngIf="jobForm.get('budget')?.touched && jobForm.get('budget')?.invalid">
         <small>Budget must be greater than 0.</small>
@@ -67,48 +77,94 @@
       </button>
 
     </form>
+
   </section>
 
   <!-- Jobs feed -->
   <section class="jobs-list">
+
     <h2>Available Jobs</h2>
+
+    <!-- Favorites filter -->
+    <div class="favorites-filter">
+
+      <button
+        type="button"
+        (click)="showFavoritesOnly = false"
+        [class.active]="!showFavoritesOnly">
+        All Jobs
+      </button>
+
+      <button
+        type="button"
+        (click)="showFavoritesOnly = true"
+        [class.active]="showFavoritesOnly">
+        ❤️ My Favorites ({{ favoriteIds.length }})
+      </button>
+
+    </div>
 
     <p *ngIf="loading">Loading jobs...</p>
 
-    <div *ngIf="!loading && jobs.length === 0">
-      No jobs available.
+    <div *ngIf="!loading && filteredJobs.length === 0">
+
+      <p *ngIf="!showFavoritesOnly">
+        No jobs available.
+      </p>
+
+      <p *ngIf="showFavoritesOnly">
+        You haven't added any favorites yet.
+      </p>
+
     </div>
 
-    <div class="job-card" *ngFor="let job of jobs">
+    <div class="job-card" *ngFor="let job of filteredJobs">
 
       <h3>{{ job.title }}</h3>
 
+      <!-- Favorite button -->
+      <button
+        *ngIf="job.id"
+        type="button"
+        class="favorite-button"
+        (click)="toggleFavorite(job.id)">
+        {{ isFavorite(job.id) ? '❤️ Remove Favorite' : '🤍 Add to Favorites' }}
+      </button>
+
       <p><strong>Description:</strong> {{ job.description }}</p>
+
       <p><strong>Category:</strong> {{ job.category }}</p>
-<p><strong>Skills:</strong> {{ formatSkills(job.skills) }}</p>      <p><strong>Budget:</strong> {{ job.budget }} DT</p>
+
+      <p><strong>Skills:</strong> {{ formatSkills(job.skills) }}</p>
+
+      <p><strong>Budget:</strong> {{ job.budget }} DT</p>
+
       <p><strong>Deadline:</strong> {{ job.deadline | date:'medium' }}</p>
+
       <p><strong>Status:</strong> {{ job.status }}</p>
 
-<div class="job-actions">
+      <div class="job-actions">
 
-  <button
-    *ngIf="job.id"
-    type="button"
-    (click)="deleteJob(job.id!)">
-    Delete Project
-  </button>
+        <button
+          *ngIf="job.id"
+          type="button"
+          (click)="deleteJob(job.id!)">
+          Delete Project
+        </button>
 
-  <button
-    *ngIf="job.id"
-    type="button"
-    [routerLink]="['/bids']"
-    [queryParams]="{ jobId: job.id }">
-    View Proposals
-  </button>
+        <button
+          *ngIf="job.id"
+          type="button"
+          [routerLink]="['/bids']"
+          [queryParams]="{ jobId: job.id }">
+          View Proposals
+        </button>
 
-</div>
+      </div>
 
     </div>
+
   </section>
 
 </div>
+

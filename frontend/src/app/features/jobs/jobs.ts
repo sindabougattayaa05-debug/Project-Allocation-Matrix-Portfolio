@@ -1,75 +1,151 @@
 
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
-import { JobService, Job } from './job';
+import {
+  ReactiveFormsModule,
+  FormBuilder,
+  Validators,
+  FormGroup
+} from '@angular/forms';
+import { RouterModule } from '@angular/router';
+
+import { Job, JobService } from './job';
 
 @Component({
   selector: 'app-jobs',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    RouterModule
+  ],
   templateUrl: './jobs.html',
   styleUrl: './jobs.css'
 })
 export class Jobs implements OnInit {
-  private jobService = inject(JobService);
-  private fb = inject(FormBuilder);
 
   jobs: Job[] = [];
+
   loading = false;
   message = '';
   errorMessage = '';
 
   currentUserRole = '';
 
-  jobForm = this.fb.group({
-    title: ['', [Validators.required, Validators.minLength(3)]],
-    description: ['', [Validators.required, Validators.minLength(10)]],
-    category: ['Other', Validators.required],
-    skills: ['', Validators.required],
-    budget: [null as number | null, [Validators.required, Validators.min(0.01)]],
-    deadline: ['', Validators.required]
-  });
+  // Favorites
+  favoriteIds: number[] = this.loadFavorites();
+  showFavoritesOnly = false;
+
+  jobForm: FormGroup;
+
+  constructor(
+    private fb: FormBuilder,
+    private jobService: JobService
+  ) {
+    this.jobForm = this.fb.group({
+      title: ['', [Validators.required, Validators.minLength(3)]],
+      description: ['', [Validators.required, Validators.minLength(10)]],
+      category: ['Other', Validators.required],
+      skills: ['', Validators.required],
+      budget: [
+        null as number | null,
+        [Validators.required, Validators.min(0.01)]
+      ],
+      deadline: ['', Validators.required]
+    });
+  }
 
   ngOnInit(): void {
-  this.loadUserRole();
+    this.loadUserRole();
+    this.loadJobs();
+  }
 
-  console.log('JOBS COMPONENT ROLE:', this.currentUserRole);
-  console.log('IS CLIENT:', this.isClient());
-
-  this.loadJobs();
-}
-
+  // User role
   loadUserRole(): void {
-  const savedUser = localStorage.getItem('user');
+    const savedUser = localStorage.getItem('user');
 
-  console.log('LOCAL STORAGE USER:', savedUser);
+    if (!savedUser) {
+      this.currentUserRole = '';
+      return;
+    }
 
-  if (!savedUser) {
-    this.currentUserRole = '';
-    console.log('No user found');
-    return;
+    try {
+      const parsedUser = JSON.parse(savedUser);
+      const user =
+        parsedUser.user ||
+        parsedUser.data?.user ||
+        parsedUser.data ||
+        parsedUser;
+
+      this.currentUserRole = String(user.role || '').toLowerCase();
+
+    } catch (error) {
+      console.error('User parsing error:', error);
+      this.currentUserRole = '';
+    }
   }
-
-  try {
-    const parsedUser = JSON.parse(savedUser);
-    const user = parsedUser.user || parsedUser.data?.user || parsedUser.data || parsedUser;
-
-    this.currentUserRole = String(user.role || '').toLowerCase();
-
-    console.log('CURRENT USER ROLE:', this.currentUserRole);
-
-  } catch (error) {
-    console.error('User parsing error:', error);
-    this.currentUserRole = '';
-  }
-}
 
   isClient(): boolean {
     return this.currentUserRole === 'client';
   }
 
+  // Favorites
+  loadFavorites(): number[] {
+    try {
+      const saved = localStorage.getItem('favoriteJobs');
+      const parsed = saved ? JSON.parse(saved) : [];
+
+      if (!Array.isArray(parsed)) return [];
+
+      return parsed.filter(
+        (id): id is number =>
+          typeof id === 'number' && Number.isInteger(id)
+      );
+    } catch {
+      return [];
+    }
+  }
+
+  saveFavorites(): void {
+    try {
+      localStorage.setItem(
+        'favoriteJobs',
+        JSON.stringify(this.favoriteIds)
+      );
+    } catch (error) {
+      console.error('Error saving favorites:', error);
+    }
+  }
+
+  isFavorite(id: number | undefined): boolean {
+    return id !== undefined && this.favoriteIds.includes(id);
+  }
+
+  toggleFavorite(id: number | undefined): void {
+    if (id === undefined) return;
+
+    if (this.isFavorite(id)) {
+      this.favoriteIds = this.favoriteIds.filter(
+        favoriteId => favoriteId !== id
+      );
+    } else {
+      this.favoriteIds = [...this.favoriteIds, id];
+    }
+
+    this.saveFavorites();
+  }
+
+  get filteredJobs(): Job[] {
+    if (!this.showFavoritesOnly) {
+      return this.jobs;
+    }
+
+    return this.jobs.filter(
+      job => job.id !== undefined && this.favoriteIds.includes(job.id)
+    );
+  }
+
+  // Load jobs
   loadJobs(): void {
     this.loading = true;
 
@@ -85,6 +161,7 @@ export class Jobs implements OnInit {
     });
   }
 
+  // Create job
   addJob(): void {
     if (this.jobForm.invalid) {
       this.jobForm.markAllAsTouched();
@@ -94,15 +171,15 @@ export class Jobs implements OnInit {
     const formValue = this.jobForm.getRawValue();
 
     const newJob: Job = {
-      title: formValue.title!,
-      description: formValue.description!,
-      category: formValue.category!,
-      skills: formValue.skills!
+      title: formValue.title,
+      description: formValue.description,
+      category: formValue.category,
+      skills: formValue.skills
         .split(',')
-        .map(s => s.trim())
-        .filter(s => s.length > 0),
-      budget: formValue.budget!,
-      deadline: formValue.deadline!
+        .map((s: string) => s.trim())
+        .filter((s: string) => s.length > 0),
+      budget: formValue.budget,
+      deadline: formValue.deadline
     };
 
     this.jobService.createJob(newJob).subscribe({
@@ -132,6 +209,7 @@ export class Jobs implements OnInit {
     });
   }
 
+  // Delete job
   deleteJob(id: number): void {
     if (!this.isClient()) return;
 
@@ -141,6 +219,12 @@ export class Jobs implements OnInit {
       next: () => {
         this.message = 'Job deleted successfully!';
         this.errorMessage = '';
+
+        this.favoriteIds = this.favoriteIds.filter(
+          favoriteId => favoriteId !== id
+        );
+
+        this.saveFavorites();
         this.loadJobs();
       },
       error: () => {
@@ -149,6 +233,7 @@ export class Jobs implements OnInit {
     });
   }
 
+  // Format skills
   formatSkills(skills: string[] | string): string {
     if (Array.isArray(skills)) {
       return skills.join(', ');
@@ -171,3 +256,4 @@ export class Jobs implements OnInit {
     return '';
   }
 }
+

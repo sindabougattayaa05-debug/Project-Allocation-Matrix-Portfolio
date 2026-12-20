@@ -12,11 +12,8 @@ const Bid = bd.define(
         },
 
         jobId: {
-            type: DataTypes.STRING(36),
-            allowNull: false,
-            validate: {
-                notEmpty: true
-            }
+            type: DataTypes.INTEGER,
+            allowNull: false
         },
 
         studentId: {
