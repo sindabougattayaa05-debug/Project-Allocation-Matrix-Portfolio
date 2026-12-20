@@ -1,0 +1,315 @@
+<div class="jobs-page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h1>All Jobs</h1>
+      <p>Manage all jobs posted on JOBIFY</p>
+    </div>
+
+    <div class="header-actions">
+      <div class="jobs-count">
+        Total Jobs: {{ jobs.length }}
+      </div>
+
+      <button class="add-job-btn" (click)="addJob()">
+        + Add Job
+      </button>
+    </div>
+  </div>
+  @if (showAddForm) {
+  <div class="modal-overlay">
+    <div class="modal">
+
+      <h2>Add Job</h2>
+      <p>Create a new job posting</p>
+
+      <form (ngSubmit)="saveNewJob()">
+
+        <div class="form-group">
+          <label>Job Title</label>
+          <input
+            type="text"
+            name="title"
+            [(ngModel)]="newJob.title"
+            placeholder="Enter job title"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea
+            name="description"
+            [(ngModel)]="newJob.description"
+            placeholder="Describe the job..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Category</label>
+          <select
+            name="category"
+            [(ngModel)]="newJob.category"
+            required
+          >
+            <option value="" disabled>Select category</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Development">Development</option>
+            <option value="Design">Design</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Writing">Writing</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Skills (separated by commas)</label>
+          <input
+            type="text"
+            name="skills"
+            [(ngModel)]="newJob.skills"
+            placeholder="HTML, CSS, JavaScript"
+          >
+        </div>
+
+        <div class="form-group">
+          <label>Budget (TND)</label>
+          <input
+            type="number"
+            name="budget"
+            [(ngModel)]="newJob.budget"
+            min="0"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label>Deadline</label>
+          <input
+            type="date"
+            name="deadline"
+            [(ngModel)]="newJob.deadline"
+            required
+          >
+        </div>
+
+        <div class="modal-actions">
+
+          <button
+            type="button"
+            class="cancel-btn"
+            (click)="cancelAdd()"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="save-btn"
+          >
+            Create Job
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+}
+
+  <!-- Jobs Table -->
+  <div class="jobs-card">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Job</th>
+          <th>Category</th>
+          <th>Budget</th>
+          <th>Deadline</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        @for (job of jobs; track job.id) {
+          <tr>
+
+            <td class="job-info">
+              <strong>{{ job.title }}</strong>
+              <small>{{ job.description }}</small>
+            </td>
+
+            <td>
+              {{ job.category }}
+            </td>
+
+            <td>
+              {{ job.budget }} TND
+            </td>
+
+            <td>
+              {{ job.deadline | date:'dd/MM/yyyy' }}
+            </td>
+
+            <td>
+              <span
+                class="status-badge"
+                [class.open]="job.status === 'open'"
+                [class.in-progress]="job.status === 'in_progress'"
+                [class.completed]="job.status === 'completed'"
+                [class.expired]="job.status === 'expired'"
+              >
+                {{ job.status }}
+              </span>
+            </td>
+
+            <td class="actions">
+              <button
+                class="edit-btn"
+                (click)="editJob(job)"
+              >
+                Edit
+              </button>
+
+              <button
+                class="delete-btn"
+                (click)="deleteJob(job)"
+              >
+                Delete
+              </button>
+            </td>
+
+          </tr>
+        }
+
+        @if (jobs.length === 0) {
+          <tr>
+            <td colspan="6" class="empty-message">
+              No jobs found.
+            </td>
+          </tr>
+        }
+
+      </tbody>
+    </table>
+
+  </div>
+
+  <!-- Edit Job Modal -->
+  @if (showEditForm) {
+
+    <div class="modal-overlay">
+
+      <div class="modal">
+
+        <h2>Edit Job</h2>
+        <p>Update job information</p>
+
+        <form (ngSubmit)="saveEdit()">
+
+          <div class="form-group">
+            <label>Title</label>
+            <input
+              type="text"
+              name="title"
+              [(ngModel)]="editData.title"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label>Description</label>
+            <textarea
+              name="description"
+              [(ngModel)]="editData.description"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Category</label>
+            <input
+              type="text"
+              name="category"
+              [(ngModel)]="editData.category"
+            >
+          </div>
+
+          <div class="form-group">
+            <label>Skills (separated by commas)</label>
+            <input
+              type="text"
+              name="skills"
+              [(ngModel)]="editData.skills"
+              placeholder="HTML, CSS, JavaScript"
+            >
+          </div>
+
+          <div class="form-group">
+            <label>Budget (TND)</label>
+            <input
+              type="number"
+              name="budget"
+              [(ngModel)]="editData.budget"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label>Deadline</label>
+            <input
+              type="date"
+              name="deadline"
+              [(ngModel)]="editData.deadline"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label>Status</label>
+
+            <select
+              name="status"
+              [(ngModel)]="editData.status"
+            >
+              <option value="open">Open</option>
+              <option value="in_progress">In Progress</option>
+              <option value="completed">Completed</option>
+              <option value="expired">Expired</option>
+            </select>
+          </div>
+
+          <div class="modal-actions">
+
+            <button
+              type="button"
+              class="cancel-btn"
+              (click)="cancelEdit()"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              class="save-btn"
+            >
+              Save Changes
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

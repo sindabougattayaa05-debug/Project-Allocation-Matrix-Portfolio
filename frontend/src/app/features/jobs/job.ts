@@ -8,10 +8,11 @@ export interface Job {
   title: string;
   description: string;
   category: string;
-  skills: string[];
+  skills: string[] | string;
   budget: number;
   deadline: string;
   status?: string;
+  postedBy?: string;
 }
 
 export interface JobsResponse {
@@ -27,13 +28,18 @@ export class JobService {
 
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:5000/api/jobs';
+  private apiUrl = 'http://localhost:3000/api/jobs';
 
   // Get all jobs
   getJobs(): Observable<JobsResponse> {
     return this.http.get<JobsResponse>(this.apiUrl);
   }
-
+    // Get jobs posted by one client
+  getMyJobs(userId: string): Observable<JobsResponse> {
+    return this.http.get<JobsResponse>(
+      `${this.apiUrl}/my/${userId}`
+    );
+  }
   // Create job
   createJob(job: Job): Observable<any> {
     return this.http.post(this.apiUrl, job);
@@ -53,4 +59,5 @@ export class JobService {
   deleteJob(id: number): Observable<any> {
     return this.http.delete(`${this.apiUrl}/${id}`);
   }
+ 
 }

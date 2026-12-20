@@ -1,0 +1,82 @@
+<div class="dashboard-container">
+  <div class="dashboard-content">
+
+    <!-- WELCOME -->
+    <section class="welcome-section">
+      <div>
+        <h1>Welcome to JOBIFY 👋</h1>
+        <p>Find opportunities and manage your freelance work.</p>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-container">
+
+      <div class="dashboard-card" >
+        <div class="card-icon">👤</div>
+        <h2>My Profile</h2>
+        <p>Manage your personal information, skills and portfolio.</p>
+        <span class="card-link" (click)="goToProfile()">Manage Profile →</span>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">📨</div>
+        <div>
+          <h3>My Proposals</h3>
+          <p>{{ myBids.length }}</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">🤝</div>
+        <div>
+          <h3>Accepted Jobs</h3>
+          <p>{{ getBidsByStatus('ACCEPTED').length }}</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div>
+          <h3>Completed Jobs</h3>
+          <p>{{ getBidsByStatus('COMPLETED').length }}</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- MY PROPOSALS -->
+    <section class="proposals-section">
+      <div class="section-header">
+        <div>
+          <h2>My Proposals</h2>
+          <p>Track the status of your submitted proposals.</p>
+        </div>
+      </div>
+
+      @for (bid of myBids; track bid.id) {
+        <div class="proposal-card">
+          <div>
+            <h3>Job #{{ bid.jobId }}</h3>
+            <p>{{ bid.message }}</p>
+            <span class="proposal-price">
+              Your price: {{ bid.price }} DT
+            </span>
+          </div>
+
+          <span class="status" [ngClass]="bid.status.toLowerCase()">
+            {{ bid.status }}
+          </span>
+        </div>
+      } @empty {
+        <div class="empty-state">
+          <div>📨</div>
+          <h3>No proposals yet</h3>
+          <p>Your submitted proposals will appear here.</p>
+        </div>
+      }
+
+    </section>
+
+  </div>
+</div>

@@ -23,6 +23,11 @@ const User = bd.define("User", {//model user
         type: DataTypes.STRING,
         allowNull: false
     },
+    role: {
+    type: DataTypes.ENUM('client', 'freelancer'),
+    allowNull: false,
+    defaultValue: 'freelancer'
+    },
     bio: {
         type: DataTypes.TEXT,
         allowNull: true

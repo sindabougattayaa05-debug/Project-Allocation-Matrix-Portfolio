@@ -1,0 +1,145 @@
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.search-container {
+  max-width: 100%;
+  margin: 0 auto 30px;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  color: #5c2945;
+}
+
+.search-container h1 {
+  color: #b83280;
+  font-size: 25px;
+  font-weight: 700;
+  text-align: left;
+  margin: 0 0 8px;
+}
+
+.search-container > p {
+  color: #94677f;
+  margin: 0 0 20px;
+  font-size: 14px;
+}
+
+.search-form {
+  background: #ffffff;
+  padding: 28px;
+  border: 1px solid #ffe1ef;
+  border-radius: 18px;
+  box-shadow: 0 6px 22px rgba(184, 50, 128, 0.09);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  color: #713653;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid #f3c6dc;
+  border-radius: 10px;
+  background: #fffafd;
+  color: #5c2945;
+  font-size: 14px;
+  outline: none;
+  transition: 0.25s ease;
+}
+
+.form-group input::placeholder {
+  color: #bd91a8;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #ec70ac;
+  box-shadow: 0 0 0 3px rgba(236, 112, 172, 0.13);
+  background: #ffffff;
+}
+
+.budget-group {
+  display: flex;
+  gap: 20px;
+}
+
+.search-form button {
+  width: 100%;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, #ec70ac, #b83280);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.search-form button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #d94b91, #92235f);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(184, 50, 128, 0.2);
+}
+
+.search-form button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.search-result {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: #fff0f7;
+  border: 1px solid #ffe1ef;
+  color: #713653;
+}
+
+.search-result h3 {
+  color: #b83280;
+  margin: 0 0 8px;
+}
+
+.search-result p {
+  margin: 5px 0;
+}
+
+.search-form .error-message {
+  color: #d94370;
+  background: #fff0f4;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .search-form {
+    padding: 20px 16px;
+  }
+
+  .budget-group {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .search-container h1 {
+    font-size: 22px;
+  }
+}

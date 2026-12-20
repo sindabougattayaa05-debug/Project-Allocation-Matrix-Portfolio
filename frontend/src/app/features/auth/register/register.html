@@ -1,7 +1,7 @@
 
 <div class="register-page">
 
-  <!-- PARTIE GAUCHE : PRESENTATION JOBIFY -->
+  <!-- LEFT SIDE: JOBIFY PRESENTATION -->
   <div class="register-brand">
     <div class="brand-content">
 
@@ -29,7 +29,7 @@
     </div>
   </div>
 
-  <!-- PARTIE DROITE : REGISTER -->
+  <!-- RIGHT SIDE: REGISTER FORM -->
   <div class="register-section">
 
     <div class="register-container">
@@ -40,20 +40,16 @@
 
       <p class="subtitle">
         Créez votre compte et rejoignez notre communauté étudiante.
+        Fill in your information to get started.
       </p>
 
-      <form (submit)="register(
-        $event,
-        firstname.value,
-        lastname.value,
-        username.value,
-        password.value
-      )">
+      <form (ngSubmit)="register()">
 
         <label>First Name</label>
         <input
           type="text"
-          #firstname
+          name="firstname"
+          [(ngModel)]="firstname"
           placeholder="Enter your first name"
           required
         >
@@ -61,7 +57,8 @@
         <label>Last Name</label>
         <input
           type="text"
-          #lastname
+          name="lastname"
+          [(ngModel)]="lastname"
           placeholder="Enter your last name"
           required
         >
@@ -69,7 +66,8 @@
         <label>Username</label>
         <input
           type="text"
-          #username
+          name="username"
+          [(ngModel)]="username"
           placeholder="Choose a username"
           required
         >
@@ -77,13 +75,42 @@
         <label>Password</label>
         <input
           type="password"
-          #password
-          placeholder="Choose a password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Create a password"
           required
           minlength="6"
         >
 
-        <button type="submit">Create Account →</button>
+        <!-- ROLE SELECTION -->
+        <label>Choose your account type</label>
+
+        <div class="role-selection">
+
+          <button
+            type="button"
+            [class.active]="selectedRole === 'client'"
+            (click)="selectedRole = 'client'">
+            Client
+          </button>
+
+          <button
+            type="button"
+            [class.active]="selectedRole === 'freelancer'"
+            (click)="selectedRole = 'freelancer'">
+            Freelancer
+          </button>
+
+        </div>
+
+        <!-- ERROR MESSAGE -->
+        <p class="error" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </p>
+
+        <button type="submit">
+          Create Account →
+        </button>
 
       </form>
 
@@ -91,6 +118,8 @@
         Already have an account?
         <a routerLink="/login">Login</a>
       </p>
+
+      <a routerLink="/" class="home-link">← Back to Home</a>
 
     </div>
 

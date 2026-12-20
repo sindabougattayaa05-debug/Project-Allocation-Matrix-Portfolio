@@ -1,0 +1,256 @@
+<div class="users-page">
+
+  <div class="page-header">
+    <div>
+      <h1>All Users</h1>
+      <p>Manage all registered users on JOBIFY</p>
+    </div>
+
+    <div class="header-actions">
+      <div class="users-count">
+        Total Users: {{ users.length }}
+      </div>
+
+      <button class="add-user-btn" (click)="addUser()">
+        + Add User
+      </button>
+    </div>
+  </div>
+  @if (showAddForm) {
+  <div class="modal-overlay">
+    <div class="modal">
+
+      <h2>Add User</h2>
+      <p>Create a new user account</p>
+
+      <form (ngSubmit)="saveNewUser()">
+
+        <div class="form-group">
+          <label>First Name</label>
+          <input
+            type="text"
+            name="firstname"
+            [(ngModel)]="newUser.firstname"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label>Last Name</label>
+          <input
+            type="text"
+            name="lastname"
+            [(ngModel)]="newUser.lastname"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label>Username</label>
+          <input
+            type="text"
+            name="username"
+            [(ngModel)]="newUser.username"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input
+            type="password"
+            name="password"
+            [(ngModel)]="newUser.password"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label>Role</label>
+
+          <select
+            name="role"
+            [(ngModel)]="newUser.role"
+            required
+          >
+            
+            <option value="freelancer">freelancer</option>
+            <option value="client">Client</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Bio</label>
+          <textarea
+            name="bio"
+            [(ngModel)]="newUser.bio"
+          ></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button
+            type="button"
+            class="cancel-btn"
+            (click)="cancelAdd()"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="save-btn"
+          >
+            Create User
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+}
+  <div class="users-card">
+
+    <table>
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Username</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        @for (user of users; track user.id) {
+          <tr>
+
+            <td class="user-info">
+              <div class="user-avatar">
+                {{ user.firstname?.charAt(0) }}
+              </div>
+
+              <strong>
+                {{ user.firstname }} {{ user.lastname }}
+              </strong>
+            </td>
+
+            <td>{{ user.username }}</td>
+
+            <td>
+              <span class="role-badge"
+                    [class.client]="user.role === 'client'">
+                {{ user.role }}
+              </span>
+            </td>
+
+            <td>
+              <span class="status-badge">Active</span>
+            </td>
+
+            <td class="actions">
+
+              <button
+                class="edit-btn"
+                (click)="editUser(user)">
+                Edit
+              </button>
+
+              <button
+                class="delete-btn"
+                (click)="deleteUser(user)">
+                Delete
+              </button>
+
+            </td>
+
+          </tr>
+        }
+
+        @if (users.length === 0) {
+          <tr>
+            <td colspan="5" class="empty-message">
+              No users found.
+            </td>
+          </tr>
+        }
+
+      </tbody>
+    </table>
+
+  </div>
+
+  <!-- EDIT USER MODAL -->
+  @if (showEditForm) {
+    <div class="modal-overlay">
+
+      <div class="modal">
+
+        <h2>Edit User</h2>
+        <p>Update user information</p>
+
+        <form (ngSubmit)="saveEdit()">
+
+          <div class="form-group">
+            <label>First Name</label>
+            <input
+              type="text"
+              name="firstname"
+              [(ngModel)]="editData.firstname"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label>Last Name</label>
+            <input
+              type="text"
+              name="lastname"
+              [(ngModel)]="editData.lastname"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label>Username</label>
+            <input
+              type="text"
+              name="username"
+              [(ngModel)]="editData.username"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label>New Password (optional)</label>
+            <input
+              type="password"
+              name="password"
+              [(ngModel)]="editData.password"
+              placeholder="Leave empty to keep current password">
+          </div>
+
+          <div class="modal-actions">
+
+            <button
+              type="button"
+              class="cancel-btn"
+              (click)="cancelEdit()">
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              class="save-btn">
+              Save Changes
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+  }
+
+</div>

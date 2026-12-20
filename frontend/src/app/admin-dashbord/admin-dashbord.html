@@ -1,0 +1,192 @@
+<div class="dashboard">
+
+  <!-- HEADER -->
+  <div class="dashboard-header">
+    <div>
+      <span class="welcome-label">ADMINISTRATION</span>
+      <h1>Dashboard Overview</h1>
+      <p>Welcome back! Here's what's happening on JOBIFY today.</p>
+    </div>
+
+    <div class="date-badge">
+      📅 {{ today }}
+    </div>
+  </div>
+
+  <!-- STATISTICS CARDS -->
+  <div class="stats-grid">
+
+    <div class="stat-card users-card">
+      <div class="stat-top">
+        <div class="stat-icon">👥</div>
+        <span class="stat-label">Total Users</span>
+      </div>
+
+      <h2>{{ totalusers()}}</h2>
+      <p>Registered users</p>
+    </div>
+
+    <div class="stat-card jobs-card">
+      <div class="stat-top">
+        <div class="stat-icon">💼</div>
+        <span class="stat-label">Total Jobs</span>
+      </div>
+
+      <h2>{{ totaljobs() }}</h2>
+      <p>Published opportunities</p>
+    </div>
+
+    <div class="stat-card bids-card">
+      <div class="stat-top">
+        <div class="stat-icon">📩</div>
+        <span class="stat-label">Total Bids</span>
+      </div>
+
+      <h2>{{ totalbids() }}</h2>
+      <p>Submitted proposals</p>
+    </div>
+
+    <div class="stat-card active-card">
+      <div class="stat-top">
+        <div class="stat-icon">⚡</div>
+        <span class="stat-label">Active Jobs</span>
+      </div>
+
+      <h2>{{ activejobs()}}</h2>
+      <p>Currently available jobs</p>
+    </div>
+
+  </div>
+
+  <!-- CONTENT GRID -->
+  <div class="dashboard-content">
+
+    <!-- RECENT USERS -->
+    <div class="dashboard-panel">
+      <div class="panel-header">
+        <div>
+          <h3>Recent Users</h3>
+          <p>Latest members registered on JOBIFY</p>
+        </div>
+
+        <a href="#">View all →</a>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Role</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (user of recentUsers; track user.id) {
+              <tr>
+                <td>
+                  <div class="user-cell">
+                    <div class="user-avatar">
+                      {{ user.firstname.charAt(0) }}
+                    </div>
+
+                    <div>
+                      <strong>{{ user.firstname }} {{ user.lastname }}</strong>
+                      <small>{{ user.username }}</small>
+                    </div>
+                  </div>
+                </td>
+
+                <td>
+                  <span class="role-badge" [class.client]="user.role === 'client'"
+                        [class.freelancer]="user.role === 'freelancer'">
+                    {{ user.role }}
+                  </span>
+                </td>
+
+                <td>
+                  <span class="status-badge">Active</span>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="3" class="empty-state">
+                  No users available
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- RECENT JOBS -->
+    <div class="dashboard-panel">
+      <div class="panel-header">
+        <div>
+          <h3>Recent Jobs</h3>
+          <p>Latest job opportunities</p>
+        </div>
+
+        <a href="#">View all →</a>
+      </div>
+
+      <div class="jobs-list">
+
+        @for (job of recentJobs; track job.id) {
+          <div class="job-item">
+
+            <div class="job-icon">💼</div>
+
+            <div class="job-info">
+              <strong>{{ job.title }}</strong>
+              <span>{{ job.category }}</span>
+            </div>
+
+            <div class="job-budget">
+              {{ job.budget }} DT
+            </div>
+
+          </div>
+        } @empty {
+          <div class="empty-state">
+            No jobs available
+          </div>
+        }
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- QUICK SUMMARY -->
+  <div class="quick-summary">
+
+    <div class="summary-item">
+      <div class="summary-icon purple">📈</div>
+      <div>
+        <h4>Platform Growth</h4>
+        <p>Monitor the growth of JOBIFY</p>
+      </div>
+    </div>
+
+    <div class="summary-item">
+      <div class="summary-icon pink">🤝</div>
+      <div>
+        <h4>Community</h4>
+        <p>Students connecting through opportunities</p>
+      </div>
+    </div>
+
+    <div class="summary-item">
+      <div class="summary-icon orange">🚀</div>
+      <div>
+        <h4>Opportunities</h4>
+        <p>Helping students build experience</p>
+      </div>
+    </div>
+
+  </div>
+
+</div>

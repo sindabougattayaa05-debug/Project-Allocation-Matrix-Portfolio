@@ -1,4 +1,3 @@
-
 const Job = require('./job.model');
 
 // CREATE JOB
@@ -38,6 +37,32 @@ const getAllJobs = async (req, res) => {
     });
   }
 };
+
+// GET MY JOBS
+const getMyJobs = async (req, res) => {
+  try {
+    const { userId } = req.params;
+
+    const jobs = await Job.findAll({
+      where: {
+        postedBy: userId
+      },
+      order: [['createdAt', 'DESC']]
+    });
+
+    res.status(200).json({
+      success: true,
+      count: jobs.length,
+      data: jobs
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
+
 
 // GET ONE JOB
 const getJobById = async (req, res) => {
@@ -119,6 +144,7 @@ const deleteJob = async (req, res) => {
 module.exports = {
   createJob,
   getAllJobs,
+  getMyJobs,
   getJobById,
   updateJob,
   deleteJob

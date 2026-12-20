@@ -1,0 +1,340 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* MAIN CONTAINER */
+
+.bids-container {
+  max-width: 1200px;
+  margin: 45px auto;
+  padding: 35px;
+  color: #5c2945;
+  background: linear-gradient(145deg, #fff5fa, #ffffff);
+  border: 1px solid #ffe1ef;
+  border-radius: 24px;
+  min-height: 70vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  box-shadow: 0 12px 35px rgba(184, 50, 128, 0.10);
+  overflow-x: auto;
+}
+
+/* TITLE */
+
+.bids-container h2 {
+  text-align: center;
+  color: #b83280;
+  font-size: 34px;
+  font-weight: 800;
+  margin-bottom: 35px;
+  position: relative;
+}
+
+.bids-container h2::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 4px;
+  margin: 12px auto 0;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #ec70ac, #b83280);
+}
+
+/* FORM */
+
+.add-bid-form {
+  background: linear-gradient(135deg, #fff0f7, #ffffff);
+  padding: 25px;
+  border: 1px solid #ffd5e8;
+  border-radius: 18px;
+  margin-bottom: 30px;
+  box-shadow: 0 7px 20px rgba(184, 50, 128, 0.07);
+}
+
+.add-bid-form h3 {
+  color: #b83280;
+  font-size: 21px;
+  margin-bottom: 22px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  color: #8e3868;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #f3bfd8;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #5c2945;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: #b83280;
+  box-shadow: 0 0 0 3px rgba(184, 50, 128, 0.10);
+}
+
+.form-group textarea {
+  min-height: 95px;
+  resize: vertical;
+}
+
+.form-group select {
+  cursor: pointer;
+}
+
+/* BUTTONS */
+
+.submit-btn,
+.accept-btn,
+.reject-btn,
+.completed-btn,
+.delete-btn {
+  border: none;
+  padding: 10px 15px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.2s ease;
+  font-family: inherit;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #ec70ac, #b83280);
+  color: white;
+  padding: 13px 25px;
+  font-size: 15px;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(184, 50, 128, 0.2);
+}
+
+/* BIDS COUNT */
+
+.bids-list h3 {
+  color: #b83280;
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+/* TABLE */
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+  background: white;
+}
+
+thead {
+  background: linear-gradient(135deg, #ec70ac, #b83280);
+  color: white;
+}
+
+th {
+  padding: 15px 12px;
+  text-align: left;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #ffe1ef;
+  font-size: 13px;
+  color: #5c2945;
+}
+
+tbody tr:hover {
+  background: #fff7fb;
+}
+
+/* STATUS */
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  background: #fff0f7;
+  color: #b83280;
+  white-space: nowrap;
+}
+
+.status-badge.pending {
+  background: #fff5df;
+  color: #a56b00;
+}
+
+.status-badge.accepted {
+  background: #e7f8ed;
+  color: #23864b;
+}
+
+.status-badge.rejected {
+  background: #ffecec;
+  color: #c62828;
+}
+
+.status-badge.completed {
+  background: #eee8ff;
+  color: #6846a6;
+}
+
+/* ACTIONS */
+
+.actions {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 180px;
+}
+
+.accept-btn {
+  background: #28a66a;
+  color: white;
+}
+
+.accept-btn:hover {
+  background: #208554;
+  transform: translateY(-2px);
+}
+
+.reject-btn {
+  background: #e45d70;
+  color: white;
+}
+
+.reject-btn:hover {
+  background: #c94559;
+  transform: translateY(-2px);
+}
+
+.completed-btn {
+  background: #7c5cc4;
+  color: white;
+}
+
+.completed-btn:hover {
+  background: #6343a8;
+  transform: translateY(-2px);
+}
+
+.delete-btn {
+  background: #f1dce8;
+  color: #a52d68;
+}
+
+.delete-btn:hover {
+  background: #e9c2d8;
+  transform: translateY(-2px);
+}
+
+/* DISABLED BUTTONS */
+
+.submit-btn:disabled,
+.accept-btn:disabled,
+.reject-btn:disabled,
+.completed-btn:disabled,
+.delete-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* EMPTY TABLE */
+
+.empty-message {
+  text-align: center;
+  padding: 30px;
+  color: #a76b8e;
+  font-weight: 600;
+}
+
+/* ERROR AND SUCCESS */
+
+.error {
+  color: #c62828;
+  background: #fff0f0;
+  border: 1px solid #ffcaca;
+  padding: 12px 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.success {
+  color: #23864b;
+  background: #eaf8ef;
+  border: 1px solid #bce8cb;
+  padding: 12px 15px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .bids-container {
+    margin: 15px;
+    padding: 18px;
+  }
+
+  .bids-container h2 {
+    font-size: 25px;
+  }
+
+  .add-bid-form {
+    padding: 18px;
+  }
+
+  .actions {
+    min-width: 160px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bids-container {
+    margin: 8px;
+    padding: 12px;
+  }
+
+  .bids-container h2 {
+    font-size: 22px;
+  }
+
+  .submit-btn {
+    width: 100%;
+  }
+}

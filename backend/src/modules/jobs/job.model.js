@@ -1,6 +1,8 @@
 
+
 const { DataTypes } = require("sequelize");
 const { bd } = require("../../config/bd");
+
 
 const Job = bd.define("Job", {
     title: {

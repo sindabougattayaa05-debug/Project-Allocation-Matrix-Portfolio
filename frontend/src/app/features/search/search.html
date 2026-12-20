@@ -1,0 +1,82 @@
+
+<div class="search-container">
+
+  <h1>Find Your Next Job</h1>
+  <p>Discover opportunities that match your skills.</p>
+
+  <div class="search-form">
+
+    <!-- KEYWORD -->
+    <div class="form-group">
+      <label>Keyword</label>
+      <input
+        type="text"
+        placeholder="Search for a job..."
+        [value]="keyword"
+        (input)="keyword = $any($event.target).value">
+    </div>
+
+    <!-- CATEGORY -->
+    <div class="form-group">
+      <label>Category</label>
+      <select
+        [value]="category"
+        (change)="category = $any($event.target).value">
+
+        <option value="">All Categories</option>
+        <option value="development">Development</option>
+        <option value="design">Design</option>
+        <option value="marketing">Marketing</option>
+        <option value="writing">Writing</option>
+
+      </select>
+    </div>
+
+    <!-- BUDGET -->
+    <div class="budget-group">
+
+      <div class="form-group">
+        <label>Minimum Budget</label>
+        <input
+          type="number"
+          placeholder="Min budget"
+          [value]="minBudget ?? ''"
+          (input)="minBudget = toNumber($any($event.target).value)">
+      </div>
+
+      <div class="form-group">
+        <label>Maximum Budget</label>
+        <input
+          type="number"
+          placeholder="Max budget"
+          [value]="maxBudget ?? ''"
+          (input)="maxBudget = toNumber($any($event.target).value)">
+      </div>
+
+    </div>
+
+    <!-- SEARCH BUTTON -->
+    <button
+      type="button"
+      (click)="searchJobs()"
+      [disabled]="loading">
+
+      {{ loading ? 'Searching...' : 'Search Jobs' }}
+
+    </button>
+
+    <!-- ERROR MESSAGE -->
+    @if (errorMessage) {
+      <p class="error-message">{{ errorMessage }}</p>
+    }
+
+    <!-- SEARCH RESULT -->
+    @if (result) {
+      <div class="search-result">
+        <h3>Search Result</h3>
+        <p>Found {{ result.count }} jobs.</p>
+      </div>
+    }
+
+  </div>
+</div>

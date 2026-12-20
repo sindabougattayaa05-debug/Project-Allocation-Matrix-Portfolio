@@ -1,0 +1,140 @@
+
+<div class="all-bids-page">
+
+  <div class="page-header">
+    <span class="subtitle">JOBIFY ADMINISTRATION</span>
+    <h1>All Bids 💗</h1>
+    <p>Manage and monitor all student proposals.</p>
+  </div>
+
+  <div class="stats-card">
+    <div>
+      <span>Total Bids</span>
+      <h2>{{ bids.length }}</h2>
+    </div>
+    <div>
+      <span>Pending</span>
+      <h2>{{ countByStatus('PENDING') }}</h2>
+    </div>
+    <div>
+      <span>Accepted</span>
+      <h2>{{ countByStatus('ACCEPTED') }}</h2>
+    </div>
+    <div>
+      <span>Completed</span>
+      <h2>{{ countByStatus('COMPLETED') }}</h2>
+    </div>
+  </div>
+
+  <div class="message success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <div class="message error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <div class="loading" *ngIf="loading">
+    Loading bids...
+  </div>
+
+  <div class="table-card" *ngIf="!loading">
+
+    <div class="table-header">
+      <h2>All Student Proposals</h2>
+
+      <button class="refresh-btn" (click)="loadBids()">
+        ↻ Refresh
+      </button>
+    </div>
+
+    <div class="empty-state" *ngIf="bids.length === 0">
+      <h3>No bids found</h3>
+      <p>There are no proposals available yet.</p>
+    </div>
+
+    <div class="table-responsive" *ngIf="bids.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>Bid ID</th>
+            <th>Job</th>
+            <th>Student ID</th>
+            <th>Message</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let bid of bids">
+
+            <td class="id-cell">{{ bid.id }}</td>
+
+            <td>
+              <strong>
+                {{ getJob(bid)?.title || 'Job #' + bid.jobId }}
+              </strong>
+              <br>
+              <small *ngIf="getJob(bid)">
+                Budget: {{ getJob(bid)?.budget }}
+              </small>
+            </td>
+
+            <td>{{ bid.studentId }}</td>
+
+            <td class="message-cell">{{ bid.message }}</td>
+
+            <td class="price-cell">{{ bid.price }}</td>
+
+            <td>
+              <span class="status" [ngClass]="bid.status.toLowerCase()">
+                {{ bid.status }}
+              </span>
+            </td>
+
+            <td class="actions">
+
+              <!-- CLIENT ACTIONS -->
+              <ng-container *ngIf="isClient()">
+
+                <button
+                  *ngIf="bid.status === 'PENDING'"
+                  class="accept-btn"
+                  (click)="updateStatus(bid, 'ACCEPTED')">
+                  Accept
+                </button>
+
+                <button
+                  *ngIf="bid.status === 'PENDING'"
+                  class="reject-btn"
+                  (click)="updateStatus(bid, 'REJECTED')">
+                  Reject
+                </button>
+
+                <button
+                  *ngIf="bid.status === 'ACCEPTED'"
+                  class="complete-btn"
+                  (click)="updateStatus(bid, 'COMPLETED')">
+                  Complete
+                </button>
+
+              </ng-container>
+
+              <!-- FREELANCER ACTIONS -->
+              <button
+                *ngIf="isFreelancer()"
+                class="delete-btn"
+                (click)="deleteBid(bid.id)">
+                Delete
+              </button>
+
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
